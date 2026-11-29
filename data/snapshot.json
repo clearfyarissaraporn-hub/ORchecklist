@@ -6406,6 +6406,19 @@
  },
  {
   "data": {
+   "from": "",
+   "grp": "เพิ่มจากเคส",
+   "n": "สาย LC",
+   "or": false,
+   "stock": "",
+   "t": "ins"
+  },
+  "id": "ins|สาย lc",
+  "kind": "item",
+  "updated_at": "2026-11-29T02:25:33.727+00:00"
+ },
+ {
+  "data": {
    "code": "",
    "from": "",
    "grp": "เพิ่มจากเคส",
@@ -11407,6 +11420,292 @@
  },
  {
   "data": {
+   "borrowIns": "จุกเสียบสายน้ำ; จุกgas; สายแก๊ส+สายน้ำ; สาย LC",
+   "borrowSup": "Trocar 5mm#EZ torcar (1); Polymer clip 5 / 10 / 12 mm (2)",
+   "by": "ฮานีฟ",
+   "by2": "",
+   "caseId": "n1795434108824",
+   "caseName": "LCบริษัท",
+   "date": "2026-11-30",
+   "doctor": "พ.เฉลิมพล",
+   "editedAt": "",
+   "id": "r179591913372653",
+   "ins": [
+    {
+     "from": "",
+     "n": "Set camera",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "สายน้ำฟ้าขาว",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Suction and irrigate",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "จุกเสียบสายน้ำ",
+     "q": "",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "จุกgas",
+     "q": "",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "สายแก๊ส+สายน้ำ",
+     "q": "",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "Pressure bag",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "ด้าม Hemoloc 5 / 10 / 12 mm",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "set minor",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Cath set",
+     "q": "",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Tray Mayo",
+     "q": "",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Valley lab",
+     "q": "",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Set Lapบริษัท",
+     "q": "",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Len 10mm บริษัท",
+     "q": "",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "กระป๋องน้ำ LC",
+     "q": "",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Endo scrisor(reusd)",
+     "q": "",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "ถุงใส่ชิ้นเนื้อ",
+     "q": "",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Basin + ขัน",
+     "q": "",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "สาย LC",
+     "s": "B"
+    }
+   ],
+   "returned": "",
+   "savedAt": "2026-11-29 09:25",
+   "sup": [
+    {
+     "from": "",
+     "n": "Vicryl 0 vcp9221",
+     "q": "2",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Gauze Sponges Sterile X-ray Detec.4x4 8ply 10pcs (BPK)",
+     "q": "2",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Buffered formalin10%180ml",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Universal set #70-1006-SE",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Sterile gel 4g.",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "ABD 6x18 (BPK)",
+     "q": "2",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Trocar 12mm#B12LT",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Trocar 5mm#B5LT",
+     "q": "2",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Trocar 5mm#EZ torcar",
+     "q": "1",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "Polymer clip 5 / 10 / 12 mm",
+     "q": "2",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "Ligamex 5 mm",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Endo scissor 5 mm",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Foley cath no.14",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Urine bag",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Sterile strip1/4 R1546",
+     "q": "4",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Opsite Post op 6.5x5 cm",
+     "q": "4",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Glove sterile",
+     "q": "",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Blade No.15",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Crd liner3L",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Gauze Sterile 4x4 8ply 10 pcs",
+     "q": "",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Hand Control Electrosurgical pencil",
+     "q": "",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Valleylab REM plate",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Monocryl 4-0 (MCP3205) Cutting BPK",
+     "q": "2",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Suction Tubing 6mm x 3.0 m (10ft)",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Venaflow elite calf cuff",
+     "q": "1",
+     "s": "O"
+    }
+   ]
+  },
+  "id": "r179591913372653",
+  "kind": "record",
+  "updated_at": "2026-11-29T02:25:33.727+00:00"
+ },
+ {
+  "data": {
    "bkAt": "2026-11-27 14:38",
    "font": "mali",
    "fontV": 2,
@@ -11484,19 +11783,19 @@
      "from": "",
      "n": "Set camera",
      "q": "",
-     "s": "B"
+     "s": ""
     },
     {
      "from": "",
      "n": "สายน้ำฟ้าขาว",
      "q": "",
-     "s": "B"
+     "s": ""
     },
     {
      "from": "",
      "n": "Suction and irrigate",
      "q": "",
-     "s": "B"
+     "s": ""
     },
     {
      "from": "",
@@ -11520,19 +11819,19 @@
      "from": "",
      "n": "Pressure bag",
      "q": "",
-     "s": "B"
+     "s": ""
     },
     {
      "from": "",
      "n": "ด้าม Hemoloc 5 / 10 / 12 mm",
      "q": "",
-     "s": "B"
+     "s": ""
     },
     {
      "from": "",
      "n": "set minor",
      "q": "",
-     "s": "O"
+     "s": ""
     },
     {
      "from": "",
@@ -11587,6 +11886,12 @@
      "n": "Basin + ขัน",
      "q": "",
      "s": "O"
+    },
+    {
+     "from": "",
+     "n": "สาย LC",
+     "q": "",
+     "s": "B"
     }
    ],
    "key": "พ.เฉลิมพล|n1795434108824",
@@ -11742,10 +12047,10 @@
      "s": "O"
     }
    ],
-   "updatedAt": "2026-11-23 22:53"
+   "updatedAt": "2026-11-29 09:25"
   },
   "id": "พ.เฉลิมพล|n1795434108824",
   "kind": "template",
-  "updated_at": "2026-11-23T15:53:21.801+00:00"
+  "updated_at": "2026-11-29T02:25:33.727+00:00"
  }
 ]
