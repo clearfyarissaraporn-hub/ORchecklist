@@ -11322,7 +11322,32 @@
      }
     },
     "recvAt": "2026-11-27 02:01",
-    "recvBy": "วริศราภรณ์"
+    "recvBy": "วริศราภรณ์",
+    "ret": {
+     "ins:3.5 mm.Screw locking extraตัวยาว": {
+      "v": "ok"
+     },
+     "ins:3.5mm Screw cortex Extra long": {
+      "v": "ok"
+     },
+     "ins:Set General": {
+      "v": "ok"
+     },
+     "ins:Set Reduction": {
+      "v": "ok"
+     },
+     "ins:Set compact air drive": {
+      "v": "ok"
+     },
+     "ins:Set wire pusher": {
+      "v": "ok"
+     },
+     "ins:Small fragment": {
+      "v": "ok"
+     }
+    },
+    "retAt": "2026-11-30 07:50",
+    "retBy": "วริศราภรณ์"
    },
    "date": "2026-11-26",
    "doctor": "",
@@ -11385,7 +11410,7 @@
      "s": "O"
     }
    ],
-   "returned": "",
+   "returned": "2026-11-30 07:50 (วริศราภรณ์)",
    "savedAt": "2026-11-26 16:36",
    "sup": [
     {
@@ -11416,7 +11441,7 @@
   },
   "id": "r1795685789152684",
   "kind": "record",
-  "updated_at": "2026-11-26T19:01:41.228+00:00"
+  "updated_at": "2026-11-30T00:50:26.465+00:00"
  },
  {
   "data": {
