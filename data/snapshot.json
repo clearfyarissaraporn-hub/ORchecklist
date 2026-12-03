@@ -11777,6 +11777,123 @@
  },
  {
   "data": {
+   "borrowIns": "Set radius (instrument); Sleeve two column",
+   "borrowSup": "",
+   "by": "ฮานีฟ",
+   "by2": "ฮานีฟ",
+   "caseId": "c5",
+   "caseName": "ORIF distal radius",
+   "chk": {
+    "recv": {
+     "ins:Set radius (instrument)": {
+      "v": "ok"
+     },
+     "ins:Sleeve two column": {
+      "v": "ok"
+     }
+    },
+    "recvAt": "2026-12-03 17:28",
+    "recvBy": "ฮานีฟ",
+    "ret": {
+     "ins:Set radius (instrument)": {
+      "v": "bad",
+      "why": "ผิดขนาด/รุ่น"
+     },
+     "ins:Sleeve two column": {
+      "v": "bad",
+      "why": "ผิดขนาด/รุ่น"
+     }
+    },
+    "retAt": "2026-12-03 17:28",
+    "retBy": "ฮานีฟ"
+   },
+   "date": "2026-12-01",
+   "doctor": "",
+   "editedAt": "2026-12-03 17:28",
+   "id": "r1796293642900201",
+   "ins": [
+    {
+     "from": "",
+     "n": "Set radius (instrument)",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "Sleeve two column",
+     "s": "B"
+    }
+   ],
+   "returned": "",
+   "savedAt": "2026-12-03 17:27",
+   "sup": [
+    {
+     "from": "",
+     "n": "Plate (ระบุชนิด: LCP / Philos / Hook / DMT / Narrow / L plate / Radius)",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Screw (ระบุชนิด/ขนาด)",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Screw cortex Extra long",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "ลวด no.23 / K-wire (TWB)",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "ไหมตามใบเตรียมแพทย์",
+     "q": "",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Radivac drain no.8 / 200 ml / 600 ml",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Image intensifier cover",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Ioban 6650",
+     "q": "",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Leukostrip 13x102",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Esmarch / Webril / Conform / EB (ระบุ)",
+     "q": "",
+     "s": ""
+    }
+   ]
+  },
+  "id": "r1796293642900201",
+  "kind": "record",
+  "updated_at": "2026-12-03T10:28:43.701+00:00"
+ },
+ {
+  "data": {
    "bkAt": "2026-11-27 14:38",
    "font": "mali",
    "fontV": 2,
