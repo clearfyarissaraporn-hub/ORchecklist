@@ -4902,6 +4902,19 @@
  },
  {
   "data": {
+   "from": "",
+   "grp": "เพิ่มจากเคส",
+   "n": "plate extra long",
+   "or": false,
+   "stock": "",
+   "t": "ins"
+  },
+  "id": "ins|plate extra long",
+  "kind": "item",
+  "updated_at": "2026-12-05T03:48:03.111+00:00"
+ },
+ {
+  "data": {
    "code": "",
    "from": "",
    "grp": "เพิ่มจากเคส",
@@ -5458,6 +5471,19 @@
   "id": "ins|set screw",
   "kind": "item",
   "updated_at": "2026-11-23T02:25:27.475+00:00"
+ },
+ {
+  "data": {
+   "from": "",
+   "grp": "เพิ่มจากเคส",
+   "n": "set screw 2.7",
+   "or": false,
+   "stock": "",
+   "t": "ins"
+  },
+  "id": "ins|set screw 2.7",
+  "kind": "item",
+  "updated_at": "2026-12-05T03:48:03.111+00:00"
  },
  {
   "data": {
@@ -11891,6 +11917,144 @@
   "id": "r1796293642900201",
   "kind": "record",
   "updated_at": "2026-12-03T10:28:43.701+00:00"
+ },
+ {
+  "data": {
+   "borrowIns": "Set General; Set Reduction; Instrument 4.5; Basic set; Screw set; LCP 4.5 set; LCP 3.5 set; Small fragment; plate extra long; Instrument 2.7; set screw 2.7",
+   "borrowSup": "",
+   "by": "ฮานีฟ",
+   "by2": "",
+   "caseId": "c7",
+   "caseName": "ORIF distal medial tibia LCP (DMT)",
+   "date": "2026-12-05",
+   "doctor": "",
+   "editedAt": "",
+   "id": "r1796442483110478",
+   "ins": [
+    {
+     "from": "",
+     "n": "Set General",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "Set Reduction",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "Instrument 4.5",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "Basic set",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "Screw set",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "LCP 4.5 set",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "LCP 3.5 set",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "Small fragment",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "plate extra long",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "Instrument 2.7",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "set screw 2.7",
+     "s": "B"
+    }
+   ],
+   "returned": "",
+   "savedAt": "2026-12-05 10:48",
+   "sup": [
+    {
+     "from": "",
+     "n": "Plate (ระบุชนิด: LCP / Philos / Hook / DMT / Narrow / L plate / Radius)",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Screw (ระบุชนิด/ขนาด)",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Screw cortex Extra long",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "ลวด no.23 / K-wire (TWB)",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "ไหมตามใบเตรียมแพทย์",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Radivac drain no.8 / 200 ml / 600 ml",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Image intensifier cover",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Ioban 6650",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Leukostrip 13x102",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Esmarch / Webril / Conform / EB (ระบุ)",
+     "q": "",
+     "s": ""
+    }
+   ]
+  },
+  "id": "r1796442483110478",
+  "kind": "record",
+  "updated_at": "2026-12-05T03:48:03.111+00:00"
  },
  {
   "data": {
