@@ -4693,6 +4693,19 @@
  },
  {
   "data": {
+   "from": "",
+   "grp": "เพิ่มจากเคส",
+   "n": "Myoma screw(แบบopen)",
+   "or": false,
+   "stock": "",
+   "t": "ins"
+  },
+  "id": "ins|myoma screw(แบบopen)",
+  "kind": "item",
+  "updated_at": "2026-12-06T12:52:42.737+00:00"
+ },
+ {
+  "data": {
    "code": "",
    "from": "",
    "grp": "เพิ่มจากเคส",
@@ -4915,6 +4928,32 @@
  },
  {
   "data": {
+   "from": "",
+   "grp": "เพิ่มจากเคส",
+   "n": "Plate LCP distal medial tibia (3.5+4.5)",
+   "or": false,
+   "stock": "",
+   "t": "ins"
+  },
+  "id": "ins|plate lcp distal medial tibia (3.5+4.5)",
+  "kind": "item",
+  "updated_at": "2026-12-06T05:27:42.663+00:00"
+ },
+ {
+  "data": {
+   "from": "",
+   "grp": "เพิ่มจากเคส",
+   "n": "Plate low bend ( 3.5 )",
+   "or": false,
+   "stock": "",
+   "t": "ins"
+  },
+  "id": "ins|plate low bend ( 3.5 )",
+  "kind": "item",
+  "updated_at": "2026-12-06T05:27:42.663+00:00"
+ },
+ {
+  "data": {
    "code": "",
    "from": "",
    "grp": "เพิ่มจากเคส",
@@ -5010,6 +5049,19 @@
   "id": "ins|ruler",
   "kind": "item",
   "updated_at": "2026-11-23T02:25:27.475+00:00"
+ },
+ {
+  "data": {
+   "from": "",
+   "grp": "เพิ่มจากเคส",
+   "n": "screw extra long",
+   "or": false,
+   "stock": "",
+   "t": "ins"
+  },
+  "id": "ins|screw extra long",
+  "kind": "item",
+  "updated_at": "2026-12-06T05:27:42.663+00:00"
  },
  {
   "data": {
@@ -7415,6 +7467,19 @@
   "id": "sup|disposable syinge 50 ml ( eccentric tip )",
   "kind": "item",
   "updated_at": "2026-11-23T02:25:27.849+00:00"
+ },
+ {
+  "data": {
+   "from": "",
+   "grp": "เพิ่มจากเคส",
+   "n": "Drill 1.6 (midas) ฝั่งInven",
+   "or": false,
+   "stock": "",
+   "t": "sup"
+  },
+  "id": "sup|drill 1.6 (midas) ฝั่งinven",
+  "kind": "item",
+  "updated_at": "2026-12-06T12:56:29.057+00:00"
  },
  {
   "data": {
@@ -12055,6 +12120,244 @@
   "id": "r1796442483110478",
   "kind": "record",
   "updated_at": "2026-12-05T03:48:03.111+00:00"
+ },
+ {
+  "data": {
+   "borrowIns": "Plate LCP distal medial tibia (3.5+4.5); Plate low bend ( 3.5 ); Plate extra long; screw extra long",
+   "borrowSup": "",
+   "by": "วริศราภรณ์",
+   "by2": "",
+   "caseId": "c7",
+   "caseName": "ORIF distal medial tibia LCP (DMT)",
+   "date": "2026-12-05",
+   "doctor": "",
+   "editedAt": "",
+   "id": "r1796534862662981",
+   "ins": [
+    {
+     "from": "",
+     "n": "Set General",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Set Reduction",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Instrument 4.5",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Basic set",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Screw set",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "LCP 4.5 set",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "LCP 3.5 set",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Small fragment",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Plate LCP distal medial tibia (3.5+4.5)",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "Plate low bend ( 3.5 )",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "Plate extra long",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "screw extra long",
+     "s": "B"
+    }
+   ],
+   "returned": "",
+   "savedAt": "2026-12-06 12:27",
+   "sup": [
+    {
+     "from": "",
+     "n": "Plate (ระบุชนิด: LCP / Philos / Hook / DMT / Narrow / L plate / Radius)",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Screw (ระบุชนิด/ขนาด)",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Screw cortex Extra long",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "ลวด no.23 / K-wire (TWB)",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Radivac drain no.8 / 200 ml / 600 ml",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Image intensifier cover",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Leukostrip 13x102",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Esmarch / Webril / Conform / EB (ระบุ)",
+     "q": "",
+     "s": ""
+    }
+   ]
+  },
+  "id": "r1796534862662981",
+  "kind": "record",
+  "updated_at": "2026-12-06T05:27:42.663+00:00"
+ },
+ {
+  "data": {
+   "borrowIns": "Set plastic small; Molt periosteal; Zygoma elevator; Drill 1.6; Set Leibinger; Midas instrument + เครื่อง + drill; Brain retractor; Vein retractor; Shape hook; ตัวงัด orbital; Myoma screw(แบบopen)",
+   "borrowSup": "Drill 1.6 (midas) ฝั่งInven (1)",
+   "by": "วริศราภรณ์",
+   "by2": "",
+   "caseId": "c19",
+   "caseName": "ORIF Zygoma / orbital",
+   "date": "2026-12-06",
+   "doctor": "",
+   "editedAt": "2026-12-06 19:56",
+   "id": "r1796561562731809",
+   "ins": [
+    {
+     "from": "",
+     "n": "Set plastic small",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "Molt periosteal",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "Zygoma elevator",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "Drill 1.6",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "Set Leibinger",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "Midas instrument + เครื่อง + drill",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "Brain retractor",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "Vein retractor",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "Shape hook",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "ตัวงัด orbital",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "Wire scissor (ถ้าวาง mesh)",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Myoma screw(แบบopen)",
+     "s": "B"
+    }
+   ],
+   "returned": "",
+   "savedAt": "2026-12-06 19:52",
+   "sup": [
+    {
+     "from": "",
+     "n": "Mesh / plate / screw (ระบุ)",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "ลวด Extra",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "ยางมัดฟัน",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Drill 1.6 (midas) ฝั่งInven",
+     "q": "1",
+     "s": "B"
+    }
+   ]
+  },
+  "id": "r1796561562731809",
+  "kind": "record",
+  "updated_at": "2026-12-06T12:56:29.057+00:00"
  },
  {
   "data": {
