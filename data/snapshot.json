@@ -11991,6 +11991,88 @@
    "by2": "",
    "caseId": "c7",
    "caseName": "ORIF distal medial tibia LCP (DMT)",
+   "chk": {
+    "recv": {
+     "ins:Basic set": {
+      "v": "ok"
+     },
+     "ins:Instrument 2.7": {
+      "v": "bad",
+      "why": "ไม่ได้เตรียมมา"
+     },
+     "ins:Instrument 4.5": {
+      "v": "ok"
+     },
+     "ins:LCP 3.5 set": {
+      "v": "ok"
+     },
+     "ins:LCP 4.5 set": {
+      "v": "ok"
+     },
+     "ins:Screw set": {
+      "v": "ok"
+     },
+     "ins:Set General": {
+      "v": "ok"
+     },
+     "ins:Set Reduction": {
+      "v": "ok"
+     },
+     "ins:Small fragment": {
+      "v": "ok"
+     },
+     "ins:plate extra long": {
+      "v": "bad",
+      "why": "ไม่ได้เตรียมมา"
+     },
+     "ins:set screw 2.7": {
+      "v": "bad",
+      "why": "ไม่ได้เตรียมมา"
+     }
+    },
+    "recvAt": "2026-12-07 07:59",
+    "recvBy": "วริศราภรณ์",
+    "ret": {
+     "ins:Basic set": {
+      "v": "ok"
+     },
+     "ins:Instrument 2.7": {
+      "v": "bad",
+      "why": "ไม่มีของ"
+     },
+     "ins:Instrument 4.5": {
+      "v": "ok"
+     },
+     "ins:LCP 3.5 set": {
+      "v": "ok"
+     },
+     "ins:LCP 4.5 set": {
+      "v": "ok"
+     },
+     "ins:Screw set": {
+      "v": "ok"
+     },
+     "ins:Set General": {
+      "v": "ok"
+     },
+     "ins:Set Reduction": {
+      "v": "ok"
+     },
+     "ins:Small fragment": {
+      "v": "ok"
+     },
+     "ins:plate extra long": {
+      "v": "bad",
+      "why": "ไม่มีของ"
+     },
+     "ins:set screw 2.7": {
+      "v": "bad",
+      "why": "ไม่มีของ"
+     }
+    },
+    "retAt": "2026-12-07 08:01",
+    "retBy": "วริศราภรณ์"
+   },
    "date": "2026-12-05",
    "doctor": "",
    "editedAt": "",
@@ -12119,7 +12201,7 @@
   },
   "id": "r1796442483110478",
   "kind": "record",
-  "updated_at": "2026-12-05T03:48:03.111+00:00"
+  "updated_at": "2026-12-07T01:01:10.462+00:00"
  },
  {
   "data": {
@@ -12129,6 +12211,40 @@
    "by2": "",
    "caseId": "c7",
    "caseName": "ORIF distal medial tibia LCP (DMT)",
+   "chk": {
+    "recv": {
+     "ins:Plate LCP distal medial tibia (3.5+4.5)": {
+      "v": "ok"
+     },
+     "ins:Plate extra long": {
+      "v": "ok"
+     },
+     "ins:Plate low bend ( 3.5 )": {
+      "v": "ok"
+     },
+     "ins:screw extra long": {
+      "v": "ok"
+     }
+    },
+    "recvAt": "2026-12-07 08:01",
+    "recvBy": "วริศราภรณ์",
+    "ret": {
+     "ins:Plate LCP distal medial tibia (3.5+4.5)": {
+      "v": "ok"
+     },
+     "ins:Plate extra long": {
+      "v": "ok"
+     },
+     "ins:Plate low bend ( 3.5 )": {
+      "v": "ok"
+     },
+     "ins:screw extra long": {
+      "v": "ok"
+     }
+    },
+    "retAt": "2026-12-07 08:01",
+    "retBy": "วริศราภรณ์"
+   },
    "date": "2026-12-05",
    "doctor": "",
    "editedAt": "",
@@ -12195,7 +12311,7 @@
      "s": "B"
     }
    ],
-   "returned": "",
+   "returned": "2026-12-07 08:01 (วริศราภรณ์)",
    "savedAt": "2026-12-06 12:27",
    "sup": [
     {
@@ -12250,7 +12366,7 @@
   },
   "id": "r1796534862662981",
   "kind": "record",
-  "updated_at": "2026-12-06T05:27:42.663+00:00"
+  "updated_at": "2026-12-07T01:01:29.569+00:00"
  },
  {
   "data": {
@@ -12260,6 +12376,89 @@
    "by2": "",
    "caseId": "c19",
    "caseName": "ORIF Zygoma / orbital",
+   "chk": {
+    "recv": {
+     "ins:Brain retractor": {
+      "v": "ok"
+     },
+     "ins:Drill 1.6": {
+      "v": "ok"
+     },
+     "ins:Midas instrument + เครื่อง + drill": {
+      "v": "ok"
+     },
+     "ins:Molt periosteal": {
+      "v": "bad",
+      "why": "ส่งตามมาทีหลัง"
+     },
+     "ins:Myoma screw(แบบopen)": {
+      "v": "ok"
+     },
+     "ins:Set Leibinger": {
+      "v": "ok"
+     },
+     "ins:Set plastic small": {
+      "v": "ok"
+     },
+     "ins:Shape hook": {
+      "v": "ok"
+     },
+     "ins:Vein retractor": {
+      "v": "ok"
+     },
+     "ins:Zygoma elevator": {
+      "v": "ok"
+     },
+     "ins:ตัวงัด orbital": {
+      "v": "ok"
+     },
+     "sup:Drill 1.6 (midas) ฝั่งInven": {
+      "v": "ok"
+     }
+    },
+    "recvAt": "2026-12-07 08:01",
+    "recvBy": "วริศราภรณ์",
+    "ret": {
+     "ins:Brain retractor": {
+      "v": "ok"
+     },
+     "ins:Drill 1.6": {
+      "v": "ok"
+     },
+     "ins:Midas instrument + เครื่อง + drill": {
+      "v": "ok"
+     },
+     "ins:Molt periosteal": {
+      "v": "ok"
+     },
+     "ins:Myoma screw(แบบopen)": {
+      "v": "ok"
+     },
+     "ins:Set Leibinger": {
+      "v": "ok"
+     },
+     "ins:Set plastic small": {
+      "v": "ok"
+     },
+     "ins:Shape hook": {
+      "v": "ok"
+     },
+     "ins:Vein retractor": {
+      "v": "ok"
+     },
+     "ins:Zygoma elevator": {
+      "v": "ok"
+     },
+     "ins:ตัวงัด orbital": {
+      "v": "ok"
+     },
+     "sup:Drill 1.6 (midas) ฝั่งInven": {
+      "v": "ok"
+     }
+    },
+    "retAt": "2026-12-07 08:02",
+    "retBy": "วริศราภรณ์"
+   },
    "date": "2026-12-06",
    "doctor": "",
    "editedAt": "2026-12-06 19:56",
@@ -12326,7 +12525,7 @@
      "s": "B"
     }
    ],
-   "returned": "",
+   "returned": "2026-12-07 08:02 (วริศราภรณ์)",
    "savedAt": "2026-12-06 19:52",
    "sup": [
     {
@@ -12357,7 +12556,68 @@
   },
   "id": "r1796561562731809",
   "kind": "record",
-  "updated_at": "2026-12-06T12:56:29.057+00:00"
+  "updated_at": "2026-12-07T01:02:06.851+00:00"
+ },
+ {
+  "data": {
+   "borrowIns": "เครื่องจี้ LEEP; สายจี้ conization; Set conization; หัวจี้ Loop + หัว ball (ยืม Inven)",
+   "borrowSup": "",
+   "by": "วริศราภรณ์",
+   "by2": "",
+   "caseId": "c29",
+   "caseName": "LEEP",
+   "date": "2026-12-06",
+   "doctor": "",
+   "editedAt": "",
+   "id": "r1796705313044586",
+   "ins": [
+    {
+     "from": "",
+     "n": "เครื่องจี้ LEEP",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "สายจี้ conization",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "Set conization",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "หัวจี้ Loop + หัว ball (ยืม Inven)",
+     "s": "B"
+    }
+   ],
+   "returned": "",
+   "savedAt": "2026-12-08 11:48",
+   "sup": [
+    {
+     "from": "",
+     "n": "Sterile water irrigate 1000 ml (ใช้ 2–3 ขวด)",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "สายน้ำ + Stop cock",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "เวชภัณฑ์ LEEP (ระบุ)",
+     "q": "",
+     "s": ""
+    }
+   ]
+  },
+  "id": "r1796705313044586",
+  "kind": "record",
+  "updated_at": "2026-12-08T04:48:33.045+00:00"
  },
  {
   "data": {
