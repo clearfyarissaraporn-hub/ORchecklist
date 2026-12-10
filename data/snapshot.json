@@ -12566,6 +12566,40 @@
    "by2": "",
    "caseId": "c29",
    "caseName": "LEEP",
+   "chk": {
+    "recv": {
+     "ins:Set conization": {
+      "v": "ok"
+     },
+     "ins:สายจี้ conization": {
+      "v": "ok"
+     },
+     "ins:หัวจี้ Loop + หัว ball (ยืม Inven)": {
+      "v": "ok"
+     },
+     "ins:เครื่องจี้ LEEP": {
+      "v": "ok"
+     }
+    },
+    "recvAt": "2026-12-09 12:29",
+    "recvBy": "ฮานีฟ",
+    "ret": {
+     "ins:Set conization": {
+      "v": "ok"
+     },
+     "ins:สายจี้ conization": {
+      "v": "ok"
+     },
+     "ins:หัวจี้ Loop + หัว ball (ยืม Inven)": {
+      "v": "ok"
+     },
+     "ins:เครื่องจี้ LEEP": {
+      "v": "ok"
+     }
+    },
+    "retAt": "2026-12-10 10:24",
+    "retBy": "วริศราภรณ์"
+   },
    "date": "2026-12-06",
    "doctor": "",
    "editedAt": "",
@@ -12592,7 +12626,7 @@
      "s": "B"
     }
    ],
-   "returned": "",
+   "returned": "2026-12-10 10:24 (วริศราภรณ์)",
    "savedAt": "2026-12-08 11:48",
    "sup": [
     {
@@ -12617,7 +12651,174 @@
   },
   "id": "r1796705313044586",
   "kind": "record",
-  "updated_at": "2026-12-08T04:48:33.045+00:00"
+  "updated_at": "2026-12-10T03:24:37.818+00:00"
+ },
+ {
+  "data": {
+   "borrowIns": "Lens 5 mm / 10 mm; Cautery cable micro jaw; Uterine elevator; Endo Allis; Vaginal speculum L; สายน้ำฟ้าขาว; Suction and irrigate; กระป๋องน้ำ LC; ขาหยั่งดำ; uterine elevator; Pressure bag; จุกเสียบสายน้ำ; จุกgas; Camera; สายแก๊ส+สายน้ำ",
+   "borrowSup": "Interceed 3x4",
+   "by": "ฮานีฟ",
+   "by2": "",
+   "caseId": "c26",
+   "caseName": "Lap ovarian cyst / TLH",
+   "date": "2026-12-10",
+   "doctor": "พ.วิรุณห์",
+   "editedAt": "2026-12-09 11:17",
+   "id": "r1796789424983476",
+   "ins": [
+    {
+     "from": "",
+     "n": "Laparoscope set",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Lens 5 mm / 10 mm",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "Cautery cable micro jaw",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "Cautery cable LC",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Uterine elevator",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "Endo Allis",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "Vaginal speculum L",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "สายน้ำฟ้าขาว",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "Suction and irrigate",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "กระป๋องน้ำ LC",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "ขาหยั่งดำ",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "เครื่อง Ligasure",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "uterine elevator",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "Pressure bag",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "จุกเสียบสายน้ำ",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "จุกgas",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "Camera",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "สายแก๊ส+สายน้ำ",
+     "s": "B"
+    }
+   ],
+   "returned": "",
+   "savedAt": "2026-12-09 11:10",
+   "sup": [
+    {
+     "from": "",
+     "n": "Dilating tip trocar 5 mm with stability sleeve (D5LT)",
+     "q": "4",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Surgical trocar 11 mm bladeless (B11LT)",
+     "q": "2",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Surgical trocar 12 mm (D12LT)",
+     "q": "1",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Bipolar macro jaw (Ebfo1)",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Ligasure blunt / Maryland 37 cm",
+     "q": "1 / 1",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Endo scissor 5 mm",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Endobag 3x6 / 5x8",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Interceed 3x4",
+     "q": "",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "V-loc 180 (No.0316)  [TLH]",
+     "q": "2",
+     "s": ""
+    }
+   ]
+  },
+  "id": "r1796789424983476",
+  "kind": "record",
+  "updated_at": "2026-12-09T04:17:08.721+00:00"
  },
  {
   "data": {
@@ -12687,6 +12888,184 @@
   "id": "ฮานีฟ",
   "kind": "staff",
   "updated_at": "2026-11-23T03:46:23.707+00:00"
+ },
+ {
+  "data": {
+   "caseId": "c26",
+   "caseName": "Lap ovarian cyst / TLH",
+   "doctor": "พ.วิรุณห์",
+   "ins": [
+    {
+     "from": "",
+     "n": "Laparoscope set",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Lens 5 mm / 10 mm",
+     "q": "",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "Cautery cable micro jaw",
+     "q": "",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "Cautery cable LC",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Uterine elevator",
+     "q": "",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "Endo Allis",
+     "q": "",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "Vaginal speculum L",
+     "q": "",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "สายน้ำฟ้าขาว",
+     "q": "",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "Suction and irrigate",
+     "q": "",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "กระป๋องน้ำ LC",
+     "q": "",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "ขาหยั่งดำ",
+     "q": "",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "เครื่อง Ligasure",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "uterine elevator",
+     "q": "",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "Pressure bag",
+     "q": "",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "จุกเสียบสายน้ำ",
+     "q": "",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "จุกgas",
+     "q": "",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "Camera",
+     "q": "",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "สายแก๊ส+สายน้ำ",
+     "q": "",
+     "s": "B"
+    }
+   ],
+   "key": "พ.วิรุณห์|c26",
+   "sup": [
+    {
+     "from": "",
+     "n": "Dilating tip trocar 5 mm with stability sleeve (D5LT)",
+     "q": "4",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Surgical trocar 11 mm bladeless (B11LT)",
+     "q": "2",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Surgical trocar 12 mm (D12LT)",
+     "q": "1",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Bipolar macro jaw (Ebfo1)",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Ligasure blunt / Maryland 37 cm",
+     "q": "1 / 1",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Endo scissor 5 mm",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Endobag 3x6 / 5x8",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Interceed 3x4",
+     "q": "",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "V-loc 180 (No.0316)  [TLH]",
+     "q": "2",
+     "s": ""
+    }
+   ],
+   "updatedAt": "2026-12-09 11:17"
+  },
+  "id": "พ.วิรุณห์|c26",
+  "kind": "template",
+  "updated_at": "2026-12-09T04:17:08.721+00:00"
  },
  {
   "data": {
