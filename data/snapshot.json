@@ -12661,6 +12661,112 @@
    "by2": "",
    "caseId": "c26",
    "caseName": "Lap ovarian cyst / TLH",
+   "chk": {
+    "recv": {
+     "ins:Camera": {
+      "v": "ok"
+     },
+     "ins:Cautery cable micro jaw": {
+      "v": "ok"
+     },
+     "ins:Endo Allis": {
+      "v": "ok"
+     },
+     "ins:Lens 5 mm / 10 mm": {
+      "v": "ok"
+     },
+     "ins:Pressure bag": {
+      "v": "ok"
+     },
+     "ins:Suction and irrigate": {
+      "v": "ok"
+     },
+     "ins:Uterine elevator": {
+      "v": "ok"
+     },
+     "ins:Vaginal speculum L": {
+      "v": "ok"
+     },
+     "ins:uterine elevator": {
+      "v": "ok"
+     },
+     "ins:กระป๋องน้ำ LC": {
+      "v": "ok"
+     },
+     "ins:ขาหยั่งดำ": {
+      "v": "ok"
+     },
+     "ins:จุกgas": {
+      "v": "ok"
+     },
+     "ins:จุกเสียบสายน้ำ": {
+      "v": "ok"
+     },
+     "ins:สายน้ำฟ้าขาว": {
+      "v": "ok"
+     },
+     "ins:สายแก๊ส+สายน้ำ": {
+      "v": "ok"
+     },
+     "sup:Interceed 3x4": {
+      "v": "ok"
+     }
+    },
+    "recvAt": "2026-12-11 01:06",
+    "recvBy": "วริศราภรณ์",
+    "ret": {
+     "ins:Camera": {
+      "v": "ok"
+     },
+     "ins:Cautery cable micro jaw": {
+      "v": "ok"
+     },
+     "ins:Endo Allis": {
+      "v": "ok"
+     },
+     "ins:Lens 5 mm / 10 mm": {
+      "v": "ok"
+     },
+     "ins:Pressure bag": {
+      "v": "ok"
+     },
+     "ins:Suction and irrigate": {
+      "v": "ok"
+     },
+     "ins:Uterine elevator": {
+      "v": "ok"
+     },
+     "ins:Vaginal speculum L": {
+      "v": "ok"
+     },
+     "ins:uterine elevator": {
+      "v": "ok"
+     },
+     "ins:กระป๋องน้ำ LC": {
+      "v": "ok"
+     },
+     "ins:ขาหยั่งดำ": {
+      "v": "ok"
+     },
+     "ins:จุกgas": {
+      "v": "ok"
+     },
+     "ins:จุกเสียบสายน้ำ": {
+      "v": "ok"
+     },
+     "ins:สายน้ำฟ้าขาว": {
+      "v": "ok"
+     },
+     "ins:สายแก๊ส+สายน้ำ": {
+      "v": "ok"
+     },
+     "sup:Interceed 3x4": {
+      "v": "ok"
+     }
+    },
+    "retAt": "2026-12-11 01:08",
+    "retBy": "วริศราภรณ์"
+   },
    "date": "2026-12-10",
    "doctor": "พ.วิรุณห์",
    "editedAt": "2026-12-09 11:17",
@@ -12757,7 +12863,7 @@
      "s": "B"
     }
    ],
-   "returned": "",
+   "returned": "2026-12-11 01:08",
    "savedAt": "2026-12-09 11:10",
    "sup": [
     {
@@ -12818,7 +12924,271 @@
   },
   "id": "r1796789424983476",
   "kind": "record",
-  "updated_at": "2026-12-09T04:17:08.721+00:00"
+  "updated_at": "2026-12-10T18:08:30.498+00:00"
+ },
+ {
+  "data": {
+   "borrowIns": "Lens 10 mm 30°; ด้าม Hemoloc 5 / 10 / 12 mm",
+   "borrowSup": "",
+   "by": "วริศราภรณ์",
+   "by2": "",
+   "caseId": "c25",
+   "caseName": "LC ยืมBPK",
+   "date": "2026-12-10",
+   "doctor": "",
+   "editedAt": "2026-12-11 01:06",
+   "id": "r1796890577782671",
+   "ins": [
+    {
+     "from": "",
+     "n": "Lens 10 mm 0°",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Lens 10 mm 30°",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "Set camera",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "สายน้ำฟ้าขาว",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Suction and irrigate",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "กระป๋องน้ำ LC",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Cautery cable LC",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "LC set",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "ด้าม Hemoloc 5 / 10 / 12 mm",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "Pressure bag",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "set minor",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Cath set",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Valley lab",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Tray Mayo",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Basin + ขัน",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "เครื่องvenaflow",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "ถุงใส่ชิ้นเนื้อ",
+     "s": "O"
+    }
+   ],
+   "returned": "",
+   "savedAt": "2026-12-10 15:16",
+   "sup": [
+    {
+     "from": "",
+     "n": "Surgical trocar 12 mm (D12LT)",
+     "q": "2",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Dilating tip trocar 5 mm (D5LT)",
+     "q": "2",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Ligamex 5 mm / 12 mm",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Polymer clip 5 / 10 / 12 mm",
+     "q": "2",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Endo scissor 5 mm",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Trocar 5mm#EZ torcar",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Vicryl 0 vcp9221",
+     "q": "2",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Monocryl 4-0 (MCP3205) Cutting BPK",
+     "q": "2",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Vicryl 4-0 (VCP426 ) Cutting",
+     "q": "2",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Steri-Strip 1/4 x 4 นิ้ว (ส้ม) R1546",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Opsite Post op 6.5x5 cm",
+     "q": "4",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "syring 10ml.",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Sterile gel 4g.",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Blade No.15",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Foley cath no.14",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Urine bag",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Hand Control Electrosurgical pencil",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Crd liner3L",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Suction Tubing 6mm x 3.0 m (10ft)",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Gauze Sponges Sterile X-ray Detec.4x4 8ply 10pcs (BPK)",
+     "q": "2",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Gauze Sterile 4x4 8ply 10 pcs",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "ABD 6x18 (BPK)",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Scrub set A",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Universal set #70-1006-SE",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Venaflow elite calf cuff",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "กระปุกใส่นิ่ว",
+     "q": "1",
+     "s": "O"
+    }
+   ]
+  },
+  "id": "r1796890577782671",
+  "kind": "record",
+  "updated_at": "2026-12-10T18:06:16.707+00:00"
  },
  {
   "data": {
