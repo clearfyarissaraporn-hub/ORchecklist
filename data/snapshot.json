@@ -13192,6 +13192,159 @@
  },
  {
   "data": {
+   "borrowIns": "ขาหยั่งดำ ← สิริโรจน์",
+   "borrowSup": "",
+   "by": "วริศราภรณ์",
+   "by2": "วริศราภรณ์",
+   "caseId": "c26",
+   "caseName": "Lap ovarian cyst / TLH",
+   "date": "2026-12-14",
+   "doctor": "",
+   "editedAt": "",
+   "id": "r1797223997079303",
+   "ins": [
+    {
+     "from": "",
+     "n": "Laparoscope set",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Lens 5 mm / 10 mm",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Cautery cable micro jaw",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Cautery cable LC",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Uterine elevator",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Endo Allis",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Vaginal speculum L",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "สายน้ำฟ้าขาว",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Suction and irrigate",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "กระป๋องน้ำ LC",
+     "s": ""
+    },
+    {
+     "from": "สิริโรจน์",
+     "n": "ขาหยั่งดำ",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "เครื่อง Ligasure",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Gynaecology set",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Vagina tube / Uterine sound / Needle handle LC (TLH)",
+     "s": ""
+    }
+   ],
+   "returned": "",
+   "savedAt": "2026-12-14 11:53",
+   "sup": [
+    {
+     "from": "",
+     "n": "Dilating tip trocar 5 mm with stability sleeve (D5LT)",
+     "q": "4",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Surgical trocar 11 mm bladeless (B11LT)",
+     "q": "2",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Surgical trocar 12 mm (D12LT)",
+     "q": "1",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Bipolar macro jaw (Ebfo1)",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Ligasure blunt / Maryland 37 cm",
+     "q": "1 / 1",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Endo scissor 5 mm",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Endobag 3x6 / 5x8",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Interceed 3x4",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "V-loc 180 (No.0316)  [TLH]",
+     "q": "2",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "ไหมตามใบเตรียมแพทย์",
+     "q": "",
+     "s": ""
+    }
+   ]
+  },
+  "id": "r1797223997079303",
+  "kind": "record",
+  "updated_at": "2026-12-14T04:53:17.081+00:00"
+ },
+ {
+  "data": {
    "bkAt": "2026-11-27 14:38",
    "font": "mali",
    "fontV": 2,
