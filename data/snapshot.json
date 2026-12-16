@@ -13419,6 +13419,22 @@
    "by2": "วริศราภรณ์",
    "caseId": "n1797270218364",
    "caseName": "remove implant",
+   "chk": {
+    "recv": {
+     "ins:set off screw": {
+      "v": "ok"
+     }
+    },
+    "recvAt": "2026-12-16 11:19",
+    "recvBy": "กัญญาณัฐ",
+    "ret": {
+     "ins:set off screw": {
+      "v": "ok"
+     }
+    },
+    "retAt": "2026-12-16 11:19",
+    "retBy": "วริศราภรณ์"
+   },
    "date": "2026-12-15",
    "doctor": "",
    "editedAt": "",
@@ -13430,13 +13446,282 @@
      "s": "B"
     }
    ],
-   "returned": "",
+   "returned": "2026-12-16 11:19 (วริศราภรณ์)",
    "savedAt": "2026-12-15 00:44",
    "sup": []
   },
   "id": "r1797270283709930",
   "kind": "record",
-  "updated_at": "2026-12-14T17:44:43.71+00:00"
+  "updated_at": "2026-12-16T04:19:21.3+00:00"
+ },
+ {
+  "data": {
+   "borrowIns": "Set camera ← bpk; สายน้ำฟ้าขาว ← bpk; Suction and irrigate ← bpk; จุกเสียบสายน้ำ ← bpk; จุกgas ← bpk; สายแก๊ส+สายน้ำ ← bpk; Pressure bag ← bpk; ด้าม Hemoloc 5 / 10 / 12 mm ← bpk; Len 10mm บริษัท ← ิbpk; กระป๋องน้ำ LC ← bpk",
+   "borrowSup": "",
+   "by": "วริศราภรณ์",
+   "by2": "วริศราภรณ์",
+   "caseId": "n1795434108824",
+   "caseName": "LCบริษัท",
+   "date": "2026-12-16",
+   "doctor": "",
+   "editedAt": "2026-12-16 11:24",
+   "id": "r1797394959964220",
+   "ins": [
+    {
+     "from": "bpk",
+     "n": "Set camera",
+     "s": "B"
+    },
+    {
+     "from": "bpk",
+     "n": "สายน้ำฟ้าขาว",
+     "s": "B"
+    },
+    {
+     "from": "bpk",
+     "n": "Suction and irrigate",
+     "s": "B"
+    },
+    {
+     "from": "bpk",
+     "n": "จุกเสียบสายน้ำ",
+     "s": "B"
+    },
+    {
+     "from": "bpk",
+     "n": "จุกgas",
+     "s": "B"
+    },
+    {
+     "from": "bpk",
+     "n": "สายแก๊ส+สายน้ำ",
+     "s": "B"
+    },
+    {
+     "from": "bpk",
+     "n": "Pressure bag",
+     "s": "B"
+    },
+    {
+     "from": "bpk",
+     "n": "ด้าม Hemoloc 5 / 10 / 12 mm",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "set minor",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Cath set",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Tray Mayo",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Valley lab",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Set Lapบริษัท",
+     "s": "O"
+    },
+    {
+     "from": "ิbpk",
+     "n": "Len 10mm บริษัท",
+     "s": "B"
+    },
+    {
+     "from": "bpk",
+     "n": "กระป๋องน้ำ LC",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "Endo scrisor(reusd)",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "ถุงใส่ชิ้นเนื้อ",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Basin + ขัน",
+     "s": "O"
+    }
+   ],
+   "returned": "",
+   "savedAt": "2026-12-16 11:22",
+   "sup": [
+    {
+     "from": "",
+     "n": "Vicryl 0 vcp9221",
+     "q": "2",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Gauze Sponges Sterile X-ray Detec.4x4 8ply 10pcs (BPK)",
+     "q": "2",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Buffered formalin10%180ml",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Universal set #70-1006-SE",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Sterile gel 4g.",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "ABD 6x18 (BPK)",
+     "q": "2",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Trocar 12mm#B12LT",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Trocar 5mm#B5LT",
+     "q": "2",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Trocar 5mm#EZ torcar",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Polymer clip 5 / 10 / 12 mm",
+     "q": "2",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Ligamex 5 mm",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Endo scissor 5 mm",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Foley cath no.14",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Urine bag",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Sterile strip1/4 R1546",
+     "q": "4",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Opsite Post op 6.5x5 cm",
+     "q": "4",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Glove sterile",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Blade No.15",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Crd liner3L",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Gauze Sterile 4x4 8ply 10 pcs",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Hand Control Electrosurgical pencil",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Valleylab REM plate",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Monocryl 4-0 (MCP3205) Cutting BPK",
+     "q": "2",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Suction Tubing 6mm x 3.0 m (10ft)",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Venaflow elite calf cuff",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "ืื0.9%NSS1000ml IV",
+     "q": "1",
+     "s": "O"
+    }
+   ]
+  },
+  "id": "r1797394959964220",
+  "kind": "record",
+  "updated_at": "2026-12-16T04:24:53.367+00:00"
  },
  {
   "data": {
