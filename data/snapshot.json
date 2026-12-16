@@ -13725,6 +13725,148 @@
  },
  {
   "data": {
+   "borrowIns": "Small fragment ← OR BPK; LCP 3.5 set ← OR BPK; Set General ← OR BPK; Set Reduction ← OR BPK",
+   "borrowSup": "",
+   "by": "วริศราภรณ์",
+   "by2": "วริศราภรณ์",
+   "caseId": "c1",
+   "caseName": "ORIF Philos plate",
+   "chk": {
+    "recv": {
+     "ins:LCP 3.5 set": {
+      "v": "ok"
+     },
+     "ins:Set General": {
+      "v": "ok"
+     },
+     "ins:Set Reduction": {
+      "v": "ok"
+     },
+     "ins:Small fragment": {
+      "v": "ok"
+     }
+    },
+    "recvAt": "2026-12-16 19:17",
+    "recvBy": "วริศราภรณ์",
+    "ret": {
+     "ins:LCP 3.5 set": {
+      "v": "ok"
+     },
+     "ins:Set General": {
+      "v": "ok"
+     },
+     "ins:Set Reduction": {
+      "v": "ok"
+     },
+     "ins:Small fragment": {
+      "v": "ok"
+     }
+    },
+    "retAt": "2026-12-17 00:35",
+    "retBy": "วริศราภรณ์"
+   },
+   "date": "2026-12-16",
+   "doctor": "",
+   "editedAt": "2026-12-16 17:55",
+   "id": "r1797418492995283",
+   "ins": [
+    {
+     "from": "OR BPK",
+     "n": "Small fragment",
+     "s": "B"
+    },
+    {
+     "from": "OR BPK",
+     "n": "LCP 3.5 set",
+     "s": "B"
+    },
+    {
+     "from": "OR BPK",
+     "n": "Set General",
+     "s": "B"
+    },
+    {
+     "from": "OR BPK",
+     "n": "Set Reduction",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "set minor",
+     "s": "O"
+    }
+   ],
+   "returned": "2026-12-17 00:35 (วริศราภรณ์)",
+   "savedAt": "2026-12-16 17:54",
+   "sup": [
+    {
+     "from": "",
+     "n": "Plate (ระบุชนิด: LCP / Philos / Hook / DMT / Narrow / L plate / Radius)",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Screw (ระบุชนิด/ขนาด)",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Screw cortex Extra long",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "ลวด no.23 / K-wire (TWB)",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "ไหมตามใบเตรียมแพทย์",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Radivac drain no.8 / 200 ml / 600 ml",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Image intensifier cover",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Ioban 6650",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Leukostrip 13x102",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Esmarch / Webril / Conform / EB (ระบุ)",
+     "q": "",
+     "s": ""
+    }
+   ]
+  },
+  "id": "r1797418492995283",
+  "kind": "record",
+  "updated_at": "2026-12-16T17:35:14.215+00:00"
+ },
+ {
+  "data": {
    "bkAt": "2026-11-27 14:38",
    "font": "mali",
    "fontV": 2,
