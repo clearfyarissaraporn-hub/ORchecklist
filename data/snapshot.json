@@ -4960,6 +4960,19 @@
   "data": {
    "from": "",
    "grp": "เพิ่มจากเคส",
+   "n": "Plate LCP distal medial tibia (4.5)",
+   "or": false,
+   "stock": "",
+   "t": "ins"
+  },
+  "id": "ins|plate lcp distal medial tibia (4.5)",
+  "kind": "item",
+  "updated_at": "2026-12-17T01:09:46.804+00:00"
+ },
+ {
+  "data": {
+   "from": "",
+   "grp": "เพิ่มจากเคส",
    "n": "Plate low bend ( 3.5 )",
    "or": false,
    "stock": "",
@@ -5066,6 +5079,19 @@
   "id": "ins|ruler",
   "kind": "item",
   "updated_at": "2026-11-23T02:25:27.475+00:00"
+ },
+ {
+  "data": {
+   "from": "",
+   "grp": "เพิ่มจากเคส",
+   "n": "Screw cortex Extra long",
+   "or": false,
+   "stock": "",
+   "t": "ins"
+  },
+  "id": "ins|screw cortex extra long",
+  "kind": "item",
+  "updated_at": "2026-12-17T01:14:01.073+00:00"
  },
  {
   "data": {
@@ -7706,6 +7732,19 @@
   "id": "sup|esifix 4 inch ( sterile )",
   "kind": "item",
   "updated_at": "2026-11-23T02:25:27.849+00:00"
+ },
+ {
+  "data": {
+   "from": "",
+   "grp": "เพิ่มจากเคส",
+   "n": "Esmarch",
+   "or": false,
+   "stock": "",
+   "t": "sup"
+  },
+  "id": "sup|esmarch",
+  "kind": "item",
+  "updated_at": "2026-12-17T01:09:46.804+00:00"
  },
  {
   "data": {
@@ -13867,6 +13906,626 @@
  },
  {
   "data": {
+   "borrowIns": "Set General; Set Reduction; Instrument 4.5; Basic set; Screw set; LCP 4.5 set; Plate LCP distal medial tibia (4.5); plate extra long; Esmarch; screw extra long",
+   "borrowSup": "",
+   "by": "วริศราภรณ์",
+   "by2": "วริศราภรณ์",
+   "caseId": "c7",
+   "caseName": "ORIF distal medial tibia LCP (DMT)",
+   "date": "2026-12-16",
+   "doctor": "",
+   "editedAt": "",
+   "id": "r179746978680313",
+   "ins": [
+    {
+     "from": "",
+     "n": "Set General",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "Set Reduction",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "Instrument 4.5",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "Basic set",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "Screw set",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "LCP 4.5 set",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "LCP 3.5 set",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Small fragment",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Plate LCP distal medial tibia (4.5)",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "plate extra long",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "Esmarch",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "screw extra long",
+     "s": "B"
+    }
+   ],
+   "returned": "",
+   "savedAt": "2026-12-17 08:09",
+   "sup": [
+    {
+     "from": "",
+     "n": "Plate (ระบุชนิด: LCP / Philos / Hook / DMT / Narrow / L plate / Radius)",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Screw (ระบุชนิด/ขนาด)",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Screw cortex Extra long",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "ลวด no.23 / K-wire (TWB)",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "ไหมตามใบเตรียมแพทย์",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Radivac drain no.8 / 200 ml / 600 ml",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Image intensifier cover",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Ioban 6650",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Leukostrip 13x102",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Esmarch ",
+     "q": "",
+     "s": ""
+    }
+   ]
+  },
+  "id": "r179746978680313",
+  "kind": "record",
+  "updated_at": "2026-12-17T01:09:46.804+00:00"
+ },
+ {
+  "data": {
+   "borrowIns": "Set External fix; T handle; T universal ; ประแจ",
+   "borrowSup": "",
+   "by": "วริศราภรณ์",
+   "by2": "วริศราภรณ์",
+   "caseId": "c9",
+   "caseName": "External fix",
+   "date": "2026-12-16",
+   "doctor": "",
+   "editedAt": "",
+   "id": "r1797469842517105",
+   "ins": [
+    {
+     "from": "",
+     "n": "Set External fix",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "T handle",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "T universal ",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "Set General",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Set Reduction",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "ประแจ",
+     "s": "B"
+    }
+   ],
+   "returned": "",
+   "savedAt": "2026-12-17 08:10",
+   "sup": [
+    {
+     "from": "",
+     "n": "Pin / Rod ชุด External fix (ระบุ)",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "ไหมตามใบเตรียมแพทย์",
+     "q": "",
+     "s": ""
+    }
+   ]
+  },
+  "id": "r1797469842517105",
+  "kind": "record",
+  "updated_at": "2026-12-17T01:10:42.518+00:00"
+ },
+ {
+  "data": {
+   "borrowIns": "Set proximal tibia (plate อยู่ในชุด); Pelvic clamp; Depth gauge long; Bone hook; Screw cortex Extra long; Set chisel; Drill long 2.5; Set L plate proximal tibia",
+   "borrowSup": "",
+   "by": "วริศราภรณ์",
+   "by2": "วริศราภรณ์",
+   "caseId": "c14",
+   "caseName": "ORIF proximal lateral tibia",
+   "date": "2026-12-16",
+   "doctor": "",
+   "editedAt": "",
+   "id": "r1797470041072949",
+   "ins": [
+    {
+     "from": "",
+     "n": "Set proximal tibia (plate อยู่ในชุด)",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "Set basic",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Set General",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Set Reduction",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Pelvic clamp",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "Instrument 4.5",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Depth gauge long",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "Bone hook",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "Bone curette",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Screw cortex Extra long",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "Set chisel",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "Drill long 2.5",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "Set L plate proximal tibia",
+     "s": "B"
+    }
+   ],
+   "returned": "",
+   "savedAt": "2026-12-17 08:14",
+   "sup": [
+    {
+     "from": "",
+     "n": "Plate (ระบุชนิด: LCP / Philos / Hook / DMT / Narrow / L plate / Radius)",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Screw (ระบุชนิด/ขนาด)",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Screw cortex Extra long",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "ลวด no.23 / K-wire (TWB)",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "ไหมตามใบเตรียมแพทย์",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Radivac drain no.8 / 200 ml / 600 ml",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Image intensifier cover",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Ioban 6650",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Leukostrip 13x102",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Esmarch / Webril / Conform / EB (ระบุ)",
+     "q": "",
+     "s": ""
+    }
+   ]
+  },
+  "id": "r1797470041072949",
+  "kind": "record",
+  "updated_at": "2026-12-17T01:14:01.073+00:00"
+ },
+ {
+  "data": {
+   "borrowIns": "Lens 10 mm 0°; Lens 10 mm 30°; Set camera; Suction and irrigate; กระป๋องน้ำ LC; Cautery cable LC; LC set; ด้าม Hemoloc 5 / 10 / 12 mm",
+   "borrowSup": "",
+   "by": "ฮานีฟ",
+   "by2": "วรรณวิศา",
+   "caseId": "c25",
+   "caseName": "LC ยืมBPK",
+   "date": "2026-12-18",
+   "doctor": "พ.ชนิกานตร์",
+   "editedAt": "",
+   "id": "r1797495304689561",
+   "ins": [
+    {
+     "from": "",
+     "n": "Lens 10 mm 0°",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "Lens 10 mm 30°",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "Set camera",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "สายน้ำฟ้าขาว",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Suction and irrigate",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "กระป๋องน้ำ LC",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "Cautery cable LC",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "LC set",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "ด้าม Hemoloc 5 / 10 / 12 mm",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "Pressure bag",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "set minor",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Cath set",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Valley lab",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Tray Mayo",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Basin + ขัน",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "เครื่องvenaflow",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "ถุงใส่ชิ้นเนื้อ",
+     "s": "O"
+    }
+   ],
+   "returned": "",
+   "savedAt": "2026-12-17 15:15",
+   "sup": [
+    {
+     "from": "",
+     "n": "Surgical trocar 12 mm (D12LT)",
+     "q": "2",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Dilating tip trocar 5 mm (D5LT)",
+     "q": "2",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Ligamex 5 mm / 12 mm",
+     "q": "1",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Polymer clip 5 / 10 / 12 mm",
+     "q": "2",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Endo scissor 5 mm",
+     "q": "1",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Trocar 5mm#EZ torcar",
+     "q": "1",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Vicryl 0 vcp9221",
+     "q": "2",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Monocryl 4-0 (MCP3205) Cutting BPK",
+     "q": "2",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Vicryl 4-0 (VCP426 ) Cutting",
+     "q": "2",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Steri-Strip 1/4 x 4 นิ้ว (ส้ม) R1546",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Opsite Post op 6.5x5 cm",
+     "q": "4",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "syring 10ml.",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Sterile gel 4g.",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Blade No.15",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Foley cath no.14",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Urine bag",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Hand Control Electrosurgical pencil",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Crd liner3L",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Suction Tubing 6mm x 3.0 m (10ft)",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Gauze Sponges Sterile X-ray Detec.4x4 8ply 10pcs (BPK)",
+     "q": "2",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Gauze Sterile 4x4 8ply 10 pcs",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "ABD 6x18 (BPK)",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Scrub set A",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Universal set #70-1006-SE",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Venaflow elite calf cuff",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "กระปุกใส่นิ่ว",
+     "q": "1",
+     "s": "O"
+    }
+   ]
+  },
+  "id": "r1797495304689561",
+  "kind": "record",
+  "updated_at": "2026-12-17T08:15:04.69+00:00"
+ },
+ {
+  "data": {
    "bkAt": "2026-11-27 14:38",
    "font": "mali",
    "fontV": 2,
@@ -13933,6 +14592,280 @@
   "id": "ฮานีฟ",
   "kind": "staff",
   "updated_at": "2026-11-23T03:46:23.707+00:00"
+ },
+ {
+  "data": {
+   "caseId": "c25",
+   "caseName": "LC ยืมBPK",
+   "doctor": "พ.ชนิกานตร์",
+   "ins": [
+    {
+     "from": "",
+     "n": "Lens 10 mm 0°",
+     "q": "",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "Lens 10 mm 30°",
+     "q": "",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "Set camera",
+     "q": "",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "สายน้ำฟ้าขาว",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Suction and irrigate",
+     "q": "",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "กระป๋องน้ำ LC",
+     "q": "",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "Cautery cable LC",
+     "q": "",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "LC set",
+     "q": "",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "ด้าม Hemoloc 5 / 10 / 12 mm",
+     "q": "",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "Pressure bag",
+     "q": "",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "set minor",
+     "q": "",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Cath set",
+     "q": "",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Valley lab",
+     "q": "",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Tray Mayo",
+     "q": "",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Basin + ขัน",
+     "q": "",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "เครื่องvenaflow",
+     "q": "",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "ถุงใส่ชิ้นเนื้อ",
+     "q": "",
+     "s": "O"
+    }
+   ],
+   "key": "พ.ชนิกานตร์|c25",
+   "sup": [
+    {
+     "from": "",
+     "n": "Surgical trocar 12 mm (D12LT)",
+     "q": "2",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Dilating tip trocar 5 mm (D5LT)",
+     "q": "2",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Ligamex 5 mm / 12 mm",
+     "q": "1",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Polymer clip 5 / 10 / 12 mm",
+     "q": "2",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Endo scissor 5 mm",
+     "q": "1",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Trocar 5mm#EZ torcar",
+     "q": "1",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Vicryl 0 vcp9221",
+     "q": "2",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Monocryl 4-0 (MCP3205) Cutting BPK",
+     "q": "2",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Vicryl 4-0 (VCP426 ) Cutting",
+     "q": "2",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Steri-Strip 1/4 x 4 นิ้ว (ส้ม) R1546",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Opsite Post op 6.5x5 cm",
+     "q": "4",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "syring 10ml.",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Sterile gel 4g.",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Blade No.15",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Foley cath no.14",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Urine bag",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Hand Control Electrosurgical pencil",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Crd liner3L",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Suction Tubing 6mm x 3.0 m (10ft)",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Gauze Sponges Sterile X-ray Detec.4x4 8ply 10pcs (BPK)",
+     "q": "2",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Gauze Sterile 4x4 8ply 10 pcs",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "ABD 6x18 (BPK)",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Scrub set A",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Universal set #70-1006-SE",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Venaflow elite calf cuff",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "กระปุกใส่นิ่ว",
+     "q": "1",
+     "s": "O"
+    }
+   ],
+   "updatedAt": "2026-12-17 15:15"
+  },
+  "id": "พ.ชนิกานตร์|c25",
+  "kind": "template",
+  "updated_at": "2026-12-17T08:15:04.69+00:00"
  },
  {
   "data": {
