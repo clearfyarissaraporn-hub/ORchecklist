@@ -13501,6 +13501,76 @@
    "by2": "วริศราภรณ์",
    "caseId": "n1795434108824",
    "caseName": "LCบริษัท",
+   "chk": {
+    "recv": {
+     "ins:Len 10mm บริษัท": {
+      "v": "ok"
+     },
+     "ins:Pressure bag": {
+      "v": "ok"
+     },
+     "ins:Set camera": {
+      "v": "ok"
+     },
+     "ins:Suction and irrigate": {
+      "v": "ok"
+     },
+     "ins:กระป๋องน้ำ LC": {
+      "v": "ok"
+     },
+     "ins:จุกgas": {
+      "v": "ok"
+     },
+     "ins:จุกเสียบสายน้ำ": {
+      "v": "ok"
+     },
+     "ins:ด้าม Hemoloc 5 / 10 / 12 mm": {
+      "v": "ok"
+     },
+     "ins:สายน้ำฟ้าขาว": {
+      "v": "ok"
+     },
+     "ins:สายแก๊ส+สายน้ำ": {
+      "v": "ok"
+     }
+    },
+    "recvAt": "2026-12-18 11:02",
+    "recvBy": "วริศราภรณ์",
+    "ret": {
+     "ins:Len 10mm บริษัท": {
+      "v": "ok"
+     },
+     "ins:Pressure bag": {
+      "v": "ok"
+     },
+     "ins:Set camera": {
+      "v": "ok"
+     },
+     "ins:Suction and irrigate": {
+      "v": "ok"
+     },
+     "ins:กระป๋องน้ำ LC": {
+      "v": "ok"
+     },
+     "ins:จุกgas": {
+      "v": "ok"
+     },
+     "ins:จุกเสียบสายน้ำ": {
+      "v": "ok"
+     },
+     "ins:ด้าม Hemoloc 5 / 10 / 12 mm": {
+      "v": "ok"
+     },
+     "ins:สายน้ำฟ้าขาว": {
+      "v": "ok"
+     },
+     "ins:สายแก๊ส+สายน้ำ": {
+      "v": "ok"
+     }
+    },
+    "retAt": "2026-12-18 11:00",
+    "retBy": "วริศราภรณ์"
+   },
    "date": "2026-12-16",
    "doctor": "",
    "editedAt": "2026-12-16 11:24",
@@ -13760,7 +13830,7 @@
   },
   "id": "r1797394959964220",
   "kind": "record",
-  "updated_at": "2026-12-16T04:24:53.367+00:00"
+  "updated_at": "2026-12-18T04:04:16.762+00:00"
  },
  {
   "data": {
@@ -13912,6 +13982,76 @@
    "by2": "วริศราภรณ์",
    "caseId": "c7",
    "caseName": "ORIF distal medial tibia LCP (DMT)",
+   "chk": {
+    "recv": {
+     "ins:Basic set": {
+      "v": "ok"
+     },
+     "ins:Esmarch": {
+      "v": "ok"
+     },
+     "ins:Instrument 4.5": {
+      "v": "ok"
+     },
+     "ins:LCP 4.5 set": {
+      "v": "ok"
+     },
+     "ins:Plate LCP distal medial tibia (4.5)": {
+      "v": "ok"
+     },
+     "ins:Screw set": {
+      "v": "ok"
+     },
+     "ins:Set General": {
+      "v": "ok"
+     },
+     "ins:Set Reduction": {
+      "v": "ok"
+     },
+     "ins:plate extra long": {
+      "v": "ok"
+     },
+     "ins:screw extra long": {
+      "v": "ok"
+     }
+    },
+    "recvAt": "2026-12-18 11:01",
+    "recvBy": "วริศราภรณ์",
+    "ret": {
+     "ins:Basic set": {
+      "v": "ok"
+     },
+     "ins:Esmarch": {
+      "v": "ok"
+     },
+     "ins:Instrument 4.5": {
+      "v": "ok"
+     },
+     "ins:LCP 4.5 set": {
+      "v": "ok"
+     },
+     "ins:Plate LCP distal medial tibia (4.5)": {
+      "v": "ok"
+     },
+     "ins:Screw set": {
+      "v": "ok"
+     },
+     "ins:Set General": {
+      "v": "ok"
+     },
+     "ins:Set Reduction": {
+      "v": "ok"
+     },
+     "ins:plate extra long": {
+      "v": "ok"
+     },
+     "ins:screw extra long": {
+      "v": "ok"
+     }
+    },
+    "retAt": "2026-12-18 11:01",
+    "retBy": "วริศราภรณ์"
+   },
    "date": "2026-12-16",
    "doctor": "",
    "editedAt": "",
@@ -13978,7 +14118,7 @@
      "s": "B"
     }
    ],
-   "returned": "",
+   "returned": "2026-12-18 11:01 (วริศราภรณ์)",
    "savedAt": "2026-12-17 08:09",
    "sup": [
     {
@@ -14045,7 +14185,7 @@
   },
   "id": "r179746978680313",
   "kind": "record",
-  "updated_at": "2026-12-17T01:09:46.804+00:00"
+  "updated_at": "2026-12-18T04:01:32.698+00:00"
  },
  {
   "data": {
@@ -14055,6 +14195,40 @@
    "by2": "วริศราภรณ์",
    "caseId": "c9",
    "caseName": "External fix",
+   "chk": {
+    "recv": {
+     "ins:Set External fix": {
+      "v": "ok"
+     },
+     "ins:T handle": {
+      "v": "ok"
+     },
+     "ins:T universal ": {
+      "v": "ok"
+     },
+     "ins:ประแจ": {
+      "v": "ok"
+     }
+    },
+    "recvAt": "2026-12-18 11:01",
+    "recvBy": "วริศราภรณ์",
+    "ret": {
+     "ins:Set External fix": {
+      "v": "ok"
+     },
+     "ins:T handle": {
+      "v": "ok"
+     },
+     "ins:T universal ": {
+      "v": "ok"
+     },
+     "ins:ประแจ": {
+      "v": "ok"
+     }
+    },
+    "retAt": "2026-12-18 11:01",
+    "retBy": "วริศราภรณ์"
+   },
    "date": "2026-12-16",
    "doctor": "",
    "editedAt": "",
@@ -14091,7 +14265,7 @@
      "s": "B"
     }
    ],
-   "returned": "",
+   "returned": "2026-12-18 11:01 (วริศราภรณ์)",
    "savedAt": "2026-12-17 08:10",
    "sup": [
     {
@@ -14110,7 +14284,7 @@
   },
   "id": "r1797469842517105",
   "kind": "record",
-  "updated_at": "2026-12-17T01:10:42.518+00:00"
+  "updated_at": "2026-12-18T04:01:50.344+00:00"
  },
  {
   "data": {
@@ -14120,6 +14294,64 @@
    "by2": "วริศราภรณ์",
    "caseId": "c14",
    "caseName": "ORIF proximal lateral tibia",
+   "chk": {
+    "recv": {
+     "ins:Bone hook": {
+      "v": "ok"
+     },
+     "ins:Depth gauge long": {
+      "v": "ok"
+     },
+     "ins:Drill long 2.5": {
+      "v": "ok"
+     },
+     "ins:Pelvic clamp": {
+      "v": "ok"
+     },
+     "ins:Screw cortex Extra long": {
+      "v": "ok"
+     },
+     "ins:Set L plate proximal tibia": {
+      "v": "ok"
+     },
+     "ins:Set chisel": {
+      "v": "ok"
+     },
+     "ins:Set proximal tibia (plate อยู่ในชุด)": {
+      "v": "ok"
+     }
+    },
+    "recvAt": "2026-12-18 11:03",
+    "recvBy": "วริศราภรณ์",
+    "ret": {
+     "ins:Bone hook": {
+      "v": "ok"
+     },
+     "ins:Depth gauge long": {
+      "v": "ok"
+     },
+     "ins:Drill long 2.5": {
+      "v": "ok"
+     },
+     "ins:Pelvic clamp": {
+      "v": "ok"
+     },
+     "ins:Screw cortex Extra long": {
+      "v": "ok"
+     },
+     "ins:Set L plate proximal tibia": {
+      "v": "ok"
+     },
+     "ins:Set chisel": {
+      "v": "ok"
+     },
+     "ins:Set proximal tibia (plate อยู่ในชุด)": {
+      "v": "ok"
+     }
+    },
+    "retAt": "2026-12-18 11:03",
+    "retBy": "วริศราภรณ์"
+   },
    "date": "2026-12-16",
    "doctor": "",
    "editedAt": "",
@@ -14258,7 +14490,7 @@
   },
   "id": "r1797470041072949",
   "kind": "record",
-  "updated_at": "2026-12-17T01:14:01.073+00:00"
+  "updated_at": "2026-12-18T04:03:50.074+00:00"
  },
  {
   "data": {
@@ -14268,6 +14500,64 @@
    "by2": "วรรณวิศา",
    "caseId": "c25",
    "caseName": "LC ยืมBPK",
+   "chk": {
+    "recv": {
+     "ins:Cautery cable LC": {
+      "v": "ok"
+     },
+     "ins:LC set": {
+      "v": "ok"
+     },
+     "ins:Lens 10 mm 0°": {
+      "v": "ok"
+     },
+     "ins:Lens 10 mm 30°": {
+      "v": "ok"
+     },
+     "ins:Set camera": {
+      "v": "ok"
+     },
+     "ins:Suction and irrigate": {
+      "v": "ok"
+     },
+     "ins:กระป๋องน้ำ LC": {
+      "v": "ok"
+     },
+     "ins:ด้าม Hemoloc 5 / 10 / 12 mm": {
+      "v": "ok"
+     }
+    },
+    "recvAt": "2026-12-18 11:01",
+    "recvBy": "วริศราภรณ์",
+    "ret": {
+     "ins:Cautery cable LC": {
+      "v": "ok"
+     },
+     "ins:LC set": {
+      "v": "ok"
+     },
+     "ins:Lens 10 mm 0°": {
+      "v": "ok"
+     },
+     "ins:Lens 10 mm 30°": {
+      "v": "ok"
+     },
+     "ins:Set camera": {
+      "v": "ok"
+     },
+     "ins:Suction and irrigate": {
+      "v": "ok"
+     },
+     "ins:กระป๋องน้ำ LC": {
+      "v": "ok"
+     },
+     "ins:ด้าม Hemoloc 5 / 10 / 12 mm": {
+      "v": "ok"
+     }
+    },
+    "retAt": "2026-12-18 11:02",
+    "retBy": "วริศราภรณ์"
+   },
    "date": "2026-12-18",
    "doctor": "พ.ชนิกานตร์",
    "editedAt": "",
@@ -14359,7 +14649,7 @@
      "s": "O"
     }
    ],
-   "returned": "",
+   "returned": "2026-12-18 11:02 (วริศราภรณ์)",
    "savedAt": "2026-12-17 15:15",
    "sup": [
     {
@@ -14522,7 +14812,7 @@
   },
   "id": "r1797495304689561",
   "kind": "record",
-  "updated_at": "2026-12-17T08:15:04.69+00:00"
+  "updated_at": "2026-12-18T04:02:00.282+00:00"
  },
  {
   "data": {
