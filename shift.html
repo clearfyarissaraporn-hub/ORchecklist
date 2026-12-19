@@ -61,6 +61,32 @@ nav button[aria-current=true]{background:var(--acs);color:var(--ac);font-weight:
 nav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 pre{white-space:pre-wrap;font:14px/1.55 'Sarabun',sans-serif;background:var(--bg);border-radius:12px;padding:12px;margin:0 0 10px}
 #toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:99px;font-size:14px;display:none;z-index:9;max-width:90%}
+/* ===== ธีมพาสเทลเดียวกับแอปยืมของ ===== */
+:root,:root{--bg:#fff7e3;--card:#fff;--ink:#5a4032;--mut:#9a8271;--line:#f3d9e3;--ac:#2f6f7a;--acs:#d3eef2;--ok:#2f6f7a;--oks:#d3eef2;--bad:#a3486a;--bads:#ffe3ee;--warn:#8a5a14;--warns:#fff0d6;--sh:#f0d6e0}
+@media(prefers-color-scheme:dark){:root{--bg:#fff7e3;--card:#fff;--ink:#5a4032;--mut:#9a8271;--line:#f3d9e3;--ac:#2f6f7a;--acs:#d3eef2;--ok:#2f6f7a;--oks:#d3eef2;--bad:#a3486a;--bads:#ffe3ee;--warn:#8a5a14;--warns:#fff0d6}.btn.p{color:#fff}}
+body{padding-bottom:110px}
+header{background:#fff7e3ee;backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+h1{font-size:17px;color:#3b2a20}h2{font-weight:700;color:#3b2a20}h3{color:var(--mut)}
+#st{background:#e1f0f9;color:#3b6f8a;font-weight:600}
+input[type=text],input[type=date],select,textarea{border:1.5px solid #efd6df;background:#fffdfb;border-radius:12px}
+input:focus,textarea:focus,select:focus,button:focus-visible{outline:2px solid #ffc0da;outline-offset:1px;border-color:#ff9fbd}
+.card{border-radius:24px;border-color:var(--line);box-shadow:0 4px 0 var(--sh),0 10px 18px rgba(138,98,72,.08)}
+.item{border-radius:18px;border-color:var(--line);box-shadow:0 2px 0 #f5e3ea}
+.seg button,.btn{border:1px solid #f0d8e2;border-radius:14px;box-shadow:0 3px 0 var(--sh);background:#fff;color:var(--ink)}
+.seg button[aria-pressed=true]{border-color:#8acdd7;background:#d3eef2;color:#2f6f7a;box-shadow:0 3px 0 #b4e3ec}
+.seg button[data-t=yes][aria-pressed=true],.seg button[data-t=didnt][aria-pressed=true]{border-color:#ff9fbd;background:#ffe3ee;color:#a3486a;box-shadow:0 3px 0 #ffc0da}
+.seg button[data-t=req][aria-pressed=true]{border-color:#ba7517;background:#fff0d6;color:#633806;box-shadow:0 3px 0 #f0d9a8}
+.btn.p{background:linear-gradient(#ffc0da,#ff9fbd);border:0;color:#fff;box-shadow:0 4px 0 #e0789f;text-shadow:0 1px 0 #d96b92;font-weight:700}
+.tag{background:#e1f0f9;color:#3b6f8a}.tag.w2{background:#fff0d6;color:#8a5a14}.tag.b2{background:#ffe3ee;color:#a3486a}.tag.g2{background:#d3eef2;color:#2f6f7a}
+.task{background:#fffaf0;border:1px dashed #f0d8e2}
+.fu{border-radius:16px;box-shadow:0 2px 0 #f5e3ea}
+.fu input,input[type=checkbox]{accent-color:#3a97a6}
+.guide{background:#fff0d6;border-color:#f0d9a8;color:var(--ink);border-radius:16px}.guide b{color:#8a5a14}
+.bar{background:#f7e1eb}.bar i{background:linear-gradient(90deg,#8acdd7,#4aa9b9)}
+pre{background:#fffaf0;border:1px solid var(--line)}
+nav{left:12px;right:12px;bottom:12px;max-width:696px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:26px;box-shadow:0 4px 0 var(--sh),0 10px 24px rgba(138,98,72,.14);padding:6px}
+nav button[aria-current=true]{background:linear-gradient(#f7e1eb,#ffc0da);color:#5a4032;font-weight:700;box-shadow:0 3px 0 #ff9fbd;border-radius:20px}
+#toast{background:#5a4032;color:#fff;bottom:100px}
 </style>
 
 <header><div class="w">
