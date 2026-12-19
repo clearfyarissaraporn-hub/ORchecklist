@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>ส่งเวร OR · HUB OR</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#f4f8f9;--card:#fff;--ink:#17262b;--mut:#4d6269;--line:#cfdce0;--ac:#17707f;--acs:#dff0f3;--ok:#1f6f45;--oks:#dff3e7;--bad:#b4400f;--bads:#fbe6dc;--warn:#7d5200;--warns:#fdf0d2}
+@media(prefers-color-scheme:dark){:root{--bg:#101a1d;--card:#182428;--ink:#e6f0f2;--mut:#a3b8bf;--line:#2c3f45;--ac:#5cc0d0;--acs:#1b3a41;--ok:#6cd39a;--oks:#173626;--bad:#ff9d6e;--bads:#40241a;--warn:#f0c560;--warns:#3b2f10}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 'Sarabun',sans-serif;padding-bottom:84px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@page{size:A4;margin:0}#pa{display:none}@media print{body>*:not(#pa){display:none!important}#pa{display:block!important}#pa .sheet{height:1122px;overflow:hidden;page-break-after:always;break-after:page}#pa .sheet:last-child{page-break-after:auto;break-after:auto}body{background:#fff;padding:0}}
+</style>
+</head>
+<body>
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:10px 14px 8px}
+.w{max-width:720px;margin:0 auto}
+h1{font-size:18px;margin:0;display:flex;justify-content:space-between;align-items:center;gap:8px}
+#st{font-size:12px;font-weight:500;color:var(--mut);background:var(--acs);padding:2px 10px;border-radius:99px}
+.ctx{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.ctx label{font-size:12px;color:var(--mut);display:block}
+input[type=text],input[type=date],select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;min-height:42px}
+textarea{min-height:64px;resize:vertical}
+input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+main{max-width:720px;margin:0 auto;padding:12px 14px}
+.pane{display:none}.pane.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+h2{font-size:17px;margin:0 0 10px}h3{font-size:15px;margin:16px 0 8px;color:var(--mut)}
+.q{margin-bottom:14px}.ql{font-weight:700;margin-bottom:6px}.q textarea{margin-top:8px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button,.btn{min-height:44px;padding:6px 14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;font:inherit;font-weight:500;cursor:pointer}
+.seg button{flex:1;min-width:84px}
+.seg button[aria-pressed=true]{border-color:var(--ac);background:var(--acs);color:var(--ac);font-weight:700}
+.seg button[data-t=yes][aria-pressed=true]{border-color:var(--bad);background:var(--bads);color:var(--bad)}
+.seg button[data-t=no][aria-pressed=true],.seg button[data-t=do][aria-pressed=true]{border-color:var(--ok);background:var(--oks);color:var(--ok)}
+.seg button[data-t=req][aria-pressed=true]{border-color:var(--warn);background:var(--warns);color:var(--warn)}
+.seg button[data-t=didnt][aria-pressed=true]{border-color:var(--bad);background:var(--bads);color:var(--bad)}
+.btn.p{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:700}
+@media(prefers-color-scheme:dark){.btn.p{color:#08272d}}
+.btn.s{min-height:38px;font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.item{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;background:var(--card)}
+.item b{display:block}.m{color:var(--mut);font-size:13px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 9px;border-radius:99px;background:var(--acs);color:var(--ac);margin-right:4px}
+.tag.w2{background:var(--warns);color:var(--warn)}.tag.b2{background:var(--bads);color:var(--bad)}.tag.g2{background:var(--oks);color:var(--ok)}
+.task{margin:0 0 10px;padding:10px;border-radius:12px;background:var(--bg)}
+.chip{min-height:44px}
+.fu{display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:var(--card);min-height:44px;cursor:pointer}.fu input{width:22px;height:22px;margin-top:2px;flex:none}
+details{margin-bottom:10px}summary{cursor:pointer;min-height:36px;color:var(--mut)}
+.guide{background:var(--warns);color:var(--ink);border:1px solid var(--warn);border-radius:12px;padding:8px 12px;margin:8px 0;white-space:pre-wrap}.guide b{color:var(--warn);display:block;font-size:13px}
+.empty{color:var(--mut);text-align:center;padding:14px}
+.cue{font-size:13px;color:var(--warn);margin:4px 0}
+.sub{font-size:13px;color:var(--mut);margin:2px 0 6px;padding-left:10px;border-left:3px solid var(--line)}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 12px}.bar i{display:block;height:100%;background:var(--ac)}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:6}
+nav div{display:flex;width:100%;max-width:720px;gap:4px}
+nav button{flex:1;min-height:52px;border:0;background:none;color:var(--mut);font:inherit;font-size:13px;font-weight:500;border-radius:12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+nav button[aria-current=true]{background:var(--acs);color:var(--ac);font-weight:700}
+nav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+pre{white-space:pre-wrap;font:14px/1.55 'Sarabun',sans-serif;background:var(--bg);border-radius:12px;padding:12px;margin:0 0 10px}
+#toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:99px;font-size:14px;display:none;z-index:9;max-width:90%}
+</style>
+
+<header><div class="w">
+<h1>ส่งเวรห้องผ่าตัด <span class="row"><button class="btn s" data-a="man">คู่มือ</button><span id="st">กำลังเชื่อมต่อ…</span></span></h1>
+<div class="ctx">
+<div><label for="dt">วันที่</label><input type="date" id="dt"></div>
+<div><label for="by">ชื่อผู้บันทึก</label><input type="text" id="by" data-f="by" placeholder="พิมพ์ชื่อของคุณ" autocomplete="off"></div>
+</div>
+<div class="seg" id="shiftseg" style="margin-top:8px"></div>
+</div></header>
+
+<main>
+<section class="pane" id="p-dibuk"><div class="card"><h2>3. inven DBK (คลังพี่เนตร)</h2><p class="m" style="margin:-4px 0 12px">ใช้กับ: เวชภัณฑ์ที่ต้องเบิก / ค้างส่ง "ระดับคลัง" · ของเฉพาะเคสไปแท็บ "ส่งเวร"</p><div id="g-dibuk"></div><div id="f-dibuk"></div></div><h3>ติดตามเวชภัณฑ์ · คลังพี่เนตร</h3><div id="l-dibuk"></div></section>
+<section class="pane" id="p-bpk"><div class="card"><h2>4. inven BPK</h2><p class="m" style="margin:-4px 0 12px">ใช้กับ: เวชภัณฑ์ที่ต้องเบิก / ค้างส่ง "ระดับคลัง" · ของเฉพาะเคสไปแท็บ "ส่งเวร"</p><div id="g-bpk"></div><div id="f-bpk"></div></div><h3>ติดตามเวชภัณฑ์ · คลัง BPK</h3><div id="l-bpk"></div></section>
+<section class="pane" id="p-case"><div class="card"><h2 id="ch-case">2. ส่งเวรเคส</h2><p class="m" style="margin:-4px 0 12px">ใช้กับ: งานที่ต้องตามต่อ "รายเคส" (ชื่อเคส + แพทย์) · ของระดับคลังไปแท็บ inven DBK / inven BPK · เครื่องมือบริษัทไปแท็บ "บริษัท"</p><div id="g-case"></div><div id="f-case"></div></div><h3>เคสที่ต้องติดตาม</h3><div id="l-case"></div></section>
+<section class="pane" id="p-co"><div class="card"><h2 id="ch-co">5. เครื่องมือบริษัท</h2><p class="m" style="margin:-4px 0 12px">ใช้กับ: เครื่องมือที่เป็นของ "บริษัท" วางหรือคืน · ยืม/คืนกับโรงพยาบาลหรือแผนกอื่นไปที่เช็คลิสต์ข้อ "การยืมและคืนเครื่องมือ"</p><div id="g-co"></div><div id="f-co"></div></div><h3>รายการเครื่องมือบริษัท</h3><div id="l-co"></div></section>
+<section class="pane on" id="p-check"><div id="l-check"></div></section>
+<section class="pane" id="p-sum"><div id="l-sum"></div></section>
+<section class="pane" id="p-man"><div id="l-man"></div></section>
+</main>
+
+<nav><div id="nav"></div></nav>
+<div id="toast" role="status"></div>
+
+<script>
+/* ===== ตัวเชื่อม HUB OR: ใช้ฐานข้อมูลเดียวกับแอปยืมของ (ตาราง or_store) ===== */
+(function(){
+const P=(function(){try{return window.parent!==window&&typeof window.parent.hubCfg==='function'?window.parent:null}catch(e){return null}})();
+const LSg=k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}};
+const cfg=()=>P?P.hubCfg():{api:LSg('or_url'),key:LSg('or_dbkey')};
+const cloud=()=>{const c=cfg();return !!(c.api&&c.key)};
+async function sb(method,path,body,prefer){const c=cfg(),h={'Content-Type':'application/json',apikey:c.key};if(c.key.indexOf('eyJ')===0)h.Authorization='Bearer '+c.key;if(prefer)h.Prefer=prefer;
+let res;try{res=await fetch(c.api.replace(/^(https?:\/\/[^\/\s]+).*$/,'$1')+'/rest/v1/'+path,{method,headers:h,body:body?JSON.stringify(body):undefined})}catch(e){throw new Error('offline')}
+const tx=await res.text();if(!res.ok){const er=new Error('db '+res.status);er.code='http_'+res.status;throw er}return tx?JSON.parse(tx):null}
+const lrows=()=>{try{const j=JSON.parse(LSg('or_local_v1')||'null');if(Array.isArray(j))return j}catch(e){}return[]};
+const lsave=r=>{try{localStorage.setItem('or_local_v1',JSON.stringify(r))}catch(e){}};
+const cache={};let loaded=false;const subs=[];
+const key=(k,i)=>k+'|'+i;
+const kindOf=c=>'sw_'+c;
+async function pull(){let rows;
+if(cloud())rows=await sb('GET','or_store?select=kind,id,data,updated_at&kind=like.sw_*&limit=5000');
+else rows=lrows().filter(r=>String(r.kind).indexOf('sw_')===0);
+Object.keys(cache).forEach(k=>delete cache[k]);rows.forEach(r=>{cache[key(r.kind,r.id)]=r});loaded=true;notify()}
+async function push(kind,id,data){const ts=new Date().toISOString(),row={kind,id,data,updated_at:ts};cache[key(kind,id)]=row;notify();
+if(cloud())await sb('POST','or_store?on_conflict=kind,id',[row],'resolution=merge-duplicates,return=minimal');
+else{const all=lrows(),k=all.findIndex(r=>r.kind===kind&&r.id===id);if(k>=0)all[k]=row;else all.push(row);lsave(all)}}
+function docSnap(kind,id){const r=cache[key(kind,id)];return{id,exists:!!r,data:()=>r?JSON.parse(JSON.stringify(r.data)):undefined,metadata:{fromCache:!loaded}}}
+function colSnap(kind,ord,lim){let rs=Object.keys(cache).map(k=>cache[k]).filter(r=>r.kind===kind);
+if(ord)rs.sort((a,b)=>{const x=a.data[ord.f]||0,y=b.data[ord.f]||0;return ord.d==='desc'?y-x:x-y});if(lim)rs=rs.slice(0,lim);
+return{docs:rs.map(r=>({id:r.id,data:()=>JSON.parse(JSON.stringify(r.data))})),metadata:{fromCache:!loaded}}}
+function notify(){subs.slice().forEach(f=>{try{f()}catch(e){}})}
+function split(path){const p=path.split('/');return{kind:kindOf(p[0]),id:p[1]}}
+function mkDoc(kind,id){return{
+onSnapshot(cb,err){const f=()=>cb(docSnap(kind,id));subs.push(f);if(loaded)f();return()=>{const i=subs.indexOf(f);if(i>=0)subs.splice(i,1)}},
+async get(){return docSnap(kind,id)},
+async set(d){await push(kind,id,d)},
+async update(p){const r=cache[key(kind,id)];await push(kind,id,Object.assign({},r?r.data:{},p))}}}
+const db={
+collection(c){const kind=kindOf(c);let ord=null,lim=0;const q={
+orderBy(f,d){ord={f,d:d||'asc'};return q},limit(n){lim=n;return q},
+onSnapshot(cb,err){const f=()=>cb(colSnap(kind,ord,lim));subs.push(f);if(loaded)f();return()=>{const i=subs.indexOf(f);if(i>=0)subs.splice(i,1)}},
+doc(id){return mkDoc(kind,id)}};return q},
+doc(path){const s=split(path);return mkDoc(s.kind,s.id)}};
+const downloads={async save(o){const d=o.data,blob=d instanceof Blob?d:new Blob([d],{type:/\.html$/.test(o.filename)?'text/html':'application/octet-stream'});
+const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=o.filename;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);return{status:'saved'}}};
+self.claude={use:async n=>n==='db'?db:n==='downloads'?downloads:null};
+const first=pull().catch(()=>{loaded=true;notify()});
+setInterval(()=>{if(!document.hidden&&cloud())pull().catch(()=>{})},12000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull().catch(()=>{})});
+window.__swLocal=()=>!cloud();
+})();
+</script>
+<script>
+const WH={dibuk:'inven DBK (คลังพี่เนตร)',bpk:'inven BPK'};
+const SH={m:'เช้า',a:'บ่าย',n:'ดึก'};
+const TASKS={cost:'ค่าใช้จ่าย',supply:'ตามเวชภัณฑ์',code:'เพิ่มโค้ด',tools:'จัดเครื่องมือ'};
+const TABS=[['check','เช็คลิสต์','M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9'],['case','ส่งเวร','M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01'],['dibuk','inven DBK','M3 8l9-5 9 5v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9 21v-7h6v7'],['bpk','inven BPK','M3 8l9-5 9 5v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9 21v-7h6v7'],['co','บริษัท','M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z'],['sum','สรุป','M4 4h16v16H4zM8 9h8M8 13h8M8 17h5']];
+const CHECK=[
+{s:'1. Check list on Case OR',r:[
+{g:'ตรวจสอบเครื่องมือ, เวชภัณฑ์ หรืออุปกรณ์พิเศษต่างๆ และนำเข้าห้องพร้อม Operation · จัดห้องผ่าตัดให้พร้อมใช้งาน',kids:[{id:'a1',t:'กรณีเคส 8.30 น. เครื่องมือพร้อมใช้ เข้าห้องพร้อมผ่าตัด',cue:'ถ้าของไม่ครบ ติ๊ก Do แล้วลงรายละเอียด'},{id:'a8',t:'การยืมและคืนเครื่องมือ',cue:'*กรณีที่รอส่งคืนตอนเช้า ลงรายละเอียด'}]},
+{id:'a3',t:'จัดเตรียมชาร์จก่อนเริ่ม Operation',sub:['เตรียมเอกสาร, เขียนเอกสารในส่วนที่สามารถเขียนล่วงหน้าได้','เตรียมใบค่าใช้จ่าย','เตรียมดึง Nurse note','ลงข้อมูลหน้า IMED','ค่าใช้จ่ายที่สามารถ Key ล่วงหน้าได้']},
+{id:'a4',t:'ลงทะเบียนในคอม + ลงทะเบียนในสมุด'},
+{id:'a7',t:'คีย์ค่าใช้จ่าย + เช็คค่าใช้จ่าย ในเคสทั้งหมด',cue:'รายการที่ยังขาดโค้ด ให้บันทึกที่แท็บ "ส่งเวร" ช่อง "เพิ่มโค้ด"'},
+]},
+{s:'2. Check list ประจำวัน',r:[
+{id:'b1',t:'Temperature ห้องต่างๆ'},{id:'b2',t:'เวชภัณฑ์'},{id:'b3',t:'เก็บของ sterile / เช็ค exp.'},{id:'b4',t:'check รถไหม'},{id:'b5',t:'check เครื่องมือที่แผนกอื่นยืม'},
+{id:'b6',t:'รับเครื่องมือพิเศษต่างๆ จากบริษัท เช็คกับสมุด เซ็นชื่อเรียบร้อย พร้อมส่งทำ sterile หรือจัดเก็บของ',cue:'ชื่อบริษัทและรายการเครื่องมือ ให้บันทึกที่แท็บ "บริษัท"'},{id:'b7',t:'รายการ instrument CSSD',opts:[['full','ครบ','do'],['owe','ค้างจ่าย','didnt'],['req','ขอเบิก','req']],track:1,cue:'ค้างจ่ายหรือขอเบิก ให้ลงรายละเอียด และบันทึกการติดตามด้านล่าง'}]},
+{s:'3. การติดตามเยี่ยมผู้ป่วยหลังผ่าตัด',r:[{id:'c1',t:'การติดตามเยี่ยมผู้ป่วยหลังผ่าตัด (เฉพาะ RN)',cue:'PN: ให้ลงชื่อ RN ที่ไปเยี่ยมชาร์จแทน · กรณีเคส case LA หรือไม่มีเคส เลือก N/A'}]},
+{s:'4. เตรียม Case สำหรับวันถัดไป',r:[
+{id:'d1',t:'เตรียมเครื่องมือ + เวชภัณฑ์ สำหรับทำเคสวันถัดไป',cue:'**กรณีของไม่ครบ ลงรายละเอียด**'},{id:'d2',t:'เตรียมชาร์จ + ลงใบผ่าตัดล่วงหน้าใน schedule OR + ถ่าย Case ผ่าตัด ลงในกลุ่มไลน์'},{id:'d6',t:'ยืมเครื่องมือล่วงหน้า 1 วัน',cue:'เครื่องมือที่ยืม'}]},
+{s:'5. การรายงาน Occurrence + huddle',r:[{id:'e1',t:'การรายงาน Occurrence',sub:['เช่น case re-op, case ที่ต้องรายงาน sup., case ที่เลื่อนผ่าตัดเนื่องจากเครื่องมือไม่พร้อมใช้งาน']},{id:'e2',t:'Huddle'}]},
+{s:'6. ส่งเวรเพิ่มเติม',r:[{id:'f1',t:'ส่งเวรเพิ่มเติม'}]}];
+const CHOICE=[['do','Do'],['didnt',"Didn't"],['na','N/A']];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const curShift=()=>{const h=new Date().getHours();return h>=8&&h<16?'m':h>=16?'a':'n'};
+const fd=d=>{try{return new Date(d+'T00:00').toLocaleDateString('th-TH',{day:'numeric',month:'short'})}catch(e){return d}};
+const blankCase=()=>({id:null,name:'',doc:'',kind:'',tasks:{cost:{on:0,ok:null,d:''},supply:{on:0,ok:null,d:''},code:{on:0,ok:null,d:''},tools:{on:0,ok:null,d:''}},other:{on:0,d:''}});
+const blankCo=()=>({id:null,company:'',has:null,act:'',detail:''});
+const blankWh=()=>({need:null,needD:'',back:null,backD:''});
+let S={tab:'check',date:today(),shift:curShift(),by:'',stock:{dibuk:blankWh(),bpk:blankWh()},cs:blankCase(),co:blankCo(),newTxt:'',addSec:-1,signName:'',prev:'check',gTarget:'',gText:'',pv:0};
+try{S.by=localStorage.getItem('or-by')||''}catch(e){}
+let unPrev=null,db=null,D={stock:[],cases:[],company:[],custom:[],guides:[],shiftDoc:null,prev:null},showClosed={dibuk:false,bpk:false,case:false,co:false},openNote={},openDel={},pend={},unShift=null;
+let cur={checks:{},notes:{},fu:{},sign:null,ready:false},saveT=0,saving=false,dirty=false;
+const hot=self.claude&&self.claude.hot;
+const touch=()=>{try{hot&&hot.snapshot&&hot.snapshot(()=>({tab:S.tab,stock:S.stock,cs:S.cs,co:S.co}))}catch(e){}};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',2600)};
+const setPath=(o,p,v)=>{const k=p.split('.');let x=o;for(let i=0;i<k.length-1;i++)x=x[k[i]];x[k[k.length-1]]=v};
+
+function seg(a,attrs,val,opts){return '<div class="seg">'+opts.map(([v,l,t])=>`<button data-a="${a}" ${attrs} data-v="${v}" data-t="${t||''}" aria-pressed="${val===v}">${l}</button>`).join('')+'</div>'}
+
+function stockForm(wh){const f=S.stock[wh];
+const q=(k,label,ph)=>`<div class="q"><div class="ql">${label}</div>${seg('ss',`data-wh="${wh}" data-k="${k}"`,f[k],[[1,'มี','yes'],[0,'ไม่มี','no']])}${f[k]===1?`<textarea data-f="stock.${wh}.${k}D" placeholder="${ph}" aria-label="${label} รายละเอียด">${esc(f[k+'D'])}</textarea>`:''}</div>`;
+return q('need','เวชภัณฑ์ต้องเบิก','รายการ / จำนวน / รายละเอียด')+q('back','ค้างส่ง','รายการที่ค้างส่ง / เลขใบสั่ง / รายละเอียด')+`<button class="btn p" data-a="sv" data-wh="${wh}" style="width:100%">บันทึกเข้าระบบติดตาม</button>`}
+
+function caseForm(){const c=S.cs;
+let h=`<div class="q"><label class="ql" for="cn">ชื่อเคส</label><input type="text" id="cn" data-f="cs.name" value="${esc(c.name)}" placeholder="พิมพ์ชื่อเคสผ่าตัด"></div>
+<div class="q"><label class="ql" for="cd">ชื่อแพทย์</label><input type="text" id="cd" data-f="cs.doc" value="${esc(c.doc)}" placeholder="พิมพ์ชื่อแพทย์"></div>
+<div class="q"><div class="ql">สถานะเคส</div>${seg('ck','',c.kind,[['done','ทำไปแล้ว'],['new','เคสใหม่']])}</div>
+<div class="ql">ติดตามอะไร (เลือกได้หลายข้อ)</div><div class="seg" style="margin-bottom:12px">${Object.keys(TASKS).map(k=>`<button class="chip" data-a="ct" data-t2="${k}" aria-pressed="${!!c.tasks[k].on}">${TASKS[k]}</button>`).join('')}<button class="chip" data-a="ct" data-t2="other" aria-pressed="${!!c.other.on}">อื่นๆ</button></div>`;
+for(const k of Object.keys(TASKS)){const t=c.tasks[k];if(!t.on)continue;
+h+=`<div class="task"><div class="ql">${TASKS[k]}</div>${seg('co',`data-t2="${k}"`,t.ok,[[1,'ครบ','no'],[0,'ไม่ครบ','yes']])}<textarea data-f="cs.tasks.${k}.d" placeholder="${k==='supply'?'ขาดอะไร (เฉพาะของเคสนี้ · ของระดับคลังบันทึกที่แท็บ inven DBK / inven BPK)':k==='code'?'โค้ดที่ต้องเพิ่ม / รอโค้ดจาก inven (ระบุรายการ)':'ขาดอะไร / รายละเอียด'}" aria-label="${TASKS[k]} รายละเอียด">${esc(t.d)}</textarea></div>`}
+if(c.other.on)h+=`<div class="task"><div class="ql">อื่นๆ</div><textarea data-f="cs.other.d" placeholder="ใส่รายละเอียด" aria-label="อื่นๆ รายละเอียด">${esc(c.other.d)}</textarea></div>`;
+h+=`<div class="row"><button class="btn p" data-a="cs" style="flex:1">${c.id?'บันทึกการแก้ไข':'บันทึกเคส'}</button>${c.id?'<button class="btn" data-a="cx">ยกเลิกแก้ไข</button>':''}</div>`;return h}
+
+function coForm(){const c=S.co;
+let h=`<div class="q"><label class="ql" for="cc1">ชื่อบริษัท <span class="m">(ใส่ทีหลังได้)</span></label><input type="text" id="cc1" data-f="co.company" value="${esc(c.company)}" placeholder="พิมพ์ชื่อบริษัท"></div><div class="q"><div class="ql">เครื่องมือบริษัท</div>${seg('cu','',c.has,[[1,'มี','yes'],[0,'ไม่มี','no']])}</div>`;
+if(c.has===1)h+=`<div class="q"><div class="ql">วางหรือคืนเครื่องมือ</div>${seg('cv','',c.act,[['drop','วางเครื่องมือ'],['ret','คืนเครื่องมือ']])}<textarea data-f="co.detail" placeholder="ชื่อเครื่องมือ / จำนวน / รายละเอียด" aria-label="รายละเอียด">${esc(c.detail)}</textarea></div>`;
+return h+`<div class="row"><button class="btn p" data-a="cp" style="flex:1">${c.id?'บันทึกการแก้ไข':'บันทึก'}</button>${c.id?'<button class="btn" data-a="cpx">ยกเลิกแก้ไข</button>':''}</div>`}
+function coCard(x){return `<div class="item"><div><span class="tag ${x.act==='ret'?'b2':'w2'}">${x.act==='ret'?'คืนเครื่องมือ':'วางเครื่องมือ'}</span><span class="m">${fd(x.date)} เวร${SH[x.shift]||''}${x.by?' · '+esc(x.by):''}</span></div><b style="margin-top:4px">${esc(x.company)||'<span class="m">(ยังไม่ได้ใส่ชื่อบริษัท)</span>'}</b><div style="white-space:pre-wrap">${esc(x.detail)}</div><div class="row" style="margin-top:8px">${x.status==='done'?`<span class="tag g2">ปิดแล้ว</span><button class="btn s" data-a="cr2" data-id="${x.id}">เปิดใหม่</button>`:`<button class="btn s" data-a="ce2" data-id="${x.id}">แก้ไข / ใส่ชื่อบริษัท</button><button class="btn s p" data-a="cd2" data-id="${x.id}">ปิดรายการ</button>`}</div></div>`}
+function coList(){const all=D.company.filter(x=>x.status!=='none'),open=all.filter(x=>x.status==='open'),done=all.filter(x=>x.status==='done').slice(0,15);
+let h=open.length?open.map(coCard).join(''):'<div class="empty">ไม่มีรายการเครื่องมือบริษัทค้างอยู่</div>';
+if(done.length)h+=`<button class="btn s" data-a="sh" data-wh="co">${showClosed.co?'ซ่อน':'ดู'}รายการที่ปิดแล้ว (${done.length})</button>`+(showClosed.co?'<div style="margin-top:10px">'+done.map(coCard).join('')+'</div>':'');return h}
+function renderForms(){$('#f-dibuk').innerHTML=stockForm('dibuk');$('#f-bpk').innerHTML=stockForm('bpk');$('#f-case').innerHTML=caseForm();$('#f-co').innerHTML=coForm();$('#ch-case').textContent=S.cs.id?'3. ส่งเวรเคส (กำลังแก้ไข)':'3. ส่งเวรเคส'}
+
+function safe(id,fn){const el=$('#'+id);const a=document.activeElement;if(a&&el.contains(a)&&/TEXTAREA|INPUT|SELECT/.test(a.tagName)){pend[id]=fn;return}delete pend[id];el.innerHTML=fn()}
+document.addEventListener('focusout',e=>{setTimeout(()=>{for(const id in pend){const el=$('#'+id);if(!el.contains(document.activeElement)){const f=pend[id];delete pend[id];el.innerHTML=f()}}},60)});
+
+const stockOpenCount=wh=>D.stock.filter(x=>x.wh===wh&&x.status==='open').length;
+function stockList(wh){
+const all=D.stock.filter(x=>x.wh===wh&&x.status!=='none');const open=all.filter(x=>x.status==='open'),done=all.filter(x=>x.status==='done').slice(0,15);
+const card=x=>`<div class="item"><div><span class="tag ${x.kind==='need'?'w2':'b2'}">${x.kind==='need'?'ต้องเบิก':'ค้างส่ง'}</span><span class="m">${fd(x.date)} เวร${SH[x.shift]||''}${x.by?' · '+esc(x.by):''}</span></div><div style="margin:6px 0;white-space:pre-wrap">${esc(x.detail)||'<span class="m">(ไม่ได้ใส่รายละเอียด)</span>'}</div>
+<label class="m" for="tr-${x.id}">ช่องติดตาม</label><textarea id="tr-${x.id}" data-track="${x.id}" placeholder="เช่น เบิกแล้ว รอของถึงวันที่ …">${esc(x.track||'')}</textarea>
+<div class="row" style="margin-top:8px">${x.status==='open'?`<button class="btn s p" data-a="sc" data-id="${x.id}">ปิดรายการ (ได้รับแล้ว)</button>`:`<span class="tag g2">ปิดแล้ว</span><button class="btn s" data-a="so" data-id="${x.id}">เปิดใหม่</button>`}</div></div>`;
+let h=open.length?open.map(card).join(''):'<div class="empty">ไม่มีรายการค้างติดตาม</div>';
+if(done.length)h+=`<button class="btn s" data-a="sh" data-wh="${wh}">${showClosed[wh]?'ซ่อน':'ดู'}รายการที่ปิดแล้ว (${done.length})</button>`+(showClosed[wh]?'<div style="margin-top:10px">'+done.map(card).join('')+'</div>':'');
+return h}
+
+function caseCard(c){const lines=Object.keys(TASKS).filter(k=>c.tasks&&c.tasks[k]&&c.tasks[k].on).map(k=>{const t=c.tasks[k];return `<div><span class="tag ${t.ok===1?'g2':t.ok===0?'b2':'w2'}">${TASKS[k]}: ${t.ok===1?'ครบ':t.ok===0?'ไม่ครบ':'ต้องติดตาม'}</span> ${esc(t.d)}</div>`}).join('')+(c.other&&c.other.on?`<div><span class="tag">อื่นๆ</span> ${esc(c.other.d)}</div>`:'');
+return `<div class="item"><b>${esc(c.name)}</b><div class="m">แพทย์ ${esc(c.doc)||'-'} · ${fd(c.date)} เวร${SH[c.shift]||''}${c.by?' · '+esc(c.by):''}</div><div style="margin:6px 0"><span class="tag ${c.kind==='new'?'w2':''}">${c.kind==='new'?'เคสใหม่':c.kind==='done'?'ทำไปแล้ว':'-'}</span></div><div style="white-space:pre-wrap">${lines||'<span class="m">ไม่มีหัวข้อติดตาม</span>'}</div>
+<div class="row" style="margin-top:8px">${c.closed?`<span class="tag g2">ปิดเคสแล้ว</span><button class="btn s" data-a="cr" data-id="${c.id}">เปิดใหม่</button>`:`<button class="btn s" data-a="ce" data-id="${c.id}">แก้ไข</button><button class="btn s p" data-a="cc" data-id="${c.id}">ปิดเคส</button>`}</div></div>`}
+function caseList(){const open=D.cases.filter(c=>!c.closed),done=D.cases.filter(c=>c.closed).slice(0,15);
+let h=open.length?open.map(caseCard).join(''):'<div class="empty">ยังไม่มีเคสที่ต้องติดตาม</div>';
+if(done.length)h+=`<button class="btn s" data-a="sh" data-wh="case">${showClosed.case?'ซ่อน':'ดู'}เคสที่ปิดแล้ว (${done.length})</button>`+(showClosed.case?'<div style="margin-top:10px">'+done.map(caseCard).join('')+'</div>':'');return h}
+
+const allRows=()=>CHECK.flatMap(s=>s.r.flatMap(r=>r.kids||[r])).concat(D.custom.map(c=>({id:c.id,t:c.t})));
+function rowH(r,custom,inner){const v=cur.checks[r.id]||null,note=cur.notes[r.id]||'',showN=note||openNote[r.id]||r.cue;
+let h=`<div class="${inner?'task':'item'}"><b>${esc(r.t)}</b>${(r.sub||[]).map(x=>`<div class="sub">${esc(x)}</div>`).join('')}${r.cue?`<div class="cue">${esc(r.cue)}</div>`:''}${guideH(r.id)}<div class="seg" style="margin-top:8px">${(r.opts||CHOICE.map(([k,l])=>[k,l,k])).map(([k,l,t])=>`<button data-a="ch" data-id="${r.id}" data-v="${k}" data-t="${t}" aria-pressed="${v===k}">${l}</button>`).join('')}</div>${showN?`<textarea data-n="${r.id}" placeholder="รายละเอียด / หมายเหตุ" aria-label="รายละเอียด">${esc(note)}</textarea>`:`<button class="btn s" data-a="cn" data-id="${r.id}" style="margin-top:8px">+ รายละเอียด</button>`}`;
+if(r.track)h+=`<textarea data-n="${r.id}t" placeholder="ช่องติดตาม เช่น เบิกแล้ว รอของถึงวันที่ …" aria-label="ช่องติดตาม">${esc(cur.notes[r.id+'t']||'')}</textarea>`;
+if(r.extra){const e=r.extra,ev=cur.checks[e.id]||null;h+=`<div class="task" style="margin-top:10px"><div class="ql">${esc(e.l)}</div>${seg('ch',`data-id="${e.id}"`,ev,[['has','มี','yes'],['none','ไม่มี','no']])}${ev==='has'?`<textarea data-n="${e.id}" placeholder="${esc(e.ph)}" aria-label="${esc(e.l)}">${esc(cur.notes[e.id]||'')}</textarea>`:''}</div>`}
+if(custom)h+=`<button class="btn s" data-a="cad" data-id="${r.id}" style="margin-top:8px">${openDel[r.id]?'กดอีกครั้งเพื่อยืนยันลบ':'ลบช่องนี้'}</button>`;return h+'</div>'}
+function checkView(){const rows=allRows(),total=rows.length,done=rows.filter(r=>cur.checks[r.id]).length;
+let h=`<div class="card"><h2>เช็คลิสต์ Incharge ในแต่ละเวร</h2><div class="m">${fd(S.date)} · เวร${SH[S.shift]} · ติ๊กแล้ว ${done}/${total}</div><div class="bar"><i style="width:${Math.round(done/total*100)}%"></i></div><div class="m">ทำแล้วเลือก Do · ไม่ทำเลือก Didn't · ไม่เกี่ยวข้องเลือก N/A (บันทึกอัตโนมัติ)</div><div class="m" style="margin-top:6px">เช็คลิสต์ = ยืนยันว่าทำงานประจำเวรแล้ว · รายการค้างรายชิ้นให้บันทึกที่แท็บ inven DBK / inven BPK / ส่งเวร / บริษัท</div></div>`;
+CHECK.forEach((s,i)=>{h+=`<h3>${esc(s.s)}</h3>`+s.r.map(r=>r.kids?`<div class="item"><b>${esc(r.g)}</b>${r.kids.map(k=>rowH(k,0,1)).join('')}</div>`:rowH(r,0)).join('')+D.custom.filter(c=>c.s===i).map(c=>rowH({id:c.id,t:c.t},1)).join('')+(S.addSec===i?`<div class="row" style="margin-bottom:10px"><input type="text" data-f="newTxt" value="${esc(S.newTxt)}" placeholder="พิมพ์ชื่อช่องที่ต้องการเพิ่ม" aria-label="ชื่อช่องใหม่" style="flex:1"><button class="btn p s" data-a="cas" data-i="${i}">เพิ่ม</button><button class="btn s" data-a="cac">ยกเลิก</button></div>`:`<button class="btn s" data-a="ca" data-i="${i}" style="margin-bottom:6px">+ เพิ่มช่องของฉัน</button>`)});return h}
+
+function prevKey(){const o={n:'a',a:'m'};if(S.shift==='m'){const d=new Date(S.date+'T00:00:00');d.setDate(d.getDate()-1);const y=d.getFullYear(),mo=String(d.getMonth()+1).padStart(2,'0'),da=String(d.getDate()).padStart(2,'0');return y+'-'+mo+'-'+da+'_n'}return S.date+'_'+({a:'m',n:'a'})[S.shift]}
+function carryItems(){const d=D.prev;if(!d)return[];const ch=d.checks||{},nt=d.notes||{},fu=d.fu||{},L=[];const lab='ยกมาจากเวรก่อน';
+allRows().forEach(r=>{const add=(k,t)=>{if(!fu[k])L.push({k:'p:'+k,g:lab,t})};
+if(r.opts&&(ch[r.id]==='owe'||ch[r.id]==='req'))add('k:'+r.id,'CSSD '+(ch[r.id]==='owe'?'ค้างจ่าย':'ขอเบิก')+': '+(nt[r.id]||'-')+(nt[r.id+'t']?' | ติดตาม: '+nt[r.id+'t']:''));
+if(r.extra&&ch[r.extra.id]==='has')add('k:'+r.extra.id,'ยังไม่ได้จำหน่าย: '+(nt[r.extra.id]||'(ไม่ได้ระบุรายละเอียด)'));
+if(ch[r.id]==='didnt')add('k:'+r.id,'ไม่ได้ทำ: '+r.t+(nt[r.id]?' – '+nt[r.id]:''))});return L}
+function fuItems(){const L=[];
+['dibuk','bpk'].forEach(wh=>D.stock.filter(x=>x.wh===wh&&x.status==='open').forEach(x=>L.push({k:'s:'+x.id,g:WH[wh],t:`${x.kind==='need'?'ต้องเบิก':'ค้างส่ง'}: ${x.detail||'-'}${x.track?' | ติดตาม: '+x.track:''}`})));
+D.company.filter(x=>x.status==='open').forEach(x=>L.push({k:'o:'+x.id,g:'เครื่องมือบริษัท',t:`${x.company||'(ยังไม่ใส่ชื่อบริษัท)'} – ${x.act==='ret'?'คืน':'วาง'}เครื่องมือ${x.detail?': '+x.detail:''}`}));
+D.cases.filter(c=>!c.closed).forEach(c=>{const ts=Object.keys(TASKS).filter(k=>c.tasks&&c.tasks[k]&&c.tasks[k].on).map(k=>{const t=c.tasks[k];return TASKS[k]+': '+(t.ok===1?'ครบ':t.ok===0?'ไม่ครบ':'ต้องติดตาม')+(t.d?' – '+t.d:'')});if(c.other&&c.other.on)ts.push('อื่นๆ: '+c.other.d);L.push({k:'c:'+c.id,g:'เคสที่ต้องติดตาม',t:`${c.name} (แพทย์ ${c.doc||'-'}) ${c.kind==='new'?'เคสใหม่':'ทำไปแล้ว'}${ts.length?' — '+ts.join('; '):''}`})});
+L.push(...carryItems());allRows().forEach(r=>{if(r.opts&&(cur.checks[r.id]==='owe'||cur.checks[r.id]==='req'))L.push({k:'k:'+r.id,g:'รายการ instrument CSSD',t:(cur.checks[r.id]==='owe'?'ค้างจ่าย':'ขอเบิก')+': '+(cur.notes[r.id]||'-')+(cur.notes[r.id+'t']?' | ติดตาม: '+cur.notes[r.id+'t']:'')});if(r.extra&&cur.checks[r.extra.id]==='has')L.push({k:'k:'+r.extra.id,g:'ยังไม่ได้จำหน่าย',t:(cur.notes[r.extra.id]||'(ไม่ได้ระบุรายละเอียด)')});if(cur.checks[r.id]==='didnt')L.push({k:'k:'+r.id,g:'เช็คลิสต์ที่ไม่ได้ทำ',t:r.t+(cur.notes[r.id]?' – '+cur.notes[r.id]:'')})});return L}
+function summaryText(){const L=fuItems(),gs=[...new Set(L.map(x=>x.g))],rows=allRows(),dn=rows.filter(r=>cur.checks[r.id]==='do').length;
+const o=[`สรุปส่งเวร ${fd(S.date)} เวร${SH[S.shift]}${S.by?' โดย '+S.by:''}`,`เช็คลิสต์ Incharge: ทำแล้ว ${dn}/${rows.length}`];
+if(!L.length)o.push('','ไม่มีงานค้างติดตาม');gs.forEach(g=>{o.push('',`【${g}】`);L.filter(x=>x.g===g).forEach(x=>o.push(`${cur.fu[x.k]?'[✓]':'[ ]'} ${x.t}`))});
+if(cur.sign&&cur.sign.name)o.push('',`ลงชื่อ: ${cur.sign.name}`);return o.join('\n')}
+function sumView(){const L=fuItems(),gs=[...new Set(L.map(x=>x.g))],done=L.filter(x=>cur.fu[x.k]).length;
+let h=`<div class="card"><h2>สรุปและติดตามงาน</h2><div class="m">${fd(S.date)} · เวร${SH[S.shift]} · ติดตามแล้ว ${done}/${L.length}</div>`;
+if(!L.length)h+='<div class="empty">ไม่มีงานค้างติดตาม</div>';
+for(const g of gs)h+=`<h3>${esc(g)}</h3>`+L.filter(x=>x.g===g).map(x=>`<label class="fu"><input type="checkbox" data-a="fu" data-k="${esc(x.k)}" ${cur.fu[x.k]?'checked':''}><span>${esc(x.t)}</span></label>`).join('');
+h+='<h3>ลงชื่อ</h3>';
+if(cur.sign&&cur.sign.name)h+=`<div class="item"><b>ลงชื่อแล้ว: ${esc(cur.sign.name)}</b><div class="m">${new Date(cur.sign.at).toLocaleString('th-TH')}</div><button class="btn s" data-a="sgx" style="margin-top:8px">ยกเลิกการลงชื่อ</button></div>`;
+else h+=`<div class="row"><input type="text" data-f="signName" value="${esc(S.signName||S.by)}" placeholder="พิมพ์ชื่อผู้ส่งเวร" aria-label="ชื่อผู้ส่งเวร" style="flex:1"><button class="btn p" data-a="sg">ลงชื่อ</button></div>`;
+return h+`</div><div class="card"><h2>ใบส่งเวร A4 (บันทึก / พิมพ์)</h2><div class="row"><button class="btn" data-a="pv">${S.pv?'ซ่อน':'ดู'}ตัวอย่างใบส่งเวร A4</button><button class="btn p" data-a="prt">สั่งพิมพ์ A4</button><button class="btn" data-a="pdf">บันทึกเป็น PDF A4</button></div><div class="m" style="margin-top:6px">กด "สั่งพิมพ์ A4" เพื่อเปิดหน้าต่างพิมพ์ (2 หน้า: เช็คลิสต์ และสรุปติดตามงาน) เลือกเครื่องพิมพ์และกระดาษ A4 หรือกด "บันทึกเป็น PDF A4" ไว้เก็บไฟล์</div>${S.pv?`<div style="margin-top:10px;border:1px solid var(--line);overflow:hidden"><div style="zoom:${Math.min(1,(($('#l-sum').clientWidth||380)-34)/794).toFixed(3)}">${reportHtml()}</div></div>`:''}</div><details><summary>ดูข้อความที่จะคัดลอก</summary><pre id="sumtxt">${esc(summaryText())}</pre></details><button class="btn p" data-a="copy" style="width:100%">คัดลอกข้อความ (ส่งเข้ากลุ่มไลน์)</button>`}
+function manView(){const m=(t,b)=>`<div class="card"><h2>${t}</h2>${b}</div>`;
+return `<button class="btn s" data-a="tab" data-v="${S.prev}" style="margin-bottom:10px">← กลับ</button>`+
+m('เริ่มต้นใช้งาน','<p>1) พิมพ์ชื่อของคุณช่อง "ชื่อผู้บันทึก" (จำไว้ในเครื่อง)<br>2) ตรวจวันที่และเลือกเวรด้านบน ทุกรายการที่บันทึกจะติดวันที่/เวร/ชื่อไปด้วย<br>3) ใช้แถบเมนูด้านล่างสลับหน้า ตัวเลขในวงเล็บคือจำนวนรายการที่ยังค้าง</p>')+
+m('inven DBK และ inven BPK (คลังเวชภัณฑ์)','<p>เลือก มี / ไม่มี ของ "เวชภัณฑ์ต้องเบิก" และ "ค้างส่ง" ถ้าเลือก มี จะมีช่องพิมพ์รายละเอียด แล้วกด "บันทึกเข้าระบบติดตาม"<br>รายการที่ "มี" จะขึ้นในช่อง "ติดตามเวชภัณฑ์" พิมพ์ความคืบหน้าในช่องติดตาม (บันทึกเมื่อแตะที่อื่น) และกด "ปิดรายการ" เมื่อได้ของแล้ว</p>')+
+m('ส่งเวร (เคส)','<p>พิมพ์ชื่อเคส ชื่อแพทย์ เลือก ทำไปแล้ว / เคสใหม่ แล้วเลือกสิ่งที่ต้องติดตาม (ค่าใช้จ่าย, ตามเวชภัณฑ์, เพิ่มโค้ด, จัดเครื่องมือ) แต่ละข้อเลือก ครบ / ไม่ครบ และพิมพ์ว่าขาดอะไร มีช่อง "อื่นๆ" ด้วย กดบันทึกเคส<br>เคสที่ค้างอยู่กด "แก้ไข" หรือ "ปิดเคส" ได้</p>')+
+m('เครื่องมือบริษัท','<p>ใส่ชื่อบริษัท (ยังไม่รู้ก็เว้นไว้ แล้วกด "แก้ไข / ใส่ชื่อบริษัท" มาเติมทีหลังได้) เลือก มี / ไม่มี ถ้ามีเลือก วางเครื่องมือ หรือ คืนเครื่องมือ แล้วพิมพ์รายละเอียด กด "ปิดรายการ" เมื่อเรียบร้อย</p>')+
+m('เช็คลิสต์ Incharge','<p>แตะ Do / Didn\'t / N/A (แตะซ้ำเพื่อยกเลิก) บันทึกอัตโนมัติ กด "+ รายละเอียด" เพื่อพิมพ์หมายเหตุ<br>ข้อ "รายการ instrument CSSD" เลือก ครบ / ค้างจ่าย / ขอเบิก และมีช่องติดตาม<br><b>เพิ่มช่องเอง:</b> ท้ายแต่ละหมวดกด "+ เพิ่มช่องของฉัน" พิมพ์ชื่อช่อง แล้วติ๊ก Do / Didn\'t / N/A ได้เหมือนข้ออื่น ช่องที่เพิ่มจะอยู่ต่อไปทุกเวรและลบได้</p>')+
+m('สรุป','<p>รวมงานค้างจากทุกหน้า ติ๊กช่องเมื่อติดตามแล้ว พิมพ์ชื่อแล้วกด "ลงชื่อ" ท้ายหน้า แล้วกด "คัดลอกข้อความ" ไปวางในกลุ่มไลน์</p>')+
+guideCard()+m('ข้อควรรู้','<p>ข้อมูลเก็บร่วมกัน ทุกคนที่เปิดแอปเห็นรายการเดียวกัน ผู้ที่จะบันทึกได้ต้องได้รับสิทธิ์ Contributor ขึ้นไปจากผู้ดูแลแอป ถ้าขึ้นว่าบันทึกไม่สำเร็จให้ตรวจสิทธิ์ก่อน</p>')}
+
+const guideH=t=>D.guides.filter(g=>g.target===t).map(g=>`<div class="guide"><b>คู่มือ</b>${esc(g.text)}</div>`).join('');
+function renderGuides(){['dibuk','bpk','case','co'].forEach(t=>{const el=$('#g-'+t);if(el)el.innerHTML=guideH('tab:'+t)})}
+function guideCard(){const opts=[['','— เลือกว่าจะให้ข้อความขึ้นที่ไหน —'],['tab:dibuk','แท็บ inven DBK'],['tab:bpk','แท็บ BPK'],['tab:case','แท็บ ส่งเวร'],['tab:co','แท็บ บริษัท']].concat(allRows().map(r=>[r.id,'เช็คลิสต์: '+r.t.slice(0,48)]));
+let h=`<div class="card"><h2>คู่มือของหน่วย (เพิ่มช่องข้อความเอง)</h2><p class="m">เลือกว่าจะให้ข้อความขึ้นที่ไหน พิมพ์ข้อความ แล้วกด "+ เพิ่มช่องข้อความ" ข้อความจะเด้งขึ้นให้เห็นอัตโนมัติตรงนั้นทุกครั้งที่เปิด และแก้ข้อความได้ในช่องด้านล่าง</p><label class="m" for="gt">แสดงที่</label><select id="gt" data-f="gTarget">${opts.map(([v,l])=>`<option value="${esc(v)}"${S.gTarget===v?' selected':''}>${esc(l)}</option>`).join('')}</select><textarea data-f="gText" placeholder="พิมพ์ข้อความคู่มือ / ขั้นตอน / ข้อควรระวัง" aria-label="ข้อความคู่มือ" style="margin-top:8px">${esc(S.gText)}</textarea><button class="btn p" data-a="gadd" style="width:100%;margin-top:8px">+ เพิ่มช่องข้อความ</button>`;
+D.guides.forEach(g=>{const lab=(opts.find(o=>o[0]===g.target)||[0,g.target])[1];h+=`<div class="item" style="margin-top:10px"><div class="m">แสดงที่: ${esc(lab)}</div><textarea data-g="${esc(g.id)}" aria-label="ข้อความคู่มือ">${esc(g.text)}</textarea><button class="btn s" data-a="gdel" data-id="${esc(g.id)}" style="margin-top:8px">${openDel[g.id]?'กดอีกครั้งเพื่อยืนยันลบ':'ลบช่องนี้'}</button></div>`});return h+'</div>'}
+
+const bx=on=>`<span style="display:inline-block;position:relative;width:14px;height:14px;border:1.5px solid #111;border-radius:2px;vertical-align:middle;background:#fff">${on?'<i style="position:absolute;left:3px;top:-1px;width:4px;height:9px;border:solid #111;border-width:0 2px 2px 0;transform:rotate(45deg)"></i>':''}</span>`;
+const TD='border:1px solid #111;padding:3px 7px;vertical-align:top';
+function repRow(r,ind){const v=cur.checks[r.id]||null,note=cur.notes[r.id]||'',opt=r.opts&&r.opts.find(o=>o[0]===v);
+const subs=(r.sub||[]).map(x=>`<div style="font-size:12px;color:#333;padding-left:8px">– ${esc(x)}</div>`).join('');
+const nt=[note?'หมายเหตุ: '+esc(note):'',r.track&&cur.notes[r.id+'t']?'ติดตาม: '+esc(cur.notes[r.id+'t']):''].filter(Boolean).join(' · ');
+const cells=r.opts?`<td colspan="3" style="${TD};text-align:center;font-size:11px;vertical-align:middle">${r.opts.map(o=>bx(v===o[0])+' '+esc(o[1])).join(' &nbsp;')}</td>`:['do','didnt','na'].map(k=>`<td style="${TD};text-align:center;vertical-align:middle">${bx(v===k)}</td>`).join('');
+return `<tr><td style="${TD};padding-left:${ind?22:7}px">${esc(r.t)}${subs}${nt?`<div style="font-size:12px;margin-top:2px">${nt}</div>`:''}</td>${cells}</tr>`}
+function reportHtml(){const rows=allRows(),done=rows.filter(r=>cur.checks[r.id]==='do').length,who=S.by||'';
+const head=t=>`<div style="display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #111;padding-bottom:6px;margin-bottom:4px"><div><div style="font-size:20px;font-weight:700">${t}</div><div style="font-size:12px">ทำแล้ว ✓ Do · ไม่ทำ ✓ Didn't · ไม่เกี่ยวข้อง ✓ N/A</div></div><div style="text-align:right;font-size:13px">วันที่ ${esc(fd(S.date))} · เวร${SH[S.shift]}<br>Incharge: ${esc(who)||'……………………'}</div></div>`;
+const bar=t=>`<div style="display:flex;justify-content:space-between;align-items:center;border:1px solid #111;background:#e3ebee;padding:2px 0 2px 7px;font-weight:700;font-size:13px;margin-top:6px"><div>${esc(t)}</div><div style="display:flex">${['Do',"Didn't",'N/A'].map(x=>`<span style="width:52px;text-align:center;font-size:12px">${x}</span>`).join('')}</div></div>`;
+const cg='<colgroup><col><col style="width:52px"><col style="width:52px"><col style="width:52px"></colgroup>';
+const sh='width:794px;min-height:1123px;padding:34px 40px;background:#fff;color:#111;font-family:Sarabun,sans-serif;font-size:12.5px;line-height:1.4;box-sizing:border-box';
+let a=`<div class="sheet" style="${sh}">${head('Check List Incharge ในแต่ละเวร')}`;
+CHECK.forEach((c,i)=>{a+=bar(c.s)+`<table style="width:100%;border-collapse:collapse;table-layout:fixed;margin-top:-1px">${cg}`+c.r.map(r=>r.kids?`<tr><td colspan="4" style="${TD};font-weight:700;background:#f3f6f7">${esc(r.g)}</td></tr>`+r.kids.map(k=>repRow(k,1)).join(''):repRow(r,0)).join('')+D.custom.filter(x=>x.s===i).map(x=>repRow({id:x.id,t:x.t},0)).join('')+'</table>'});
+a+='</div>';
+const L=fuItems(),gs=[...new Set(L.map(x=>x.g))];
+let b=`<div class="sheet" style="${sh}">${head('สรุปและติดตามงาน')}<div style="margin:6px 0">เช็คลิสต์ Incharge: ทำแล้ว ${done}/${rows.length} · งานค้างติดตาม ${L.length} รายการ (ติดตามแล้ว ${L.filter(x=>cur.fu[x.k]).length})</div>`;
+if(!L.length)b+='<div style="padding:10px 0">ไม่มีงานค้างติดตาม</div>';
+gs.forEach(g=>{b+=`<div style="font-weight:700;background:#e3ebee;border:1px solid #111;padding:2px 7px;margin-top:8px">${esc(g)}</div><table style="width:100%;border-collapse:collapse;table-layout:fixed;margin-top:-1px"><colgroup><col style="width:36px"><col></colgroup>`+L.filter(x=>x.g===g).map(x=>`<tr><td style="${TD};text-align:center;vertical-align:middle">${bx(!!cur.fu[x.k])}</td><td style="${TD}">${esc(x.t)}</td></tr>`).join('')+'</table>'});
+b+=`<div style="margin-top:40px;display:flex;justify-content:flex-end"><div style="width:300px;text-align:center"><div style="border-bottom:1px solid #111;height:34px;font-size:14px;padding-top:6px">${cur.sign&&cur.sign.name?esc(cur.sign.name):''}</div><div style="margin-top:4px">ลงชื่อ Incharge (ผู้ส่งเวร)</div>${cur.sign&&cur.sign.at?`<div style="font-size:12px">${esc(new Date(cur.sign.at).toLocaleString('th-TH'))}</div>`:''}</div></div></div>`;
+return a+b}
+const loadLib=(u,n)=>window[n]?Promise.resolve():new Promise((ok,no)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=no;document.head.appendChild(e)});
+function printDoc(){let pa=document.getElementById('pa');if(!pa){pa=document.createElement('div');pa.id='pa';document.body.appendChild(pa)}pa.innerHTML=reportHtml();setTimeout(()=>{try{window.print()}catch(e){toast('สั่งพิมพ์ไม่ได้ ลองกด "บันทึกเป็น PDF A4" แทน')}},150)}
+async function makePdf(){let dl=null;try{dl=await claude.use('downloads')}catch(e){}if(!dl){toast('เครื่องนี้บันทึกไฟล์ไม่ได้ ลองเปิดแอปในเบราว์เซอร์คอมพิวเตอร์');return}
+toast('กำลังสร้าง PDF…');let host;
+try{await loadLib('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js','html2canvas');await loadLib('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js','jspdf');await document.fonts.ready;
+host=document.createElement('div');host.style.cssText='position:fixed;left:-9999px;top:0;width:794px;background:#fff';host.innerHTML=reportHtml();document.body.appendChild(host);
+const pdf=new window.jspdf.jsPDF({unit:'pt',format:'a4'});let first=true;
+for(const el of host.querySelectorAll('.sheet')){const c=await html2canvas(el,{scale:2,backgroundColor:'#fff'});const ph=2246;
+for(let y=0;y<c.height;y+=ph){const h=Math.min(ph,c.height-y),t=document.createElement('canvas');t.width=c.width;t.height=ph;const g=t.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,t.width,ph);g.drawImage(c,0,y,c.width,h,0,0,c.width,h);if(!first)pdf.addPage();first=false;pdf.addImage(t.toDataURL('image/jpeg',0.92),'JPEG',0,0,595.28,841.89)}}
+const blob=pdf.output('blob');await dl.save({filename:`ใบส่งเวร ${S.date} เวร${SH[S.shift]}.pdf`,data:blob});toast('บันทึกไฟล์แล้ว เปิดไฟล์เพื่อสั่งพิมพ์ A4')}
+catch(e){toast(e&&e.code==='declined'?'ยกเลิกการบันทึก':'สร้าง PDF ไม่สำเร็จ ลองใหม่อีกครั้ง')}finally{if(host)host.remove()}}
+
+function renderLists(){safe('l-dibuk',()=>stockList('dibuk'));safe('l-bpk',()=>stockList('bpk'));safe('l-case',caseList);safe('l-co',coList);safe('l-sum',sumView);safe('l-man',manView);renderGuides()}
+function renderCheck(){safe('l-check',checkView);safe('l-sum',sumView)}
+function renderNav(){$('#nav').innerHTML=TABS.map(([k,l,p])=>{const n=k==='case'?D.cases.filter(c=>!c.closed).length:(k==='dibuk'||k==='bpk')?stockOpenCount(k):k==='co'?D.company.filter(x=>x.status==='open').length:0;return `<button data-a="tab" data-v="${k}" aria-current="${S.tab===k}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>${l}${n?` (${n})`:''}</button>`}).join('');
+document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+S.tab))}
+function renderShift(){$('#shiftseg').innerHTML=Object.keys(SH).map(k=>`<button data-a="sf" data-v="${k}" aria-pressed="${S.shift===k}">เวร${SH[k]}</button>`).join('')}
+
+async function wr(fn){if(!db){toast('ยังไม่ได้เชื่อมต่อ จึงบันทึกไม่ได้');return false}try{await fn();return true}catch(e){toast(e&&e.code==='invalid_argument'?'บันทึกไม่สำเร็จ: คุณไม่มีสิทธิ์แก้ไขข้อมูล':'บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง');return false}}
+function queueSave(){clearTimeout(saveT);saveT=setTimeout(doSave,600)}
+async function doSave(){saveT=0;if(!db)return;if(saving){dirty=true;return}saving=true;dirty=false;
+const ok=await wr(()=>db.doc('shifts/'+S.date+'_'+S.shift).set({date:S.date,shift:S.shift,incharge:S.by,by:S.by,checks:cur.checks,notes:cur.notes,fu:cur.fu,sign:cur.sign||null,updatedAt:Date.now()}));saving=false;if(dirty)queueSave();else if(ok&&!pend['l-check'])renderCheck()}
+function subShift(){if(!db)return;if(unShift)unShift();if(unPrev)unPrev();D.prev=null;unPrev=db.doc('shifts/'+prevKey()).onSnapshot(s=>{D.prev=s.exists?s.data():null;if(S.tab==='sum')renderLists()},()=>{});cur={checks:{},notes:{},fu:{},sign:null,ready:false};renderCheck();
+unShift=db.doc('shifts/'+S.date+'_'+S.shift).onSnapshot(s=>{if(saving||dirty||saveT)return;const d=s.exists?s.data():{};cur={checks:Object.assign({},d.checks),notes:Object.assign({},d.notes),fu:Object.assign({},d.fu),sign:d.sign||null,ready:true};renderCheck()},()=>{})}
+
+async function act(a,b){const id=b.id,wh=b.wh;
+if(a==='tab'){S.tab=b.v;renderNav();touch();window.scrollTo(0,0)}
+else if(a==='sf'){S.shift=b.v;renderShift();subShift();renderCheck()}
+else if(a==='ss'){const f=S.stock[wh];f[b.k]=+b.v;stockFormRender(wh)}
+else if(a==='sv'){const f=S.stock[wh];if(f.need===null&&f.back===null){toast('เลือก มี / ไม่มี อย่างน้อย 1 ข้อ');return}
+let ok=true;for(const k of ['need','back']){if(f[k]===null)continue;ok=ok&&await wr(()=>db.collection('stock').doc(uid()).set({wh,kind:k,has:f[k]===1,detail:f[k]===1?f[k+'D']:'',status:f[k]===1?'open':'none',track:'',date:S.date,shift:S.shift,by:S.by,createdAt:Date.now()}))}
+if(ok){S.stock[wh]=blankWh();stockFormRender(wh);toast('บันทึกแล้ว');touch()}}
+else if(a==='sc'||a==='so'){await wr(()=>db.doc('stock/'+id).update(a==='sc'?{status:'done',doneAt:Date.now(),doneBy:S.by}:{status:'open'}))}
+else if(a==='sh'){showClosed[wh]=!showClosed[wh];renderLists()}
+else if(a==='ct'){const k=b.t2;const o=k==='other'?S.cs.other:S.cs.tasks[k];o.on=o.on?0:1;$('#f-case').innerHTML=caseForm();touch()}
+else if(a==='co'){S.cs.tasks[b.t2].ok=+b.v;$('#f-case').innerHTML=caseForm();touch()}
+else if(a==='ck'){S.cs.kind=b.v;$('#f-case').innerHTML=caseForm();touch()}
+else if(a==='cx'){S.cs=blankCase();renderForms();touch()}
+else if(a==='ce'){const c=D.cases.find(x=>x.id===id);if(!c)return;S.cs=Object.assign(blankCase(),JSON.parse(JSON.stringify(c)),{id:c.id});renderForms();touch();window.scrollTo(0,0)}
+else if(a==='cs'){const c=S.cs;if(!c.name.trim()){toast('พิมพ์ชื่อเคสก่อนบันทึก');return}
+const old=D.cases.find(x=>x.id===c.id);const cid=c.id||uid();
+const ok=await wr(()=>db.doc('cases/'+cid).set({name:c.name.trim(),doc:c.doc.trim(),kind:c.kind,tasks:c.tasks,other:c.other,date:old?old.date:S.date,shift:old?old.shift:S.shift,by:old?old.by:S.by,closed:old?!!old.closed:false,createdAt:old?old.createdAt:Date.now(),updatedAt:Date.now(),editedBy:S.by}));
+if(ok){S.cs=blankCase();renderForms();toast('บันทึกเคสแล้ว');touch()}}
+else if(a==='cc'||a==='cr'){await wr(()=>db.doc('cases/'+id).update(a==='cc'?{closed:true,closedAt:Date.now()}:{closed:false}))}
+else if(a==='ch'){const cur0=cur.checks[id];if(cur0===b.v)delete cur.checks[id];else cur.checks[id]=b.v;renderCheck();queueSave()}
+else if(a==='cn'){openNote[id]=1;renderCheck()}
+else if(a==='man'){if(S.tab!=='man')S.prev=S.tab;S.tab='man';renderNav();renderLists();window.scrollTo(0,0)}
+else if(a==='cu'){S.co.has=+b.v;$('#f-co').innerHTML=coForm();touch()}
+else if(a==='cv'){S.co.act=b.v;$('#f-co').innerHTML=coForm();touch()}
+else if(a==='cpx'){S.co=blankCo();renderForms();touch()}
+else if(a==='ce2'){const x=D.company.find(y=>y.id===id);if(!x)return;S.co={id:x.id,company:x.company||'',has:x.has?1:0,act:x.act||'',detail:x.detail||''};renderForms();touch();window.scrollTo(0,0)}
+else if(a==='cp'){const c=S.co;if(c.has===null){toast('เลือก มี / ไม่มี ก่อน');return}if(c.has===1&&!c.act){toast('เลือก วาง หรือ คืน เครื่องมือ');return}
+const old=D.company.find(x=>x.id===c.id),cid=c.id||uid();
+const ok=await wr(()=>db.doc('company/'+cid).set({company:c.company.trim(),has:c.has===1,act:c.has===1?c.act:'',detail:c.has===1?c.detail:'',status:c.has===1?(old&&old.status==='done'?'done':'open'):'none',date:old?old.date:S.date,shift:old?old.shift:S.shift,by:old?old.by:S.by,createdAt:old?old.createdAt:Date.now(),updatedAt:Date.now(),editedBy:S.by}));
+if(ok){S.co=blankCo();renderForms();toast('บันทึกแล้ว');touch()}}
+else if(a==='cd2'||a==='cr2'){await wr(()=>db.doc('company/'+id).update(a==='cd2'?{status:'done',doneAt:Date.now(),doneBy:S.by}:{status:'open'}))}
+else if(a==='ca'){S.addSec=+b.i;S.newTxt='';renderCheck()}
+else if(a==='cac'){S.addSec=-1;renderCheck()}
+else if(a==='cas'){const t=S.newTxt.trim();if(!t){toast('พิมพ์ชื่อช่องก่อน');return}
+const ok=await wr(()=>db.doc('config/custom').set({items:D.custom.concat([{id:'u'+uid(),s:+b.i,t}]),updatedAt:Date.now()}));if(ok){S.addSec=-1;S.newTxt='';toast('เพิ่มช่องแล้ว')}}
+else if(a==='cad'){if(!openDel[id]){openDel[id]=1;renderCheck();return}delete openDel[id];await wr(()=>db.doc('config/custom').set({items:D.custom.filter(x=>x.id!==id),updatedAt:Date.now()}))}
+else if(a==='fu'){if(cur.fu[b.k])delete cur.fu[b.k];else cur.fu[b.k]=1;renderCheck();queueSave()}
+else if(a==='sg'){const n=(S.signName||S.by||'').trim();if(!n){toast('พิมพ์ชื่อก่อนลงชื่อ');return}cur.sign={name:n,at:Date.now()};renderCheck();queueSave()}
+else if(a==='sgx'){cur.sign=null;renderCheck();queueSave()}
+else if(a==='pv'){S.pv=S.pv?0:1;renderLists()}
+else if(a==='pdf'){makePdf()}
+else if(a==='prt'){printDoc()}
+else if(a==='gadd'){const t=S.gText.trim();if(!S.gTarget||!t){toast('เลือกที่แสดงและพิมพ์ข้อความก่อน');return}const ok=await wr(()=>db.doc('config/guides').set({items:D.guides.concat([{id:'g'+uid(),target:S.gTarget,text:t}]),updatedAt:Date.now()}));if(ok){S.gText='';renderLists();toast('เพิ่มช่องข้อความแล้ว')}}
+else if(a==='gdel'){if(!openDel[id]){openDel[id]=1;renderLists();return}delete openDel[id];await wr(()=>db.doc('config/guides').set({items:D.guides.filter(x=>x.id!==id),updatedAt:Date.now()}))}
+else if(a==='copy'){const t=summaryText();try{await navigator.clipboard.writeText(t);toast('คัดลอกแล้ว')}catch(e){const r=document.createRange();r.selectNodeContents($('#sumtxt'));const s=getSelection();s.removeAllRanges();s.addRange(r);toast('เลือกข้อความแล้ว กดคัดลอกเอง')}}}
+function stockFormRender(wh){$('#f-'+wh).innerHTML=stockForm(wh);touch()}
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)act(b.dataset.a,b.dataset)});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset.f){setPath(S,t.dataset.f,t.value);if(t.dataset.f==='by'){try{localStorage.setItem('or-by',t.value)}catch(x){}}touch()}else if(t.dataset.n){const v=t.value;if(v)cur.notes[t.dataset.n]=v;else delete cur.notes[t.dataset.n];queueSave()}});
+document.addEventListener('focusout',e=>{const t=e.target;if(t.dataset&&t.dataset.g){const x=D.guides.find(y=>y.id===t.dataset.g);if(x&&x.text!==t.value)wr(()=>db.doc('config/guides').set({items:D.guides.map(y=>y.id===x.id?Object.assign({},y,{text:t.value}):y),updatedAt:Date.now()}))}if(t.dataset&&t.dataset.track){const x=D.stock.find(s=>s.id===t.dataset.track);if(x&&(x.track||'')!==t.value)wr(()=>db.doc('stock/'+x.id).update({track:t.value,trackedAt:Date.now(),trackedBy:S.by}))}});
+$('#dt').addEventListener('change',e=>{if(!e.target.value)return;S.date=e.target.value;subShift();renderCheck()});
+
+function start(d){if(d&&d.stock){S.tab=d.tab||S.tab;S.stock=d.stock;S.cs=d.cs||S.cs;S.co=d.co||S.co}
+$('#dt').value=S.date;$('#by').value=S.by;renderShift();renderNav();renderForms();renderLists();renderCheck();touch();
+let t=setTimeout(()=>{$('#st').textContent='เชื่อมต่อไม่ได้ ข้อมูลอาจไม่ล่าสุด'},10000);
+const fail=()=>{clearTimeout(t);$('#st').textContent='ออฟไลน์'};
+Promise.resolve(self.claude&&claude.use?claude.use('db'):null).then(x=>{db=x;if(!db){fail();$('#st').textContent='ยังไม่ได้เข้าสู่ระบบ (ดูอย่างเดียว)';return}
+const ok=snap=>{if(!snap.metadata.fromCache){clearTimeout(t);$('#st').textContent='ซิงก์แล้ว'}};
+db.collection('stock').orderBy('createdAt','desc').limit(500).onSnapshot(s=>{ok(s);D.stock=s.docs.map(x=>Object.assign({id:x.id},x.data()));renderLists();renderNav()},fail);
+db.collection('cases').orderBy('createdAt','desc').limit(300).onSnapshot(s=>{ok(s);D.cases=s.docs.map(x=>Object.assign({id:x.id},x.data()));renderLists();renderNav()},fail);
+db.collection('company').orderBy('createdAt','desc').limit(300).onSnapshot(s=>{ok(s);D.company=s.docs.map(x=>Object.assign({id:x.id},x.data()));renderLists();renderNav()},fail);
+db.doc('config/custom').onSnapshot(s=>{D.custom=s.exists?(s.data().items||[]):[];renderCheck()},()=>{});
+db.doc('config/guides').onSnapshot(s=>{D.guides=s.exists?(s.data().items||[]):[];renderGuides();renderCheck();renderLists()},()=>{});
+subShift();setTimeout(()=>{if(window.__swLocal&&window.__swLocal())$('#st').textContent='โหมดเครื่องเดียว'},300)}).catch(fail)}
+(hot&&hot.ready)?hot.ready(start):start(hot&&hot.data||{});
+</script>
+</body>
+</html>
