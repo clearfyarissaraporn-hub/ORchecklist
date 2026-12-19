@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#fff7e3">
-<title>ใบเช็กลิสต์ยืมของ ห้องผ่าตัด</title>
+<title>HUB OR</title>
 <link rel=preconnect href=https://fonts.googleapis.com><link rel=preconnect href=https://fonts.gstatic.com crossorigin><link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Mali:wght@400;600;700&display=swap">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png?v=p3d">
 <link rel="apple-touch-icon" href="icons/icon-180.png?v=p3d">
-<meta name="apple-mobile-web-app-title" content="ยืมของ OR">
+<meta name="apple-mobile-web-app-title" content="HUB OR">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -281,6 +281,15 @@ button.tgl{display:block;width:100%;margin:10px 0 2px;background:var(--f1);borde
 details.more summary{color:var(--t1);font-weight:700}
 .ok{color:#14684a}.warn{color:#8a4a12}
 .steps div.cur{color:var(--t2);font-weight:700}
+#hubbar{position:sticky;top:0;z-index:40;max-width:720px;margin:0 auto;padding:8px 12px 6px;background:#faf0f4ee;backdrop-filter:blur(6px);display:flex;align-items:center;gap:10px}
+#hubbar b{font-size:17px;letter-spacing:.5px;color:#6b4a3a;white-space:nowrap}
+#hubbar .hs{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#f0dfe6;border-radius:14px;padding:3px}
+#hubbar .hs button{min-height:38px;border:0;border-radius:11px;background:transparent;color:#8a6a5a;font-weight:600;padding:4px 6px}
+#hubbar .hs button.on{background:#fff;color:#3a97a6;box-shadow:0 2px 6px rgba(138,98,72,.18)}
+#swhost{display:none;position:fixed;left:0;right:0;bottom:0;top:54px;background:#f4f8f9;z-index:30}
+#swhost iframe{width:100%;height:100%;border:0;display:block}
+body.hubshift #swhost{display:block}body.hubshift #app,body.hubshift #modal{display:none!important}
+@media print{#hubbar,#swhost{display:none!important}}
 </style>
 </head>
 <body>
@@ -295,6 +304,8 @@ details.more summary{color:var(--t1);font-weight:700}
 <linearGradient id="gBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B9DCF0"/><stop offset=".55" stop-color="#e3f5e9"/><stop offset="1" stop-color="#fbd3e0"/></linearGradient>
 <filter id="fSh" x="-25%" y="-20%" width="150%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="2" flood-color="#8a6248" flood-opacity=".3"/></filter>
 <linearGradient id="gCoral" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbd0c4"/><stop offset="1" stop-color="#ee9783"/></linearGradient></defs></svg>
+<div id="hubbar"><b>HUB OR</b><div class="hs"><button data-hub="borrow">ยืมของ</button><button data-hub="shift">ส่งเวร</button></div></div>
+<div id="swhost"></div>
 <div id="app" class="wrap"></div>
 <div id="modal"></div>
 <div id="print"></div>
@@ -318,6 +329,21 @@ let serverVersion = '';
 /* ===== สถานะ ===== */
 let S = {cases:[], doctors:[], staff:[], templates:{}, records:[]};
 let loaded = false, busy = false, lastSync = '', msg = '', msgType = 'ok';
+window.hubCfg = () => ({api: API, key: KEY});
+let hub = (location.hash === '#shift' || (LS.get('or_hub') === 'shift' && !location.hash)) ? 'shift' : 'borrow';
+function applyHub(){
+  document.body.classList.toggle('hubshift', hub === 'shift');
+  document.querySelectorAll('#hubbar [data-hub]').forEach(b => b.classList.toggle('on', b.dataset.hub === hub));
+  const H = document.getElementById('swhost');
+  if(hub === 'shift' && !H.firstChild){ H.innerHTML = '<iframe src="shift.html" title="ส่งเวร OR" allow="clipboard-write"></iframe>'; }
+  LS.set('or_hub', hub);
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-hub]'); if(!b) return;
+  hub = b.dataset.hub; applyHub();
+  if(hub === 'shift') history.replaceState(null, '', location.pathname + '#shift'); else { location.hash = '#' + view; render(); }
+  window.scrollTo(0, 0);
+});
 const VIEWMAP = {'#new':'new','#today':'today','#check':'check','#checkdone':'checkdone','#stats':'stats','#printer':'printer','#head':'head','#saved':'saved','#items':'items','#settings':'settings','#cases':'cases','#people':'people','#help':'help','#backup':'backup'};
 let view = VIEWMAP[location.hash] || 'today';
 let caseOpen = false, catSel = '', caseQ = '', step = 1, draft = null, editCase = null, delPending = '', justSaved = false, filt = {q:'', borrow:'all'};
@@ -387,7 +413,7 @@ async function loadAll(){
   let base, recs;
   if(cloud()){
     [base, recs] = await Promise.all([
-      sb('GET', 'or_store?select=kind,id,data,updated_at&kind=neq.record&limit=5000'),
+      sb('GET', 'or_store?select=kind,id,data,updated_at&kind=neq.record&kind=not.like.sw_*&limit=5000'),
       sb('GET', 'or_store?select=data&kind=eq.record&order=updated_at.desc&limit=300')
     ]);
   }else{
@@ -1445,7 +1471,7 @@ document.addEventListener('keyup', e => {
   if(e.target.id === 'cq'){ caseQ = e.target.value; if(draft && view === 'new') grab1(); const pos = e.target.selectionStart; render(); const f = $('#cq'); if(f){ f.focus(); f.setSelectionRange(pos, pos); } }
   else if(e.target.id === 'fq'){ filt.q = e.target.value; const pos = e.target.selectionStart; render(); const f = $('#fq'); if(f){ f.focus(); f.setSelectionRange(pos, pos); } }
 });
-window.addEventListener('hashchange', () => { const v = VIEWMAP[location.hash] || 'today'; if(v !== view){ view = v; render(); } });
+window.addEventListener('hashchange', () => { if(location.hash === '#shift'){ hub = 'shift'; applyHub(); return; } if(hub === 'shift'){ hub = 'borrow'; applyHub(); } const v = VIEWMAP[location.hash] || 'today'; if(v !== view){ view = v; render(); } });
 
 /* ดึงข้อมูลใหม่อัตโนมัติทุก 30 วินาที เมื่ออยู่หน้า "บันทึกแล้ว" (เห็นใบที่น้องๆ บันทึกจากเครื่องอื่น) */
 setInterval(() => { if(cloud() && ['saved','today','stats'].indexOf(view) >= 0 && !busy && !document.hidden) refresh(true); }, 30000);
@@ -1808,6 +1834,7 @@ document.addEventListener('click', e => {
   }
 });
 
+applyHub();
 render();
 refresh(true);
 </script>

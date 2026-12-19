@@ -1,6 +1,6 @@
 {
-  "name": "ใบเช็กลิสต์ยืมของ ห้องผ่าตัด",
-  "short_name": "ยืมของ OR",
+  "name": "HUB OR",
+  "short_name": "HUB OR",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
