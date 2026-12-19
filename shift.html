@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <title>ส่งเวร OR · HUB OR</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Mali:wght@400;600&family=Sarabun:wght@400;500;700&display=swap">
 <style>
 :root{--bg:#f4f8f9;--card:#fff;--ink:#17262b;--mut:#4d6269;--line:#cfdce0;--ac:#17707f;--acs:#dff0f3;--ok:#1f6f45;--oks:#dff3e7;--bad:#b4400f;--bads:#fbe6dc;--warn:#7d5200;--warns:#fdf0d2}
 @media(prefers-color-scheme:dark){:root{--bg:#101a1d;--card:#182428;--ink:#e6f0f2;--mut:#a3b8bf;--line:#2c3f45;--ac:#5cc0d0;--acs:#1b3a41;--ok:#6cd39a;--oks:#173626;--bad:#ff9d6e;--bads:#40241a;--warn:#f0c560;--warns:#3b2f10}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 'Sarabun',sans-serif;padding-bottom:84px}
+*{box-sizing:border-box}:root[data-font=mali] body,:root[data-font=mali] button,:root[data-font=mali] input,:root[data-font=mali] select,:root[data-font=mali] textarea{font-family:'Mali','Sarabun',Tahoma,sans-serif}:root[data-font=plain] body,:root[data-font=plain] button,:root[data-font=plain] input,:root[data-font=plain] select,:root[data-font=plain] textarea{font-family:'Sarabun',Tahoma,sans-serif}button,input,select,textarea{font-family:inherit}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 'Anuphan','Sarabun',Tahoma,sans-serif;padding-bottom:84px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @page{size:A4;margin:0}#pa{display:none}@media print{body>*:not(#pa){display:none!important}#pa{display:block!important}#pa .sheet{height:1122px;overflow:hidden;page-break-after:always;break-after:page}#pa .sheet:last-child{page-break-after:auto;break-after:auto}body{background:#fff;padding:0}}
 </style>
@@ -116,6 +116,7 @@ function split(path){const p=path.split('/');return{kind:kindOf(p[0]),id:p[1]}}
 function mkDoc(kind,id){return{
 onSnapshot(cb,err){const f=()=>cb(docSnap(kind,id));subs.push(f);if(loaded)f();return()=>{const i=subs.indexOf(f);if(i>=0)subs.splice(i,1)}},
 async get(){return docSnap(kind,id)},
+async delete(){delete cache[key(kind,id)];notify();if(cloud())await sb('DELETE','or_store?kind=eq.'+encodeURIComponent(kind)+'&id=eq.'+encodeURIComponent(id),null,'return=minimal');else lsave(lrows().filter(r=>!(r.kind===kind&&r.id===id)))},
 async set(d){await push(kind,id,d)},
 async update(p){const r=cache[key(kind,id)];await push(kind,id,Object.assign({},r?r.data:{},p))}}}
 const db={
@@ -126,6 +127,7 @@ doc(id){return mkDoc(kind,id)}};return q},
 doc(path){const s=split(path);return mkDoc(s.kind,s.id)}};
 const downloads={async save(o){const d=o.data,blob=d instanceof Blob?d:new Blob([d],{type:/\.html$/.test(o.filename)?'text/html':'application/octet-stream'});
 const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=o.filename;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);return{status:'saved'}}};
+try{if(P)document.documentElement.dataset.font=P.document.documentElement.dataset.font||''}catch(e){}
 self.claude={use:async n=>n==='db'?db:n==='downloads'?downloads:null};
 const first=pull().catch(()=>{loaded=true;notify()});
 setInterval(()=>{if(!document.hidden&&cloud())pull().catch(()=>{})},12000);
@@ -165,7 +167,7 @@ const fd=d=>{try{return new Date(d+'T00:00').toLocaleDateString('th-TH',{day:'nu
 const blankCase=()=>({id:null,name:'',doc:'',kind:'',tasks:{cost:{on:0,ok:null,d:''},supply:{on:0,ok:null,d:''},code:{on:0,ok:null,d:''},tools:{on:0,ok:null,d:''}},other:{on:0,d:''}});
 const blankCo=()=>({id:null,company:'',has:null,act:'',detail:''});
 const blankWh=()=>({need:null,needD:'',back:null,backD:''});
-let S={tab:'check',date:today(),shift:curShift(),by:'',stock:{dibuk:blankWh(),bpk:blankWh()},cs:blankCase(),co:blankCo(),newTxt:'',addSec:-1,signName:'',prev:'check',gTarget:'',gText:'',pv:0};
+let S={tab:'check',date:today(),shift:curShift(),by:'',stock:{dibuk:blankWh(),bpk:blankWh()},cs:blankCase(),co:blankCo(),newTxt:'',addSec:-1,signName:'',prev:'check',gTarget:'',gText:'',pv:0,se:'',seT:''};
 try{S.by=localStorage.getItem('or-by')||''}catch(e){}
 let unPrev=null,db=null,D={stock:[],cases:[],company:[],custom:[],guides:[],shiftDoc:null,prev:null},showClosed={dibuk:false,bpk:false,case:false,co:false},openNote={},openDel={},pend={},unShift=null;
 let cur={checks:{},notes:{},fu:{},sign:null,ready:false},saveT=0,saving=false,dirty=false;
@@ -194,7 +196,7 @@ function coForm(){const c=S.co;
 let h=`<div class="q"><label class="ql" for="cc1">ชื่อบริษัท <span class="m">(ใส่ทีหลังได้)</span></label><input type="text" id="cc1" data-f="co.company" value="${esc(c.company)}" placeholder="พิมพ์ชื่อบริษัท"></div><div class="q"><div class="ql">เครื่องมือบริษัท</div>${seg('cu','',c.has,[[1,'มี','yes'],[0,'ไม่มี','no']])}</div>`;
 if(c.has===1)h+=`<div class="q"><div class="ql">วางหรือคืนเครื่องมือ</div>${seg('cv','',c.act,[['drop','วางเครื่องมือ'],['ret','คืนเครื่องมือ']])}<textarea data-f="co.detail" placeholder="ชื่อเครื่องมือ / จำนวน / รายละเอียด" aria-label="รายละเอียด">${esc(c.detail)}</textarea></div>`;
 return h+`<div class="row"><button class="btn p" data-a="cp" style="flex:1">${c.id?'บันทึกการแก้ไข':'บันทึก'}</button>${c.id?'<button class="btn" data-a="cpx">ยกเลิกแก้ไข</button>':''}</div>`}
-function coCard(x){return `<div class="item"><div><span class="tag ${x.act==='ret'?'b2':'w2'}">${x.act==='ret'?'คืนเครื่องมือ':'วางเครื่องมือ'}</span><span class="m">${fd(x.date)} เวร${SH[x.shift]||''}${x.by?' · '+esc(x.by):''}</span></div><b style="margin-top:4px">${esc(x.company)||'<span class="m">(ยังไม่ได้ใส่ชื่อบริษัท)</span>'}</b><div style="white-space:pre-wrap">${esc(x.detail)}</div><div class="row" style="margin-top:8px">${x.status==='done'?`<span class="tag g2">ปิดแล้ว</span><button class="btn s" data-a="cr2" data-id="${x.id}">เปิดใหม่</button>`:`<button class="btn s" data-a="ce2" data-id="${x.id}">แก้ไข / ใส่ชื่อบริษัท</button><button class="btn s p" data-a="cd2" data-id="${x.id}">ปิดรายการ</button>`}</div></div>`}
+function coCard(x){return `<div class="item"><div><span class="tag ${x.act==='ret'?'b2':'w2'}">${x.act==='ret'?'คืนเครื่องมือ':'วางเครื่องมือ'}</span><span class="m">${fd(x.date)} เวร${SH[x.shift]||''}${x.by?' · '+esc(x.by):''}</span></div><b style="margin-top:4px">${esc(x.company)||'<span class="m">(ยังไม่ได้ใส่ชื่อบริษัท)</span>'}</b><div style="white-space:pre-wrap">${esc(x.detail)}</div><div class="row" style="margin-top:8px">${x.status==='done'?`<span class="tag g2">ปิดแล้ว</span><button class="btn s" data-a="cr2" data-id="${x.id}">เปิดใหม่</button>`:`<button class="btn s" data-a="ce2" data-id="${x.id}">แก้ไข / ใส่ชื่อบริษัท</button><button class="btn s p" data-a="cd2" data-id="${x.id}">ปิดรายการ</button>`}<button class="btn s" data-a="cdel2" data-id="${x.id}">${openDel[x.id]?'กดอีกครั้งเพื่อยืนยันลบ':'ลบ'}</button></div></div>`}
 function coList(){const all=D.company.filter(x=>x.status!=='none'),open=all.filter(x=>x.status==='open'),done=all.filter(x=>x.status==='done').slice(0,15);
 let h=open.length?open.map(coCard).join(''):'<div class="empty">ไม่มีรายการเครื่องมือบริษัทค้างอยู่</div>';
 if(done.length)h+=`<button class="btn s" data-a="sh" data-wh="co">${showClosed.co?'ซ่อน':'ดู'}รายการที่ปิดแล้ว (${done.length})</button>`+(showClosed.co?'<div style="margin-top:10px">'+done.map(coCard).join('')+'</div>':'');return h}
@@ -206,16 +208,16 @@ document.addEventListener('focusout',e=>{setTimeout(()=>{for(const id in pend){c
 const stockOpenCount=wh=>D.stock.filter(x=>x.wh===wh&&x.status==='open').length;
 function stockList(wh){
 const all=D.stock.filter(x=>x.wh===wh&&x.status!=='none');const open=all.filter(x=>x.status==='open'),done=all.filter(x=>x.status==='done').slice(0,15);
-const card=x=>`<div class="item"><div><span class="tag ${x.kind==='need'?'w2':'b2'}">${x.kind==='need'?'ต้องเบิก':'ค้างส่ง'}</span><span class="m">${fd(x.date)} เวร${SH[x.shift]||''}${x.by?' · '+esc(x.by):''}</span></div><div style="margin:6px 0;white-space:pre-wrap">${esc(x.detail)||'<span class="m">(ไม่ได้ใส่รายละเอียด)</span>'}</div>
+const card=x=>`<div class="item"><div><span class="tag ${x.kind==='need'?'w2':'b2'}">${x.kind==='need'?'ต้องเบิก':'ค้างส่ง'}</span><span class="m">${fd(x.date)} เวร${SH[x.shift]||''}${x.by?' · '+esc(x.by):''}</span></div>${S.se===x.id?`<textarea data-sed="${x.id}" aria-label="แก้รายละเอียด" style="margin:6px 0">${esc(S.seT)}</textarea><div class="row"><button class="btn s p" data-a="sea" data-id="${x.id}">บันทึกการแก้ไข</button><button class="btn s" data-a="sex">ยกเลิก</button></div>`:`<div style="margin:6px 0;white-space:pre-wrap">${esc(x.detail)||'<span class="m">(ไม่ได้ใส่รายละเอียด)</span>'}</div>`}
 <label class="m" for="tr-${x.id}">ช่องติดตาม</label><textarea id="tr-${x.id}" data-track="${x.id}" placeholder="เช่น เบิกแล้ว รอของถึงวันที่ …">${esc(x.track||'')}</textarea>
-<div class="row" style="margin-top:8px">${x.status==='open'?`<button class="btn s p" data-a="sc" data-id="${x.id}">ปิดรายการ (ได้รับแล้ว)</button>`:`<span class="tag g2">ปิดแล้ว</span><button class="btn s" data-a="so" data-id="${x.id}">เปิดใหม่</button>`}</div></div>`;
+<div class="row" style="margin-top:8px"><button class="btn s p" data-a="st" data-id="${x.id}">บันทึกช่องติดตาม</button>${x.status==='open'?`<button class="btn s p" data-a="sc" data-id="${x.id}">ปิดรายการ (ได้รับแล้ว)</button>`:`<span class="tag g2">ปิดแล้ว</span><button class="btn s" data-a="so" data-id="${x.id}">เปิดใหม่</button>`}<button class="btn s" data-a="se" data-id="${x.id}">แก้ไข</button><button class="btn s" data-a="sd" data-id="${x.id}">${openDel[x.id]?'กดอีกครั้งเพื่อยืนยันลบ':'ลบ'}</button></div></div>`;
 let h=open.length?open.map(card).join(''):'<div class="empty">ไม่มีรายการค้างติดตาม</div>';
 if(done.length)h+=`<button class="btn s" data-a="sh" data-wh="${wh}">${showClosed[wh]?'ซ่อน':'ดู'}รายการที่ปิดแล้ว (${done.length})</button>`+(showClosed[wh]?'<div style="margin-top:10px">'+done.map(card).join('')+'</div>':'');
 return h}
 
 function caseCard(c){const lines=Object.keys(TASKS).filter(k=>c.tasks&&c.tasks[k]&&c.tasks[k].on).map(k=>{const t=c.tasks[k];return `<div><span class="tag ${t.ok===1?'g2':t.ok===0?'b2':'w2'}">${TASKS[k]}: ${t.ok===1?'ครบ':t.ok===0?'ไม่ครบ':'ต้องติดตาม'}</span> ${esc(t.d)}</div>`}).join('')+(c.other&&c.other.on?`<div><span class="tag">อื่นๆ</span> ${esc(c.other.d)}</div>`:'');
 return `<div class="item"><b>${esc(c.name)}</b><div class="m">แพทย์ ${esc(c.doc)||'-'} · ${fd(c.date)} เวร${SH[c.shift]||''}${c.by?' · '+esc(c.by):''}</div><div style="margin:6px 0"><span class="tag ${c.kind==='new'?'w2':''}">${c.kind==='new'?'เคสใหม่':c.kind==='done'?'ทำไปแล้ว':'-'}</span></div><div style="white-space:pre-wrap">${lines||'<span class="m">ไม่มีหัวข้อติดตาม</span>'}</div>
-<div class="row" style="margin-top:8px">${c.closed?`<span class="tag g2">ปิดเคสแล้ว</span><button class="btn s" data-a="cr" data-id="${c.id}">เปิดใหม่</button>`:`<button class="btn s" data-a="ce" data-id="${c.id}">แก้ไข</button><button class="btn s p" data-a="cc" data-id="${c.id}">ปิดเคส</button>`}</div></div>`}
+<div class="row" style="margin-top:8px">${c.closed?`<span class="tag g2">ปิดเคสแล้ว</span><button class="btn s" data-a="cr" data-id="${c.id}">เปิดใหม่</button>`:`<button class="btn s" data-a="ce" data-id="${c.id}">แก้ไข</button><button class="btn s p" data-a="cc" data-id="${c.id}">ปิดเคส</button>`}<button class="btn s" data-a="cdel" data-id="${c.id}">${openDel[c.id]?'กดอีกครั้งเพื่อยืนยันลบ':'ลบ'}</button></div></div>`}
 function caseList(){const open=D.cases.filter(c=>!c.closed),done=D.cases.filter(c=>c.closed).slice(0,15);
 let h=open.length?open.map(caseCard).join(''):'<div class="empty">ยังไม่มีเคสที่ต้องติดตาม</div>';
 if(done.length)h+=`<button class="btn s" data-a="sh" data-wh="case">${showClosed.case?'ซ่อน':'ดู'}เคสที่ปิดแล้ว (${done.length})</button>`+(showClosed.case?'<div style="margin-top:10px">'+done.map(caseCard).join('')+'</div>':'');return h}
@@ -228,7 +230,7 @@ if(r.extra){const e=r.extra,ev=cur.checks[e.id]||null;h+=`<div class="task" styl
 if(custom)h+=`<button class="btn s" data-a="cad" data-id="${r.id}" style="margin-top:8px">${openDel[r.id]?'กดอีกครั้งเพื่อยืนยันลบ':'ลบช่องนี้'}</button>`;return h+'</div>'}
 function checkView(){const rows=allRows(),total=rows.length,done=rows.filter(r=>cur.checks[r.id]).length;
 let h=`<div class="card"><h2>เช็คลิสต์ Incharge ในแต่ละเวร</h2><div class="m">${fd(S.date)} · เวร${SH[S.shift]} · ติ๊กแล้ว ${done}/${total}</div><div class="bar"><i style="width:${Math.round(done/total*100)}%"></i></div><div class="m">ทำแล้วเลือก Do · ไม่ทำเลือก Didn't · ไม่เกี่ยวข้องเลือก N/A (บันทึกอัตโนมัติ)</div><div class="m" style="margin-top:6px">เช็คลิสต์ = ยืนยันว่าทำงานประจำเวรแล้ว · รายการค้างรายชิ้นให้บันทึกที่แท็บ inven DBK / inven BPK / ส่งเวร / บริษัท</div></div>`;
-CHECK.forEach((s,i)=>{h+=`<h3>${esc(s.s)}</h3>`+s.r.map(r=>r.kids?`<div class="item"><b>${esc(r.g)}</b>${r.kids.map(k=>rowH(k,0,1)).join('')}</div>`:rowH(r,0)).join('')+D.custom.filter(c=>c.s===i).map(c=>rowH({id:c.id,t:c.t},1)).join('')+(S.addSec===i?`<div class="row" style="margin-bottom:10px"><input type="text" data-f="newTxt" value="${esc(S.newTxt)}" placeholder="พิมพ์ชื่อช่องที่ต้องการเพิ่ม" aria-label="ชื่อช่องใหม่" style="flex:1"><button class="btn p s" data-a="cas" data-i="${i}">เพิ่ม</button><button class="btn s" data-a="cac">ยกเลิก</button></div>`:`<button class="btn s" data-a="ca" data-i="${i}" style="margin-bottom:6px">+ เพิ่มช่องของฉัน</button>`)});return h}
+CHECK.forEach((s,i)=>{h+=`<h3>${esc(s.s)}</h3>`+s.r.map(r=>r.kids?`<div class="item"><b>${esc(r.g)}</b>${r.kids.map(k=>rowH(k,0,1)).join('')}</div>`:rowH(r,0)).join('')+D.custom.filter(c=>c.s===i).map(c=>rowH({id:c.id,t:c.t},1)).join('')+(S.addSec===i?`<div class="row" style="margin-bottom:10px"><input type="text" data-f="newTxt" value="${esc(S.newTxt)}" placeholder="พิมพ์ชื่อช่องที่ต้องการเพิ่ม" aria-label="ชื่อช่องใหม่" style="flex:1"><button class="btn p s" data-a="cas" data-i="${i}">เพิ่ม</button><button class="btn s" data-a="cac">ยกเลิก</button></div>`:`<button class="btn s" data-a="ca" data-i="${i}" style="margin-bottom:6px">+ เพิ่มช่องของฉัน</button>`)});return h+`<div class="card" style="margin-top:10px"><div class="row"><button class="btn p" data-a="svs" style="flex:1">บันทึกเวรนี้</button><button class="btn" data-a="clr">${openDel['clr']?'กดอีกครั้งเพื่อล้างทั้งเวร':'ล้างเวรนี้'}</button></div><div class="m" style="margin-top:6px">ระบบบันทึกให้อัตโนมัติอยู่แล้ว ปุ่มนี้ใช้กดย้ำเพื่อดูว่าบันทึกสำเร็จ · \"ล้างเวรนี้\" ลบการติ๊กและหมายเหตุของเวรนี้ทั้งหมด (ไม่ลบรายการในแท็บอื่น)</div></div>`}
 
 function prevKey(){const o={n:'a',a:'m'};if(S.shift==='m'){const d=new Date(S.date+'T00:00:00');d.setDate(d.getDate()-1);const y=d.getFullYear(),mo=String(d.getMonth()+1).padStart(2,'0'),da=String(d.getDate()).padStart(2,'0');return y+'-'+mo+'-'+da+'_n'}return S.date+'_'+({a:'m',n:'a'})[S.shift]}
 function carryItems(){const d=D.prev;if(!d)return[];const ch=d.checks||{},nt=d.notes||{},fu=d.fu||{},L=[];const lab='ยกมาจากเวรก่อน';
@@ -335,6 +337,13 @@ const ok=await wr(()=>db.doc('cases/'+cid).set({name:c.name.trim(),doc:c.doc.tri
 if(ok){S.cs=blankCase();renderForms();toast('บันทึกเคสแล้ว');touch()}}
 else if(a==='cc'||a==='cr'){await wr(()=>db.doc('cases/'+id).update(a==='cc'?{closed:true,closedAt:Date.now()}:{closed:false}))}
 else if(a==='ch'){const cur0=cur.checks[id];if(cur0===b.v)delete cur.checks[id];else cur.checks[id]=b.v;renderCheck();queueSave()}
+else if(a==='st'){const ta=document.getElementById('tr-'+id),x=D.stock.find(y=>y.id===id);if(ta&&x){const ok=await wr(()=>db.doc('stock/'+id).update({track:ta.value}));if(ok)toast('บันทึกช่องติดตามแล้ว')}}
+else if(a==='se'){const x=D.stock.find(y=>y.id===id);if(x){S.se=id;S.seT=x.detail||'';renderLists()}}
+else if(a==='sex'){S.se='';renderLists()}
+else if(a==='sea'){const ta=document.querySelector('[data-sed="'+id+'"]');const ok=await wr(()=>db.doc('stock/'+id).update({detail:ta?ta.value:''}));if(ok){S.se='';renderLists();toast('แก้ไขแล้ว')}}
+else if(a==='sd'||a==='cdel'||a==='cdel2'){if(!openDel[id]){openDel[id]=1;renderLists();return}delete openDel[id];const col=a==='sd'?'stock':a==='cdel'?'cases':'company';const ok=await wr(()=>db.doc(col+'/'+id).delete());if(ok)toast('ลบแล้ว');renderLists()}
+else if(a==='svs'){clearTimeout(saveT);saveT=0;if(saving){dirty=true;toast('กำลังบันทึก…');return}const ok=await wr(()=>db.doc('shifts/'+S.date+'_'+S.shift).set({date:S.date,shift:S.shift,incharge:S.by,by:S.by,checks:cur.checks,notes:cur.notes,fu:cur.fu,sign:cur.sign||null,updatedAt:Date.now()}));if(ok){dirty=false;toast('บันทึกเวรนี้แล้ว')}}
+else if(a==='clr'){if(!openDel.clr){openDel.clr=1;renderCheck();return}delete openDel.clr;cur.checks={};cur.notes={};cur.fu={};cur.sign=null;const ok=await wr(()=>db.doc('shifts/'+S.date+'_'+S.shift).set({date:S.date,shift:S.shift,incharge:S.by,by:S.by,checks:{},notes:{},fu:{},sign:null,updatedAt:Date.now()}));if(ok)toast('ล้างเวรนี้แล้ว');renderCheck()}
 else if(a==='cn'){openNote[id]=1;renderCheck()}
 else if(a==='man'){if(S.tab!=='man')S.prev=S.tab;S.tab='man';renderNav();renderLists();window.scrollTo(0,0)}
 else if(a==='cu'){S.co.has=+b.v;$('#f-co').innerHTML=coForm();touch()}
