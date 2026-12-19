@@ -14885,6 +14885,329 @@
  },
  {
   "data": {
+   "by": "วรรณวิศา",
+   "closed": true,
+   "closedAt": 1797676177938,
+   "createdAt": 1797659947629,
+   "date": "2026-12-18",
+   "doc": "พ.โกสุม",
+   "editedBy": "วรรณวิศา",
+   "kind": "done",
+   "name": "ortho",
+   "other": {
+    "d": "",
+    "on": 0
+   },
+   "shift": "n",
+   "tasks": {
+    "code": {
+     "d": "ไม่มีโค้ด",
+     "ok": null,
+     "on": 1
+    },
+    "cost": {
+     "d": "เช็คความถูกต้อง",
+     "ok": 1,
+     "on": 1
+    },
+    "supply": {
+     "d": "",
+     "ok": null,
+     "on": 0
+    },
+    "tools": {
+     "d": "",
+     "ok": null,
+     "on": 0
+    }
+   },
+   "updatedAt": 1797659947629
+  },
+  "id": "mxu0bgx8hoyi",
+  "kind": "sw_cases",
+  "updated_at": "2026-12-19T10:29:37.938+00:00"
+ },
+ {
+  "data": {
+   "act": "drop",
+   "by": "วรรณวิศา",
+   "company": "stoze",
+   "createdAt": 1797659967942,
+   "date": "2026-12-18",
+   "detail": "ขอยืมlenไว้ บริษัทยังไม่ตอบกลับ",
+   "editedBy": "วรรณวิศา",
+   "has": true,
+   "shift": "n",
+   "status": "open",
+   "updatedAt": 1797659967942
+  },
+  "id": "mxu0bwlhipmc",
+  "kind": "sw_company",
+  "updated_at": "2026-12-19T05:59:27.942+00:00"
+ },
+ {
+  "data": {
+   "act": "drop",
+   "by": "วริศราภรณ์",
+   "company": "zimmer",
+   "createdAt": 1797683727871,
+   "date": "2026-12-19",
+   "detail": "น่าจะ case TKA มาส่ง3ลัง บริษัทไม่ได้แจ้งไว้ วริศคิดเอาเอง",
+   "editedBy": "วริศราภรณ์",
+   "has": true,
+   "shift": "n",
+   "status": "open",
+   "updatedAt": 1797684947737
+  },
+  "id": "mxueh5vikbtm",
+  "kind": "sw_company",
+  "updated_at": "2026-12-19T12:55:47.737+00:00"
+ },
+ {
+  "data": {
+   "act": "drop",
+   "by": "วริศราภรณ์",
+   "company": "AO",
+   "createdAt": 1797684815249,
+   "date": "2026-12-19",
+   "detail": "รับ Philos plate ส่งทำsterile แล้ว",
+   "editedBy": "วริศราภรณ์",
+   "has": true,
+   "shift": "n",
+   "status": "open",
+   "updatedAt": 1797684815249
+  },
+  "id": "mxuf4gwh5pu2",
+  "kind": "sw_company",
+  "updated_at": "2026-12-19T12:53:35.249+00:00"
+ },
+ {
+  "data": {
+   "act": "drop",
+   "by": "วริศราภรณ์",
+   "company": "MDC",
+   "createdAt": 1797684910713,
+   "date": "2026-12-19",
+   "detail": "รับ k-wire 1.2 =10อัน ส่งทำsterileแล้ว\nรับ k-wire 1.4 =10อัน วางOR\nรับ k-wire 1.6 =10อัน วางOR",
+   "editedBy": "วริศราภรณ์",
+   "has": true,
+   "shift": "n",
+   "status": "open",
+   "updatedAt": 1797684910713
+  },
+  "id": "mxuf6ik9ppdf",
+  "kind": "sw_company",
+  "updated_at": "2026-12-19T12:55:10.713+00:00"
+ },
+ {
+  "data": {
+   "by": "วริศราภรณ์",
+   "checks": {
+    "a1": "na",
+    "a3": "do",
+    "a8": "na"
+   },
+   "date": "2026-12-18",
+   "fu": {},
+   "incharge": "วริศราภรณ์",
+   "notes": {},
+   "shift": "m",
+   "sign": {
+    "at": 1797660390126,
+    "name": "วรรณวิศา"
+   },
+   "updatedAt": 1797662224120
+  },
+  "id": "2026-12-18_m",
+  "kind": "sw_shifts",
+  "updated_at": "2026-12-19T06:37:04.12+00:00"
+ },
+ {
+  "data": {
+   "by": "วรรณวิศา",
+   "checks": {
+    "a1": "do",
+    "a3": "do",
+    "a4": "do",
+    "a7": "do",
+    "a8": "na",
+    "b1": "do",
+    "b2": "do",
+    "b3": "do",
+    "b4": "na",
+    "b5": "do",
+    "b6": "do",
+    "b7": "full",
+    "c1": "do",
+    "d1": "do",
+    "d2": "do",
+    "d6": "na",
+    "e1": "na",
+    "e2": "do",
+    "f1": "do"
+   },
+   "date": "2026-12-18",
+   "fu": {},
+   "incharge": "วรรณวิศา",
+   "notes": {
+    "a7": "ฝากเช็คเคสortho",
+    "d1": "เตรียมไม่ครบฝาดเช็กความเรียบร้อน",
+    "f1": "1.แจ้งชามิล ไปเอา anal spongstan ที่คลังพี่เนตร น้องรับทราบ\n2.เคส excision ใช้ดมยา แจ้งOPDแจ้งเรื่องเตรียมคนไข้ที่จะมาผ่าตัด"
+   },
+   "shift": "n",
+   "sign": null,
+   "updatedAt": 1797659509926
+  },
+  "id": "2026-12-18_n",
+  "kind": "sw_shifts",
+  "updated_at": "2026-12-19T05:51:49.926+00:00"
+ },
+ {
+  "data": {
+   "by": "วรรณวิศา",
+   "checks": {},
+   "date": "2026-12-19",
+   "fu": {},
+   "incharge": "วรรณวิศา",
+   "notes": {},
+   "shift": "m",
+   "sign": null,
+   "updatedAt": 1797660685864
+  },
+  "id": "2026-12-19_m",
+  "kind": "sw_shifts",
+  "updated_at": "2026-12-19T06:11:25.864+00:00"
+ },
+ {
+  "data": {
+   "by": "วริศราภรณ์",
+   "checks": {
+    "a1": "na",
+    "a3": "do",
+    "a4": "do",
+    "a7": "do",
+    "a8": "na",
+    "b1": "do",
+    "b2": "do",
+    "b3": "do",
+    "b4": "na",
+    "b5": "na",
+    "b6": "do",
+    "b7": "full",
+    "c1": "didnt",
+    "d1": "na",
+    "d2": "do",
+    "d6": "na",
+    "e1": "do",
+    "e2": "do",
+    "f1": "do"
+   },
+   "date": "2026-12-19",
+   "fu": {},
+   "incharge": "วริศราภรณ์",
+   "notes": {},
+   "shift": "n",
+   "sign": {
+    "at": 1797684650384,
+    "name": "วริศราภรณ์"
+   },
+   "updatedAt": 1797690854597
+  },
+  "id": "2026-12-19_n",
+  "kind": "sw_shifts",
+  "updated_at": "2026-12-19T14:34:14.597+00:00"
+ },
+ {
+  "data": {
+   "by": "วรรณวิศา",
+   "createdAt": 1797659896180,
+   "date": "2026-12-18",
+   "detail": "-กระปุกสีขาว 10 กระปุก\n-ถังเข็ม 1 ถัง \n-หมวก 1\n-ถุงมือ 3\n-caviwipes 3\n-mask 2\npovidine scrub 2\n",
+   "doneAt": 1797660264805,
+   "doneBy": "",
+   "has": true,
+   "kind": "need",
+   "shift": "n",
+   "status": "done",
+   "track": "",
+   "wh": "dibuk"
+  },
+  "id": "mxu0ad84ui6w",
+  "kind": "sw_stock",
+  "updated_at": "2026-12-19T06:04:24.805+00:00"
+ },
+ {
+  "data": {
+   "by": "",
+   "createdAt": 1797660259317,
+   "date": "2026-12-19",
+   "detail": "",
+   "has": false,
+   "kind": "need",
+   "shift": "m",
+   "status": "none",
+   "track": "",
+   "wh": "dibuk"
+  },
+  "id": "mxu0i5f9tx8x",
+  "kind": "sw_stock",
+  "updated_at": "2026-12-19T06:04:19.318+00:00"
+ },
+ {
+  "data": {
+   "by": "",
+   "createdAt": 1797660259568,
+   "date": "2026-12-19",
+   "detail": "-กระปุกสีขาว 10 กระปุก จ่าย20/12\n-ถังเข็ม 1 ถัง จ่าย20/12\n-caviwipes 1 จ่าย20/12\n-clipper blade จ่าย20/12\n-epidural no.18รอของเข้าสัปดาห์หน้า ",
+   "has": true,
+   "kind": "back",
+   "shift": "m",
+   "status": "open",
+   "track": "",
+   "trackedAt": 1797684214392,
+   "trackedBy": "วริศราภรณ์",
+   "wh": "dibuk"
+  },
+  "id": "mxu0i5m83qho",
+  "kind": "sw_stock",
+  "updated_at": "2026-12-19T12:43:34.392+00:00"
+ },
+ {
+  "data": {
+   "by": "วริศราภรณ์",
+   "createdAt": 1797683989422,
+   "date": "2026-12-19",
+   "detail": "-20/12/2026 9.00น. invent มาเช็คสต๊อค+ฝากส่งบิลinvent",
+   "has": true,
+   "kind": "need",
+   "shift": "n",
+   "status": "open",
+   "track": "",
+   "wh": "bpk"
+  },
+  "id": "mxuemrouvznn",
+  "kind": "sw_stock",
+  "updated_at": "2026-12-19T12:47:54.592+00:00"
+ },
+ {
+  "data": {
+   "by": "วริศราภรณ์",
+   "createdAt": 1797683989644,
+   "date": "2026-12-19",
+   "detail": "endo loop 2 เส้น",
+   "has": true,
+   "kind": "back",
+   "shift": "n",
+   "status": "open",
+   "track": "",
+   "wh": "bpk"
+  },
+  "id": "mxuemrv0vftf",
+  "kind": "sw_stock",
+  "updated_at": "2026-12-19T12:39:49.644+00:00"
+ },
+ {
+  "data": {
    "caseId": "c25",
    "caseName": "LC ยืมBPK",
    "doctor": "พ.ชนิกานตร์",
