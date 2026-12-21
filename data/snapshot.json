@@ -15298,15 +15298,17 @@
    "createdAt": 1797659967942,
    "date": "2026-12-18",
    "detail": "ขอยืมlenไว้ บริษัทยังไม่ตอบกลับ",
+   "doneAt": 1797822524082,
+   "doneBy": "",
    "editedBy": "วรรณวิศา",
    "has": true,
    "shift": "n",
-   "status": "open",
+   "status": "done",
    "updatedAt": 1797659967942
   },
   "id": "mxu0bwlhipmc",
   "kind": "sw_company",
-  "updated_at": "2026-12-19T05:59:27.942+00:00"
+  "updated_at": "2026-12-21T03:08:44.082+00:00"
  },
  {
   "data": {
@@ -15316,15 +15318,17 @@
    "createdAt": 1797683727871,
    "date": "2026-12-19",
    "detail": "น่าจะ case TKA มาส่ง3ลัง บริษัทไม่ได้แจ้งไว้ วริศคิดเอาเอง",
+   "doneAt": 1797822517282,
+   "doneBy": "",
    "editedBy": "วริศราภรณ์",
    "has": true,
    "shift": "n",
-   "status": "open",
+   "status": "done",
    "updatedAt": 1797684947737
   },
   "id": "mxueh5vikbtm",
   "kind": "sw_company",
-  "updated_at": "2026-12-19T12:55:47.737+00:00"
+  "updated_at": "2026-12-21T03:08:37.282+00:00"
  },
  {
   "data": {
@@ -15334,15 +15338,17 @@
    "createdAt": 1797684815249,
    "date": "2026-12-19",
    "detail": "รับ Philos plate ส่งทำsterile แล้ว",
+   "doneAt": 1797822510658,
+   "doneBy": "",
    "editedBy": "วริศราภรณ์",
    "has": true,
    "shift": "n",
-   "status": "open",
+   "status": "done",
    "updatedAt": 1797684815249
   },
   "id": "mxuf4gwh5pu2",
   "kind": "sw_company",
-  "updated_at": "2026-12-19T12:53:35.249+00:00"
+  "updated_at": "2026-12-21T03:08:30.658+00:00"
  },
  {
   "data": {
@@ -15352,15 +15358,17 @@
    "createdAt": 1797684910713,
    "date": "2026-12-19",
    "detail": "รับ k-wire 1.2 =10อัน ส่งทำsterileแล้ว\nรับ k-wire 1.4 =10อัน วางOR\nรับ k-wire 1.6 =10อัน วางOR",
+   "doneAt": 1797822503634,
+   "doneBy": "",
    "editedBy": "วริศราภรณ์",
    "has": true,
    "shift": "n",
-   "status": "open",
+   "status": "done",
    "updatedAt": 1797684910713
   },
   "id": "mxuf6ik9ppdf",
   "kind": "sw_company",
-  "updated_at": "2026-12-19T12:55:10.713+00:00"
+  "updated_at": "2026-12-21T03:08:23.634+00:00"
  },
  {
   "data": {
@@ -15525,18 +15533,20 @@
    "createdAt": 1797660259568,
    "date": "2026-12-19",
    "detail": "-กระปุกสีขาว 10 กระปุก จ่าย20/12\n-ถังเข็ม 1 ถัง จ่าย20/12\n-caviwipes =11 จ่าย20/12\n-clipper blade =1จ่าย20/12\n-gown L=1 จ่าย20/12\n-epidural no.18=2 รอของเข้าสัปดาห์หน้า ",
+   "doneAt": 1797822341162,
+   "doneBy": "",
    "has": true,
    "kind": "back",
    "shift": "m",
-   "status": "open",
+   "status": "done",
    "track": "",
-   "trackedAt": 1797684214392,
-   "trackedBy": "วริศราภรณ์",
+   "trackedAt": 1797822450635,
+   "trackedBy": "",
    "wh": "dibuk"
   },
   "id": "mxu0i5m83qho",
   "kind": "sw_stock",
-  "updated_at": "2026-12-20T01:57:21.075+00:00"
+  "updated_at": "2026-12-21T03:07:35.426+00:00"
  },
  {
   "data": {
@@ -15544,16 +15554,18 @@
    "createdAt": 1797683989422,
    "date": "2026-12-19",
    "detail": "-20/12/2026 9.00น. invent มาเช็คสต๊อค+ฝากส่งบิลinvent",
+   "doneAt": 1797822484817,
+   "doneBy": "",
    "has": true,
    "kind": "need",
    "shift": "n",
-   "status": "open",
+   "status": "done",
    "track": "",
    "wh": "bpk"
   },
   "id": "mxuemrouvznn",
   "kind": "sw_stock",
-  "updated_at": "2026-12-19T12:47:54.592+00:00"
+  "updated_at": "2026-12-21T03:08:04.818+00:00"
  },
  {
   "data": {
@@ -15571,6 +15583,40 @@
   "id": "mxuemrv0vftf",
   "kind": "sw_stock",
   "updated_at": "2026-12-19T12:39:49.644+00:00"
+ },
+ {
+  "data": {
+   "by": "",
+   "createdAt": 1797822425554,
+   "date": "2026-12-21",
+   "detail": "-glove m =5 กล่อง\n-avagrad =1 ชิ้น",
+   "has": true,
+   "kind": "need",
+   "shift": "n",
+   "status": "open",
+   "track": "",
+   "wh": "dibuk"
+  },
+  "id": "mxwp1xoyqp28",
+  "kind": "sw_stock",
+  "updated_at": "2026-12-21T03:07:05.554+00:00"
+ },
+ {
+  "data": {
+   "by": "",
+   "createdAt": 1797822425825,
+   "date": "2026-12-21",
+   "detail": "-epidural no.18=2 รอของเข้าสัปดาห์หน้า ",
+   "has": true,
+   "kind": "back",
+   "shift": "n",
+   "status": "open",
+   "track": "",
+   "wh": "dibuk"
+  },
+  "id": "mxwp1xwhgwvj",
+  "kind": "sw_stock",
+  "updated_at": "2026-12-21T03:07:05.825+00:00"
  },
  {
   "data": {
