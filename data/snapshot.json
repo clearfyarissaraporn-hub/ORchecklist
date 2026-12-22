@@ -6401,6 +6401,19 @@
  },
  {
   "data": {
+   "from": "bpk",
+   "grp": "เพิ่มจากเคส",
+   "n": "ด้าม Hemoloc 5 mm",
+   "or": false,
+   "stock": "",
+   "t": "ins"
+  },
+  "id": "ins|ด้าม hemoloc 5 mm",
+  "kind": "item",
+  "updated_at": "2026-12-22T17:01:43.398+00:00"
+ },
+ {
+  "data": {
    "code": "",
    "from": "",
    "grp": "ซอง Extra",
@@ -7397,6 +7410,19 @@
   "id": "sup|dermatome blade",
   "kind": "item",
   "updated_at": "2026-11-23T02:25:27.849+00:00"
+ },
+ {
+  "data": {
+   "from": "",
+   "grp": "เพิ่มจากเคส",
+   "n": "Dilating tip trocar 5 mm (b5LT)",
+   "or": true,
+   "stock": "",
+   "t": "sup"
+  },
+  "id": "sup|dilating tip trocar 5 mm (b5lt)",
+  "kind": "item",
+  "updated_at": "2026-12-22T17:01:43.398+00:00"
  },
  {
   "data": {
@@ -9172,6 +9198,19 @@
  },
  {
   "data": {
+   "from": "inven bpk",
+   "grp": "เพิ่มจากเคส",
+   "n": "Polymer clip 5 mm",
+   "or": false,
+   "stock": "",
+   "t": "sup"
+  },
+  "id": "sup|polymer clip 5 mm",
+  "kind": "item",
+  "updated_at": "2026-12-22T17:01:43.398+00:00"
+ },
+ {
+  "data": {
    "code": "",
    "from": "",
    "grp": "ไหม",
@@ -9487,6 +9526,19 @@
   "id": "sup|surgical trocar 11 mm bladeless (b11lt)",
   "kind": "item",
   "updated_at": "2026-11-23T02:25:28.052+00:00"
+ },
+ {
+  "data": {
+   "from": "",
+   "grp": "เพิ่มจากเคส",
+   "n": "Surgical trocar 12 mm (b12LT)",
+   "or": true,
+   "stock": "",
+   "t": "sup"
+  },
+  "id": "sup|surgical trocar 12 mm (b12lt)",
+  "kind": "item",
+  "updated_at": "2026-12-22T17:01:43.398+00:00"
  },
  {
   "data": {
@@ -14822,6 +14874,58 @@
    "by2": "",
    "caseId": "c15",
    "caseName": "TKA",
+   "chk": {
+    "recv": {
+     "ins:Bone hook ": {
+      "v": "ok"
+     },
+     "ins:Hohmann retractor large wide": {
+      "v": "ok"
+     },
+     "ins:Mallet ใหญ่": {
+      "v": "ok"
+     },
+     "ins:Set General": {
+      "v": "ok"
+     },
+     "ins:Set Osteotome ใหญ่": {
+      "v": "ok"
+     },
+     "ins:Volkman": {
+      "v": "ok"
+     },
+     "ins:set Bone curette ": {
+      "v": "ok"
+     }
+    },
+    "recvAt": "2026-12-22 23:20",
+    "recvBy": "วริศราภรณ์",
+    "ret": {
+     "ins:Bone hook ": {
+      "v": "ok"
+     },
+     "ins:Hohmann retractor large wide": {
+      "v": "ok"
+     },
+     "ins:Mallet ใหญ่": {
+      "v": "ok"
+     },
+     "ins:Set General": {
+      "v": "ok"
+     },
+     "ins:Set Osteotome ใหญ่": {
+      "v": "ok"
+     },
+     "ins:Volkman": {
+      "v": "ok"
+     },
+     "ins:set Bone curette ": {
+      "v": "ok"
+     }
+    },
+    "retAt": "2026-12-22 23:20",
+    "retBy": "วริศราภรณ์"
+   },
    "date": "2026-12-19",
    "doctor": "",
    "editedAt": "",
@@ -14893,7 +14997,7 @@
      "s": "O"
     }
    ],
-   "returned": "",
+   "returned": "2026-12-22 23:20 (วริศราภรณ์)",
    "savedAt": "2026-12-20 04:19",
    "sup": [
     {
@@ -14906,7 +15010,7 @@
   },
   "id": "r1797715199770766",
   "kind": "record",
-  "updated_at": "2026-12-19T21:19:59.771+00:00"
+  "updated_at": "2026-12-22T16:20:13.324+00:00"
  },
  {
   "data": {
@@ -14916,6 +15020,70 @@
    "by2": "",
    "caseId": "n1795434108824",
    "caseName": "LCบริษัท",
+   "chk": {
+    "recv": {
+     "ins:Pressure bag": {
+      "v": "ok"
+     },
+     "ins:Set camera": {
+      "v": "ok"
+     },
+     "ins:Suction and irrigate": {
+      "v": "ok"
+     },
+     "ins:จุกgas": {
+      "v": "ok"
+     },
+     "ins:จุกเสียบสายน้ำ": {
+      "v": "ok"
+     },
+     "ins:ด้าม Hemoloc 5 / 10 / 12 mm": {
+      "v": "ok"
+     },
+     "ins:สายน้ำฟ้าขาว": {
+      "v": "ok"
+     },
+     "ins:สายแก๊ส+สายน้ำ": {
+      "v": "ok"
+     },
+     "sup:Trocar 5mm#EZ torcar": {
+      "v": "ok"
+     }
+    },
+    "recvAt": "2026-12-22 23:20",
+    "recvBy": "วริศราภรณ์",
+    "ret": {
+     "ins:Pressure bag": {
+      "v": "ok"
+     },
+     "ins:Set camera": {
+      "v": "ok"
+     },
+     "ins:Suction and irrigate": {
+      "v": "ok"
+     },
+     "ins:จุกgas": {
+      "v": "ok"
+     },
+     "ins:จุกเสียบสายน้ำ": {
+      "v": "ok"
+     },
+     "ins:ด้าม Hemoloc 5 / 10 / 12 mm": {
+      "v": "ok"
+     },
+     "ins:สายน้ำฟ้าขาว": {
+      "v": "ok"
+     },
+     "ins:สายแก๊ส+สายน้ำ": {
+      "v": "ok"
+     },
+     "sup:Trocar 5mm#EZ torcar": {
+      "v": "ok"
+     }
+    },
+    "retAt": "2026-12-22 23:20",
+    "retBy": "วริศราภรณ์"
+   },
    "date": "2026-12-19",
    "doctor": "",
    "editedAt": "",
@@ -15012,7 +15180,7 @@
      "s": "O"
     }
    ],
-   "returned": "",
+   "returned": "2026-12-22 23:20 (วริศราภรณ์)",
    "savedAt": "2026-12-20 04:22",
    "sup": [
     {
@@ -15175,7 +15343,742 @@
   },
   "id": "r1797715340619754",
   "kind": "record",
-  "updated_at": "2026-12-19T21:22:20.62+00:00"
+  "updated_at": "2026-12-22T16:20:38.765+00:00"
+ },
+ {
+  "data": {
+   "borrowIns": "Molt periosteal; Midas instrument + เครื่อง + drill; Brain retractor; Vein retractor; Shape hook; Skin Hook; feer",
+   "borrowSup": "",
+   "by": "วริศราภรณ์",
+   "by2": "วริศราภรณ์",
+   "caseId": "c19",
+   "caseName": "ORIF Zygoma / orbital",
+   "chk": {
+    "recv": {
+     "ins:Brain retractor": {
+      "v": "ok"
+     },
+     "ins:Midas instrument + เครื่อง + drill": {
+      "v": "ok"
+     },
+     "ins:Molt periosteal": {
+      "v": "ok"
+     },
+     "ins:Shape hook": {
+      "v": "ok"
+     },
+     "ins:Skin Hook": {
+      "v": "ok"
+     },
+     "ins:Vein retractor": {
+      "v": "ok"
+     },
+     "ins:feer": {
+      "v": "ok"
+     }
+    },
+    "recvAt": "2026-12-22 23:19",
+    "recvBy": "วริศราภรณ์",
+    "ret": {
+     "ins:Brain retractor": {
+      "v": "ok"
+     },
+     "ins:Midas instrument + เครื่อง + drill": {
+      "v": "ok"
+     },
+     "ins:Molt periosteal": {
+      "v": "ok"
+     },
+     "ins:Shape hook": {
+      "v": "ok"
+     },
+     "ins:Skin Hook": {
+      "v": "ok"
+     },
+     "ins:Vein retractor": {
+      "v": "ok"
+     },
+     "ins:feer": {
+      "v": "ok"
+     }
+    },
+    "retAt": "2026-12-22 23:20",
+    "retBy": "วริศราภรณ์"
+   },
+   "date": "2026-12-22",
+   "doctor": "",
+   "editedAt": "2026-12-22 10:59",
+   "id": "r1797911890885325",
+   "ins": [
+    {
+     "from": "",
+     "n": "Set plastic small",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Molt periosteal",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "Zygoma elevator",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Drill 1.6",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Set Leibinger",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Midas instrument + เครื่อง + drill",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "Brain retractor",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "Vein retractor",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "Shape hook",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "ตัวงัด orbital",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Wire scissor (ถ้าวาง mesh)",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Skin Hook",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "feer",
+     "s": "B"
+    }
+   ],
+   "returned": "2026-12-22 23:20 (วริศราภรณ์)",
+   "savedAt": "2026-12-22 10:58",
+   "sup": [
+    {
+     "from": "",
+     "n": "Mesh / plate / screw (ระบุ)",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "ลวด Extra",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "ยางมัดฟัน",
+     "q": "",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "ไหมตามใบเตรียมแพทย์",
+     "q": "",
+     "s": ""
+    }
+   ]
+  },
+  "id": "r1797911890885325",
+  "kind": "record",
+  "updated_at": "2026-12-22T16:20:07.437+00:00"
+ },
+ {
+  "data": {
+   "borrowIns": "Suction and irrigate",
+   "borrowSup": "",
+   "by": "วริศราภรณ์",
+   "by2": "วริศราภรณ์",
+   "caseId": "n1795434108824",
+   "caseName": "LCบริษัท",
+   "date": "2026-12-22",
+   "doctor": "",
+   "editedAt": "",
+   "id": "r1797958497589751",
+   "ins": [
+    {
+     "from": "",
+     "n": "Set camera",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "สายน้ำฟ้าขาว",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Suction and irrigate",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "จุกเสียบสายน้ำ",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "จุกgas",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "สายแก๊ส+สายน้ำ",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Pressure bag",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "ด้าม Hemoloc 5 / 10 / 12 mm",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "set minor",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Cath set",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Tray Mayo",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Valley lab",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Set Lapบริษัท",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Len 10mm บริษัท",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "กระป๋องน้ำ LC",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Endo scrisor(reusd)",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "ถุงใส่ชิ้นเนื้อ",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Basin + ขัน",
+     "s": "O"
+    }
+   ],
+   "returned": "",
+   "savedAt": "2026-12-22 23:54",
+   "sup": [
+    {
+     "from": "",
+     "n": "Vicryl 0 vcp9221",
+     "q": "2",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Gauze Sponges Sterile X-ray Detec.4x4 8ply 10pcs (BPK)",
+     "q": "2",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Buffered formalin10%180ml",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Universal set #70-1006-SE",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Sterile gel 4g.",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "ABD 6x18 (BPK)",
+     "q": "2",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Trocar 12mm#B12LT",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Trocar 5mm#B5LT",
+     "q": "2",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Trocar 5mm#EZ torcar",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Polymer clip 5 / 10 / 12 mm",
+     "q": "2",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Ligamex 5 mm",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Endo scissor 5 mm",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Foley cath no.14",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Urine bag",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Sterile strip1/4 R1546",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Opsite Post op 6.5x5 cm",
+     "q": "4",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Glove sterile",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Blade No.15",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Crd liner3L",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Gauze Sterile 4x4 8ply 10 pcs",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Hand Control Electrosurgical pencil",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Valleylab REM plate",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Monocryl 4-0 (MCP3205) Cutting BPK",
+     "q": "2",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Suction Tubing 6mm x 3.0 m (10ft)",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Venaflow elite calf cuff",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "ืื0.9%NSS1000ml IV",
+     "q": "1",
+     "s": "O"
+    }
+   ]
+  },
+  "id": "r1797958497589751",
+  "kind": "record",
+  "updated_at": "2026-12-22T16:54:57.59+00:00"
+ },
+ {
+  "data": {
+   "borrowIns": "Set camera ← bpk; สายน้ำฟ้าขาว ← bpk; Suction and irrigate ← bpk; กระป๋องน้ำ LC ← bpk; Cautery cable LC ← bpk; LC set ← bpk; ด้าม Hemoloc 5  mm ← bpk",
+   "borrowSup": "Trocar 5mm#EZ torcar (1); Polymer clip 5  mm (4) ← inven bpk",
+   "by": "วริศราภรณ์",
+   "by2": "วริศราภรณ์",
+   "caseId": "c25",
+   "caseName": "LC ยืมBPK",
+   "date": "2026-12-22",
+   "doctor": "",
+   "editedAt": "",
+   "id": "r1797958903397638",
+   "ins": [
+    {
+     "from": "bpk",
+     "n": "Lens 10 mm 0°",
+     "s": ""
+    },
+    {
+     "from": "bpk",
+     "n": "Lens 10 mm 30°",
+     "s": "O"
+    },
+    {
+     "from": "bpk",
+     "n": "Set camera",
+     "s": "B"
+    },
+    {
+     "from": "bpk",
+     "n": "สายน้ำฟ้าขาว",
+     "s": "B"
+    },
+    {
+     "from": "bpk",
+     "n": "Suction and irrigate",
+     "s": "B"
+    },
+    {
+     "from": "bpk",
+     "n": "กระป๋องน้ำ LC",
+     "s": "B"
+    },
+    {
+     "from": "bpk",
+     "n": "Cautery cable LC",
+     "s": "B"
+    },
+    {
+     "from": "bpk",
+     "n": "LC set",
+     "s": "B"
+    },
+    {
+     "from": "bpk",
+     "n": "ด้าม Hemoloc 5 / 10 / 12 mm",
+     "s": ""
+    },
+    {
+     "from": "bpk",
+     "n": "Pressure bag",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "set minor",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Cath set",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Valley lab",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Tray Mayo",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Basin + ขัน",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "เครื่องvenaflow",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "ถุงใส่ชิ้นเนื้อ",
+     "s": "O"
+    },
+    {
+     "from": "bpk",
+     "n": "ด้าม Hemoloc 5  mm",
+     "s": "B"
+    }
+   ],
+   "returned": "",
+   "savedAt": "2026-12-23 00:01",
+   "sup": [
+    {
+     "from": "",
+     "n": "Surgical trocar 12 mm (b12LT)",
+     "q": "2",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Dilating tip trocar 5 mm (b5LT)",
+     "q": "2",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Ligamex 5 mm / 12 mm",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Polymer clip 5 / 10 / 12 mm",
+     "q": "2",
+     "s": ""
+    },
+    {
+     "from": "",
+     "n": "Endo scissor 5 mm",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Trocar 5mm#EZ torcar",
+     "q": "1",
+     "s": "B"
+    },
+    {
+     "from": "",
+     "n": "Vicryl 0 vcp9221",
+     "q": "2",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Monocryl 4-0 (MCP3205) Cutting BPK",
+     "q": "2",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Vicryl 4-0 (VCP426 ) Cutting",
+     "q": "2",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Steri-Strip 1/4 x 4 นิ้ว (ส้ม) R1546",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Opsite Post op 6.5x5 cm",
+     "q": "4",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "syring 10ml.",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Sterile gel 4g.",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Blade No.15",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Foley cath no.14",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Urine bag",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Hand Control Electrosurgical pencil",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Crd liner3L",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Suction Tubing 6mm x 3.0 m (10ft)",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Gauze Sponges Sterile X-ray Detec.4x4 8ply 10pcs (BPK)",
+     "q": "2",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Gauze Sterile 4x4 8ply 10 pcs",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "ABD 6x18 (BPK)",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Scrub set A",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Universal set #70-1006-SE",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "Venaflow elite calf cuff",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "",
+     "n": "กระปุกใส่นิ่ว",
+     "q": "1",
+     "s": "O"
+    },
+    {
+     "from": "inven bpk",
+     "n": "Polymer clip 5  mm",
+     "q": "4",
+     "s": "B"
+    }
+   ]
+  },
+  "id": "r1797958903397638",
+  "kind": "record",
+  "updated_at": "2026-12-22T17:01:43.398+00:00"
+ },
+ {
+  "data": {
+   "borrowIns": "set off screw ← bpk",
+   "borrowSup": "",
+   "by": "วริศราภรณ์",
+   "by2": "วริศราภรณ์",
+   "caseId": "n1797270218364",
+   "caseName": "remove implant",
+   "date": "2026-12-23",
+   "doctor": "",
+   "editedAt": "",
+   "id": "r1797959009869806",
+   "ins": [
+    {
+     "from": "bpk",
+     "n": "set off screw",
+     "s": "B"
+    }
+   ],
+   "returned": "",
+   "savedAt": "2026-12-23 00:03",
+   "sup": []
+  },
+  "id": "r1797959009869806",
+  "kind": "record",
+  "updated_at": "2026-12-22T17:03:29.87+00:00"
  },
  {
   "data": {
@@ -15292,6 +16195,92 @@
  },
  {
   "data": {
+   "by": "วริศราภรณ์",
+   "closed": false,
+   "createdAt": 1797963256946,
+   "date": "2026-12-22",
+   "doc": "",
+   "editedBy": "วริศราภรณ์",
+   "kind": "new",
+   "name": "LC และOrtho",
+   "other": {
+    "d": "",
+    "on": 0
+   },
+   "shift": "n",
+   "tasks": {
+    "code": {
+     "d": "",
+     "ok": null,
+     "on": 0
+    },
+    "cost": {
+     "d": "",
+     "ok": null,
+     "on": 0
+    },
+    "supply": {
+     "d": "",
+     "ok": 0,
+     "on": 1
+    },
+    "tools": {
+     "d": "",
+     "ok": 0,
+     "on": 1
+    }
+   },
+   "updatedAt": 1797963288618
+  },
+  "id": "mxz0wfw2p257",
+  "kind": "sw_cases",
+  "updated_at": "2026-12-22T18:14:48.618+00:00"
+ },
+ {
+  "data": {
+   "by": "วริศราภรณ์",
+   "closed": false,
+   "createdAt": 1797963404242,
+   "date": "2026-12-22",
+   "doc": "",
+   "editedBy": "วริศราภรณ์",
+   "kind": "done",
+   "name": "TKA 21/12/2026",
+   "other": {
+    "d": "",
+    "on": 0
+   },
+   "shift": "n",
+   "tasks": {
+    "code": {
+     "d": "",
+     "ok": null,
+     "on": 0
+    },
+    "cost": {
+     "d": "ถามinven bpk ตรวจสอบค่าใช้จ่ายว่าถูกต้องไหม",
+     "ok": 1,
+     "on": 1
+    },
+    "supply": {
+     "d": "",
+     "ok": null,
+     "on": 0
+    },
+    "tools": {
+     "d": "",
+     "ok": null,
+     "on": 0
+    }
+   },
+   "updatedAt": 1797963404242
+  },
+  "id": "mxz0zljm0znv",
+  "kind": "sw_cases",
+  "updated_at": "2026-12-22T18:16:44.242+00:00"
+ },
+ {
+  "data": {
    "act": "drop",
    "by": "วรรณวิศา",
    "company": "stoze",
@@ -15369,6 +16358,42 @@
   "id": "mxuf6ik9ppdf",
   "kind": "sw_company",
   "updated_at": "2026-12-21T03:08:23.634+00:00"
+ },
+ {
+  "data": {
+   "act": "ret",
+   "by": "",
+   "company": "Zimmer",
+   "createdAt": 1797963026512,
+   "date": "2026-12-22",
+   "detail": "มารับเครื่องมือกลับแล้ว",
+   "editedBy": "",
+   "has": true,
+   "shift": "n",
+   "status": "open",
+   "updatedAt": 1797963026512
+  },
+  "id": "mxz0ri33jney",
+  "kind": "sw_company",
+  "updated_at": "2026-12-22T18:10:26.512+00:00"
+ },
+ {
+  "data": {
+   "act": "ret",
+   "by": "",
+   "company": "Aos",
+   "createdAt": 1797963052751,
+   "date": "2026-12-22",
+   "detail": "รับscrew extra กลับไปแล้ว",
+   "editedBy": "",
+   "has": true,
+   "shift": "n",
+   "status": "open",
+   "updatedAt": 1797963052751
+  },
+  "id": "mxz0s2bz7v4b",
+  "kind": "sw_company",
+  "updated_at": "2026-12-22T18:10:52.751+00:00"
  },
  {
   "data": {
@@ -15493,6 +16518,43 @@
  },
  {
   "data": {
+   "by": "",
+   "checks": {},
+   "date": "2026-12-22",
+   "fu": {},
+   "incharge": "",
+   "notes": {},
+   "shift": "n",
+   "sign": {
+    "at": 1797963075341,
+    "name": "วริศราภรณ์"
+   },
+   "updatedAt": 1797963075946
+  },
+  "id": "2026-12-22_n",
+  "kind": "sw_shifts",
+  "updated_at": "2026-12-22T18:11:15.946+00:00"
+ },
+ {
+  "data": {
+   "by": "",
+   "checks": {},
+   "date": "2026-12-23",
+   "fu": {
+    "s:mxwp1xwhgwvj": 1
+   },
+   "incharge": "",
+   "notes": {},
+   "shift": "n",
+   "sign": null,
+   "updatedAt": 1797965175989
+  },
+  "id": "2026-12-23_n",
+  "kind": "sw_shifts",
+  "updated_at": "2026-12-22T18:46:15.989+00:00"
+ },
+ {
+  "data": {
    "by": "วรรณวิศา",
    "createdAt": 1797659896180,
    "date": "2026-12-18",
@@ -15569,37 +16631,22 @@
  },
  {
   "data": {
-   "by": "วริศราภรณ์",
-   "createdAt": 1797683989644,
-   "date": "2026-12-19",
-   "detail": "endo loop 2 เส้น",
-   "has": true,
-   "kind": "back",
-   "shift": "n",
-   "status": "open",
-   "track": "",
-   "wh": "bpk"
-  },
-  "id": "mxuemrv0vftf",
-  "kind": "sw_stock",
-  "updated_at": "2026-12-19T12:39:49.644+00:00"
- },
- {
-  "data": {
    "by": "",
    "createdAt": 1797822425554,
    "date": "2026-12-21",
    "detail": "-glove m =5 กล่อง\n-avagrad =1 ชิ้น",
+   "doneAt": 1797962580662,
+   "doneBy": "",
    "has": true,
    "kind": "need",
    "shift": "n",
-   "status": "open",
+   "status": "done",
    "track": "",
    "wh": "dibuk"
   },
   "id": "mxwp1xoyqp28",
   "kind": "sw_stock",
-  "updated_at": "2026-12-21T03:07:05.554+00:00"
+  "updated_at": "2026-12-22T18:03:00.662+00:00"
  },
  {
   "data": {
@@ -15616,7 +16663,41 @@
   },
   "id": "mxwp1xwhgwvj",
   "kind": "sw_stock",
-  "updated_at": "2026-12-21T03:07:05.825+00:00"
+  "updated_at": "2026-12-22T18:02:45.663+00:00"
+ },
+ {
+  "data": {
+   "by": "",
+   "createdAt": 1797962980381,
+   "date": "2026-12-22",
+   "detail": "ขอยืมsuture \nMono4-0 3205=3เส้น\nVicryl J 0 9221=3เส้น\nลูกhemolock 5mm= 5ลูก\nOpsitewith pad 6.5×5cm =4 แผ่น\nTrocar ez 5mmของสิริโรจน์= 2ชุด",
+   "has": true,
+   "kind": "need",
+   "shift": "n",
+   "status": "open",
+   "track": "",
+   "wh": "bpk"
+  },
+  "id": "mxz0qihpk1nd",
+  "kind": "sw_stock",
+  "updated_at": "2026-12-22T18:09:40.381+00:00"
+ },
+ {
+  "data": {
+   "by": "",
+   "createdAt": 1797962980599,
+   "date": "2026-12-22",
+   "detail": "Endo loop4 เส้น",
+   "has": true,
+   "kind": "back",
+   "shift": "n",
+   "status": "open",
+   "track": "",
+   "wh": "bpk"
+  },
+  "id": "mxz0qinrvcuf",
+  "kind": "sw_stock",
+  "updated_at": "2026-12-22T18:09:40.599+00:00"
  },
  {
   "data": {
