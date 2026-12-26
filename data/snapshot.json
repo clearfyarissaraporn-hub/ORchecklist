@@ -15517,6 +15517,22 @@
    "by2": "วริศราภรณ์",
    "caseId": "n1795434108824",
    "caseName": "LCบริษัท",
+   "chk": {
+    "recv": {
+     "ins:Suction and irrigate": {
+      "v": "ok"
+     }
+    },
+    "recvAt": "2026-12-26 12:01",
+    "recvBy": "วริศราภรณ์",
+    "ret": {
+     "ins:Suction and irrigate": {
+      "v": "ok"
+     }
+    },
+    "retAt": "2026-12-26 12:01",
+    "retBy": "วริศราภรณ์"
+   },
    "date": "2026-12-22",
    "doctor": "",
    "editedAt": "",
@@ -15613,7 +15629,7 @@
      "s": "O"
     }
    ],
-   "returned": "",
+   "returned": "2026-12-26 12:01 (วริศราภรณ์)",
    "savedAt": "2026-12-22 23:54",
    "sup": [
     {
@@ -15776,7 +15792,7 @@
   },
   "id": "r1797958497589751",
   "kind": "record",
-  "updated_at": "2026-12-22T16:54:57.59+00:00"
+  "updated_at": "2026-12-26T05:01:59.659+00:00"
  },
  {
   "data": {
@@ -15786,6 +15802,70 @@
    "by2": "วริศราภรณ์",
    "caseId": "c25",
    "caseName": "LC ยืมBPK",
+   "chk": {
+    "recv": {
+     "ins:Cautery cable LC": {
+      "v": "ok"
+     },
+     "ins:LC set": {
+      "v": "ok"
+     },
+     "ins:Set camera": {
+      "v": "ok"
+     },
+     "ins:Suction and irrigate": {
+      "v": "ok"
+     },
+     "ins:กระป๋องน้ำ LC": {
+      "v": "ok"
+     },
+     "ins:ด้าม Hemoloc 5  mm": {
+      "v": "ok"
+     },
+     "ins:สายน้ำฟ้าขาว": {
+      "v": "ok"
+     },
+     "sup:Polymer clip 5  mm": {
+      "v": "ok"
+     },
+     "sup:Trocar 5mm#EZ torcar": {
+      "v": "ok"
+     }
+    },
+    "recvAt": "2026-12-26 12:02",
+    "recvBy": "วริศราภรณ์",
+    "ret": {
+     "ins:Cautery cable LC": {
+      "v": "ok"
+     },
+     "ins:LC set": {
+      "v": "ok"
+     },
+     "ins:Set camera": {
+      "v": "ok"
+     },
+     "ins:Suction and irrigate": {
+      "v": "ok"
+     },
+     "ins:กระป๋องน้ำ LC": {
+      "v": "ok"
+     },
+     "ins:ด้าม Hemoloc 5  mm": {
+      "v": "ok"
+     },
+     "ins:สายน้ำฟ้าขาว": {
+      "v": "ok"
+     },
+     "sup:Polymer clip 5  mm": {
+      "v": "ok"
+     },
+     "sup:Trocar 5mm#EZ torcar": {
+      "v": "ok"
+     }
+    },
+    "retAt": "2026-12-26 12:02",
+    "retBy": "วริศราภรณ์"
+   },
    "date": "2026-12-22",
    "doctor": "",
    "editedAt": "",
@@ -15882,7 +15962,7 @@
      "s": "B"
     }
    ],
-   "returned": "",
+   "returned": "2026-12-26 12:02 (วริศราภรณ์)",
    "savedAt": "2026-12-23 00:01",
    "sup": [
     {
@@ -16051,7 +16131,7 @@
   },
   "id": "r1797958903397638",
   "kind": "record",
-  "updated_at": "2026-12-22T17:01:43.398+00:00"
+  "updated_at": "2026-12-26T05:02:20.12+00:00"
  },
  {
   "data": {
@@ -16061,6 +16141,22 @@
    "by2": "วริศราภรณ์",
    "caseId": "n1797270218364",
    "caseName": "remove implant",
+   "chk": {
+    "recv": {
+     "ins:set off screw": {
+      "v": "ok"
+     }
+    },
+    "recvAt": "2026-12-26 12:01",
+    "recvBy": "วริศราภรณ์",
+    "ret": {
+     "ins:set off screw": {
+      "v": "ok"
+     }
+    },
+    "retAt": "2026-12-26 12:01",
+    "retBy": "วริศราภรณ์"
+   },
    "date": "2026-12-23",
    "doctor": "",
    "editedAt": "",
@@ -16072,13 +16168,13 @@
      "s": "B"
     }
    ],
-   "returned": "",
+   "returned": "2026-12-26 12:01 (วริศราภรณ์)",
    "savedAt": "2026-12-23 00:03",
    "sup": []
   },
   "id": "r1797959009869806",
   "kind": "record",
-  "updated_at": "2026-12-22T17:03:29.87+00:00"
+  "updated_at": "2026-12-26T05:01:35.289+00:00"
  },
  {
   "data": {
