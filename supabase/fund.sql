@@ -61,4 +61,4 @@ grant execute on function fund_save(text, jsonb, int) to anon, authenticated;
 notify pgrst, 'reload schema';
 
 -- ขั้นสุดท้าย: เปิด New query ใหม่ แล้วรันบรรทัดนี้โดยเปลี่ยนเป็นรหัสของจริง (อย่าบันทึกรหัสจริงลง GitHub)
--- select fund_setup('รหัสคนดูแลเงิน');
+-- select fund_setup('operatingroom');
