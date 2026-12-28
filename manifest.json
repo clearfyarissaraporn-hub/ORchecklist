@@ -1,6 +1,6 @@
 {
-  "name": "HUB OR",
-  "short_name": "HUB OR",
+  "name": "OR Hub",
+  "short_name": "OR Hub",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -44,7 +44,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const baht=n=>(n<0?'−':'')+'฿'+Math.abs(n).toLocaleString('th-TH');
 const LS={get(k){try{return localStorage.getItem(k)||''}catch(e){return ''}},set(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}};
-/* ใช้การเชื่อมต่อ Supabase เดียวกับ HUB OR */
+/* ใช้การเชื่อมต่อ Supabase เดียวกับ OR Hub */
 const P=(function(){try{return window.parent!==window&&typeof window.parent.hubCfg==='function'?window.parent:null}catch(e){return null}})();
 const cfg=()=>P?P.hubCfg():{api:LS.get('or_url'),key:LS.get('or_dbkey')};
 async function rpc(fn,body){const{api,key}=cfg();const h={apikey:key,'Content-Type':'application/json'};if(key.startsWith('eyJ'))h.Authorization='Bearer '+key;
