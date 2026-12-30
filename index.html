@@ -283,8 +283,8 @@ details.more summary{color:var(--t1);font-weight:700}
 .steps div.cur{color:var(--t2);font-weight:700}
 #hubbar{position:sticky;top:0;z-index:40;max-width:720px;margin:0 auto;padding:8px 12px 6px;background:#faf0f4ee;backdrop-filter:blur(6px);display:flex;align-items:center;gap:10px}
 #hubbar b{font-size:17px;letter-spacing:.5px;color:#6b4a3a;white-space:nowrap}
-#hubbar .hs{flex:1;display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;background:#f0dfe6;border-radius:14px;padding:3px}
-#hubbar .hs button{min-height:38px;border:0;border-radius:11px;background:transparent;color:#8a6a5a;font-weight:600;padding:4px 6px}
+#hubbar .hs{flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:3px;background:#f0dfe6;border-radius:14px;padding:3px}
+#hubbar .hs button{min-height:38px;border:0;border-radius:11px;background:transparent;color:#8a6a5a;font-weight:600;padding:4px 2px;font-size:12.5px;white-space:nowrap}
 #hubbar .hs button.on{background:#fff;color:#3a97a6;box-shadow:0 2px 6px rgba(138,98,72,.18)}
 #swhost{display:none;position:fixed;left:0;right:0;bottom:0;top:54px;background:#fff7e3;z-index:30}
 #swhost iframe{width:100%;height:100%;border:0;display:block}
@@ -305,6 +305,20 @@ body.cover #cover{display:block}body.cover{overflow:hidden}
 #cover em{font-style:normal;font-size:24px;color:#d98aa6}
 #hubbar b{cursor:pointer}
 @media print{#hubbar,#swhost,#fdhost,#cover{display:none!important}}
+
+/* ===== เตรียมเครื่องมือ / ค่าใช้จ่าย / ใบพิมพ์ ===== */
+.nmc{display:inline-block;background:#eaf6fa;color:#16697a;border:1.5px solid #8acdd7;border-radius:999px;padding:0 9px;font-size:12px;font-weight:700;line-height:19px}
+.pth.p6 i{width:38px;height:38px;font-size:15px}.pth.p6:before{top:19px;left:8%;right:8%}.pth.p6 .cu i{width:42px;height:42px;margin-top:-2px;box-shadow:0 0 0 5px #fdeeea,0 4px 0 #e39b92}.pth.p6 .dn i{font-size:16px}
+.pth.p6 b{font-size:10.5px;letter-spacing:-.2px}.pth.p6 small{font-size:9.5px}.pth.p6 em{font-size:9.5px;padding:0 5px}.pth.p6>div[data-fa]{cursor:pointer}
+.cpg{font-family:"Anuphan","ORThai",Tahoma,sans-serif;color:#222;font-size:9.5pt}
+.cpg .ch{font-size:15pt;border-bottom:2.5px solid #b02f5c;padding-bottom:1mm;margin-bottom:2mm}.cpg .ch span{font-size:9pt;color:#666}
+.cpg .cl{margin:1.2mm 0;line-height:1.7}.cpg .ln{display:inline-block;width:52mm;border-bottom:1px dotted #444;height:1em;vertical-align:bottom}
+.cpg .bx{display:inline-block;width:3.2mm;height:3.2mm;border:1.3px solid #16697a;vertical-align:-0.5mm}.cpg .bx.k{background:#16697a}
+.cpg table{width:100%;border-collapse:collapse;table-layout:fixed;align-self:start}.cpg th,.cpg td,#print .cpg th,#print .cpg td{border:1px solid #555;padding:.3mm 1.5mm;height:5.6mm;font-size:8.5pt;line-height:1.3;vertical-align:middle;overflow-wrap:anywhere}
+#print .cpg .c{width:auto}
+.cpg th,#print .cpg th{background:#e3f1f4;font-size:8pt;padding:0 .5mm}.cpg td.c{text-align:center}.cpg td.r{text-align:right}.cpg td.b{font-weight:700}.cpg small{font-size:7pt;color:#666}
+@media print{#print .cpg{width:210mm;box-sizing:border-box;padding:8mm}}
+.cpg .cg{display:grid;grid-template-columns:1fr 1fr;gap:3mm}.cpg table.ex{margin-top:1mm}
 </style>
 </head>
 <body>
@@ -319,8 +333,8 @@ body.cover #cover{display:block}body.cover{overflow:hidden}
 <linearGradient id="gBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B9DCF0"/><stop offset=".55" stop-color="#e3f5e9"/><stop offset="1" stop-color="#fbd3e0"/></linearGradient>
 <filter id="fSh" x="-25%" y="-20%" width="150%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="2" flood-color="#8a6248" flood-opacity=".3"/></filter>
 <linearGradient id="gCoral" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbd0c4"/><stop offset="1" stop-color="#ee9783"/></linearGradient></defs></svg>
-<div id="cover"><div class="cv"><img src="icons/icon-192.png" alt=""><h1>OR Hub</h1><p>วันนี้จะทำอะไรดีคะ</p><button type="button" data-hub="borrow"><i style="background:#e1f0f9">🧰</i><span><strong>ยืมของ</strong><small>บันทึกและเช็กใบยืมเครื่องมือ</small></span><em>›</em></button><button type="button" data-hub="shift"><i style="background:#e3f5e9">📋</i><span><strong>ส่งเวร</strong><small>ส่งต่องานระหว่างเวร</small></span><em>›</em></button><button type="button" data-hub="fund"><i style="background:#fde0ea">🐷</i><span><strong>กองกลาง</strong><small>เงินแผนก ใครจ่ายแล้ว</small></span><em>›</em></button></div></div>
-<div id="hubbar"><b data-cover title="กลับหน้าปก" role="button" tabindex="0">⌂ OR Hub</b><div class="hs"><button data-hub="borrow">ยืมของ</button><button data-hub="shift">ส่งเวร</button><button data-hub="fund">กองกลาง</button></div></div>
+<div id="cover"><div class="cv"><img src="icons/icon-192.png" alt=""><h1>OR Hub</h1><p>วันนี้จะทำอะไรดีคะ</p><button type="button" data-hub="borrow"><i style="background:#e1f0f9">🧰</i><span><strong>ยืมของ</strong><small>บันทึกและเช็กใบยืมเครื่องมือ</small></span><em>›</em></button><button type="button" data-hub="borrow" data-go="preplist"><i style="background:#d3eef2">🔧</i><span><strong>เตรียมเครื่องมือ</strong><small>ติ๊กเตรียม · ขาดอะไร · ตามของ</small></span><em>›</em></button><button type="button" data-hub="borrow" data-go="costlist"><i style="background:#ffe3ee">฿</i><span><strong>ค่าใช้จ่าย Extra</strong><small>คีย์ราคา · สมุดราคา · ปริ้น A4</small></span><em>›</em></button><button type="button" data-hub="shift"><i style="background:#e3f5e9">📋</i><span><strong>ส่งเวร</strong><small>ส่งต่องานระหว่างเวร</small></span><em>›</em></button><button type="button" data-hub="fund"><i style="background:#fde0ea">🐷</i><span><strong>กองกลาง</strong><small>เงินแผนก ใครจ่ายแล้ว</small></span><em>›</em></button></div></div>
+<div id="hubbar"><b data-cover title="กลับหน้าปก" role="button" tabindex="0">⌂</b><div class="hs"><button data-hub="borrow">ยืมของ</button><button data-hub="borrow" data-go="preplist">เตรียม</button><button data-hub="borrow" data-go="costlist">ค่าใช้จ่าย</button><button data-hub="shift">ส่งเวร</button><button data-hub="fund">กองกลาง</button></div></div>
 <div id="swhost"></div>
 <div id="fdhost"></div>
 <div id="app" class="wrap"></div>
@@ -352,6 +366,7 @@ const showCover = on => document.body.classList.toggle('cover', on);
 function applyHub(){
   document.body.classList.toggle('hubshift', hub === 'shift');
   document.querySelectorAll('#hubbar [data-hub]').forEach(b => b.classList.toggle('on', b.dataset.hub === hub));
+  if(typeof hubMark === 'function') hubMark();
   const H = document.getElementById('swhost');
   if(hub === 'shift' && !H.firstChild){ H.innerHTML = '<iframe src="shift.html" title="ส่งเวร OR" allow="clipboard-write"></iframe>'; }
   document.body.classList.toggle('hubfund', hub === 'fund');
@@ -362,10 +377,10 @@ document.addEventListener('click', e => {
   if(e.target.closest('[data-cover]')){ history.pushState(null, '', location.pathname); showCover(true); return; }
   const b = e.target.closest('[data-hub]'); if(!b) return;
   showCover(false); hub = b.dataset.hub; applyHub();
-  if(hub !== 'borrow') history.replaceState(null, '', location.pathname + '#' + hub); else { location.hash = '#' + view; render(); }
+  if(hub !== 'borrow') history.replaceState(null, '', location.pathname + '#' + hub); else { if(b.dataset.go) view = b.dataset.go; else if(['preplist','prep','costlist','cost','prices'].indexOf(view) >= 0) view = 'today'; location.hash = '#' + view; render(); }
   window.scrollTo(0, 0);
 });
-const VIEWMAP = {'#new':'new','#today':'today','#check':'check','#checkdone':'checkdone','#stats':'stats','#printer':'printer','#head':'head','#saved':'saved','#items':'items','#settings':'settings','#cases':'cases','#people':'people','#help':'help','#backup':'backup'};
+const VIEWMAP = {'#new':'new','#today':'today','#check':'check','#checkdone':'checkdone','#stats':'stats','#printer':'printer','#head':'head','#saved':'saved','#items':'items','#settings':'settings','#cases':'cases','#people':'people','#help':'help','#backup':'backup','#preplist':'preplist','#prep':'prep','#costlist':'costlist','#cost':'cost','#prices':'prices'};
 let view = VIEWMAP[location.hash] || 'today';
 let caseOpen = false, catSel = '', caseQ = '', step = 1, draft = null, editCase = null, delPending = '', justSaved = false, filt = {q:'', borrow:'all'};
 const keep = {doctor:'', date:'', by:''};
@@ -442,7 +457,7 @@ async function loadAll(){
     recs = all.filter(r => r.kind === 'record').sort((a, b) => (b.updated_at > a.updated_at ? 1 : -1)).slice(0, 300).map(r => ({data: r.data}));
   }
   const ver = await verP;
-  const d = {cases: [], doctors: [], staff: [], templates: {}, items: [], records: recs.map(r => r.data), serverTime: nowTh(), version: ver};
+  const d = {cases: [], doctors: [], staff: [], templates: {}, items: [], prices: [], records: recs.map(r => r.data), serverTime: nowTh(), version: ver};
   const dr = [], sr = [];
   base.forEach(r => {
     if(r.kind === 'case') d.cases.push(Object.assign({}, r.data, {_t: Date.parse(r.updated_at) || 0}));
@@ -450,6 +465,7 @@ async function loadAll(){
     else if(r.kind === 'staff') sr.push(r.data);
     else if(r.kind === 'template') d.templates[r.id] = r.data;
     else if(r.kind === 'item') d.items.push(r.data);
+    else if(r.kind === 'price') d.prices.push(r.data);
     else if(r.kind === 'setting' && r.id === 'head') d.head = r.data;
   });
   d.cases.sort((a, b) => caseOrder(a) - caseOrder(b)); d.cases.forEach(c => delete c._t);
@@ -539,7 +555,7 @@ async function api(action, payload){
 }
 function applyData(d){
   try{ document.documentElement.dataset.font = (d.head && d.head.fontV === 2 && d.head.font) || 'anuphan'; }catch(e){}
-  S = {cases: d.cases || [], doctors: d.doctors || [], staff: d.staff || [], templates: d.templates || {}, items: d.items || [], records: d.records || [], head: d.head || null};
+  S = {cases: d.cases || [], doctors: d.doctors || [], staff: d.staff || [], templates: d.templates || {}, items: d.items || [], prices: d.prices || [], records: d.records || [], head: d.head || null};
   loaded = true; lastSync = d.serverTime || ''; serverVersion = d.version || '';
   autoUpdate();
 }
@@ -922,25 +938,26 @@ async function reportPdf(){
 }
 function todayView(){
   const d = new Date(), wd = ['อา','จ','อ','พ','พฤ','ศ','ส'];
-  const P = S.records.filter(r => { const s = recStage(r); return s === 'recv' || s === 'ret'; }).sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+  const P = S.records.filter(pendRec).sort((a, b) => (a.date || '').localeCompare(b.date || ''));
   let h = '<div class=tpill>ห้องผ่าตัด · ' + wd[d.getDay()] + ' ' + d.getDate() + ' ' + TM[d.getMonth()] + '</div><div class=bigt>งานยืมของ</div><div class=bigt style="margin:2px 0 4px"><span class=hl>' + (P.length ? 'ทำต่อ ' + P.length + ' เคส' : 'ไม่มีงานค้าง') + '</span></div>' +
     '<div class=muted style="font-size:13.5px">' + (P.length ? 'เปิดมารู้เลยว่าต้องตรวจรับ หรือตรวจคืนอะไร' : 'ของยืมทุกใบตรวจรับ-คืนครบแล้ว') + '</div>';
   if(P.length){
-    const r = P[0], st = recStage(r), cur = st === 'recv' ? 1 : 2, a = ckSum(r, 'recv'), c = r.chk || {};
-    const S4 = [['ทำใบยืม', r.by, r.savedAt], ['ตรวจรับ', c.recvBy, c.recvAt], ['ตรวจคืน', c.retBy, c.retAt], ['ปิดเคส', '', '']];
-    h += '<div class=card style="margin-top:14px"><b>เส้นทางของ ' + esc(r.caseName) + '</b><div class=pth>' + S4.map((s, i) => { const dn = i < cur, who = dn ? (s[1] || 'ไม่ระบุ') : '';
-      return '<div class="' + (dn ? 'dn' : i === cur ? 'cu' : '') + '"' + (i === cur ? ' data-act=check data-id="' + esc(r.id) + '" data-v=' + st : '') + '>' + (i === cur ? '<span class=tg>ทำต่อเลย</span>' : '') + '<i>' + (dn ? '✓' : i + 1) + '</i><b>' + s[0] + '</b>' +
-        (dn ? '<em title="' + esc(who) + '">' + esc(who) + '</em><small>' + esc(thShort(s[2]) || (i === 1 && a.done ? a.ok + '/' + a.T : '')) + '</small>' : '<em class=w>รอ</em><small>' + (i === cur ? (st === 'ret' ? 'ก่อนส่งคืน' : 'ของมาถึง') : '&nbsp;') + '</small>') + '</div>'; }).join('') + '</div></div>';
+    const r = P[0], st = recStage(r), S6 = steps6(r), cur = curStep(r), a = ckSum(r, 'recv'), c = r.chk || {};
+    h += '<div class=card style="margin-top:14px"><b>เส้นทางของ ' + esc(r.caseName) + '</b><div class="pth p6">' + S6.map((s, i) => {
+      const act = i >= 1 && i <= 4 ? ' data-fa=gostep data-id="' + esc(r.id) + '" data-s=' + i : '';
+      const who = s.dn && s.by ? '<em title="' + esc(s.by) + '">' + esc(s.by) + '</em>' : s.dn ? '' : '<em class=w>รอ</em>';
+      const sm = s.note ? '<small style="color:#a1491f;font-weight:700">' + esc(s.note) + '</small>' : '<small>' + (s.dn && s.at ? esc(thShort(s.at)) : '&nbsp;') + '</small>';
+      return '<div class="' + (s.dn ? 'dn' : i === cur ? 'cu' : '') + '"' + act + '>' + (i === cur && i < 5 ? '<span class=tg>ทำต่อ</span>' : '') + '<i>' + (s.dn ? '✓' : i + 1) + '</i><b>' + s.n + '</b>' + who + sm + '</div>'; }).join('') + '</div></div>';
     h += '<div class=sect><div class=bigt>เคสที่ <span class=hl>ต้องทำต่อ</span></div><a href="#saved" data-act=view data-v=saved>ใบทั้งหมด →</a></div>';
     P.slice(0, 8).forEach((r, i) => {
       const st = recStage(r), fr = fromsOf(ckItems(r)), a = ckSum(r, 'recv'), c = r.chk || {};
       const who = [r.by ? 'ทำใบ ' + r.by : '', c.recvBy ? 'รับ ' + c.recvBy : ''].filter(Boolean).join(' · ');
-      h += '<button class="tcard' + (i === 0 ? ' first' : '') + '" data-act=check data-id="' + esc(r.id) + '" data-v=' + st + '>' + (i === 0 ? '<span class=tg>เริ่มอันนี้ก่อน</span>' : '') +
-        '<div class=tm><span>' + (fr ? 'ยืมจาก ' + esc(fr) + ' · ' : '') + 'ผ่าตัด ' + esc(thDate(r.date)) + '</span>' + (i ? '<span class="tag ' + st + '">รอ' + PN[st] + '</span>' : '') + '</div>' +
+      h += '<button class="tcard' + (i === 0 ? ' first' : '') + '" data-fa=gostep data-id="' + esc(r.id) + '" data-s=' + curStep(r) + '>' + (i === 0 ? '<span class=tg>เริ่มอันนี้ก่อน</span>' : '') +
+        '<div class=tm><span>' + (fr ? 'ยืมจาก ' + esc(fr) + ' · ' : '') + 'ผ่าตัด ' + esc(thDate(r.date)) + '</span>' + (i ? '<span class="tag ' + (st === 'ret' ? 'ret' : 'recv') + '">รอ' + STEPN[curStep(r)] + '</span>' : '') + '</div>' +
         '<div class=tn>' + esc(r.caseName) + (r.doctor ? ' <span style="font-size:13px;font-weight:400;color:#9a8271">· ' + esc(r.doctor) + '</span>' : '') + '</div>' +
         (a.done && a.bad ? '<div style="margin:2px 0 6px">' + ckPill(r, 'recv') + '</div>' : '') +
         '<div class=prog><i style="width:' + (st === 'ret' ? pct(a.ok, a.T) : 0) + '%"></i></div>' +
-        '<div class=tm><span>' + (st === 'ret' ? 'รับมาครบ ' + a.ok + ' จาก ' + a.T : 'ของยืม ' + a.T + ' รายการ') + '</span><b>' + PN[st] + ' →</b></div>' + (who ? '<div class=who>' + esc(who) + '</div>' : '') + '</button>';
+        '<div class=tm><span>' + (st === 'ret' ? 'รับมาครบ ' + a.ok + ' จาก ' + a.T : 'ของยืม ' + a.T + ' รายการ') + '</span><b>' + STEPN[curStep(r)] + ' →</b></div>' + (who ? '<div class=who>' + esc(who) + '</div>' : '') + '</button>';
     });
   }else h += '<div class=sect><div class=bigt>ใบ <span class=hl>ล่าสุด</span></div><a href="#saved" data-act=view data-v=saved>ใบทั้งหมด →</a></div>';
   const D = S.records.filter(r => recStage(r) === 'done').sort((a, b) => String(b.savedAt).localeCompare(String(a.savedAt))).slice(0, 3);
@@ -1052,11 +1069,12 @@ function backupBook(rk){
   S.doctors.forEach(n => ppl.push(['แพทย์', n, ''])); S.staff.forEach(n => ppl.push(['เจ้าหน้าที่', n, '']));
   S.cases.forEach(c => ppl.push(['แม่แบบเคส', c.name || '', c.cat || '']));
   Object.keys(S.templates).forEach(k => { const t = S.templates[k]; ppl.push(['รายการที่จำไว้ตามแพทย์', (t.doctor || '') + ' · ' + (t.caseName || ''), 'อัปเดต ' + (t.updatedAt || '')]); });
+  (S.prices || []).forEach(x => ppl.push(['สมุดราคา', (x.n || '') + (x.co ? ' · ' + x.co : ''), 'ไทย ' + (x.th || '-') + ' / ต่างชาติ ' + (x.fr || '-')]));
   (S.items || []).forEach(x => ppl.push(['คลัง' + (x.t === 'sup' ? 'เวชภัณฑ์' : 'เครื่องมือ'), x.n || '', x.code || '']));
   /* แท็บตั้งค่า + ข้อมูลกู้คืน (ซ่อน) */
   const hd = Object.assign({}, S.head || {}); delete hd.logo;
   const set = [['ค่า', 'ข้อมูล'], ['ไฟล์', 'สำรองจากแอปใบเช็กลิสต์ยืมของ ห้องผ่าตัด'], ['สร้างเมื่อ', nowTh()], ['ช่วงข้อมูล', P ? P.label : 'ทั้งหมด'], ['อีเมลหัวหน้า', hd.mail || ''], ['ชื่อหน่วยงาน', hd.org || ''], ['ตัวอักษร', hd.font || ''], ['หมายเหตุ', 'ไม่เก็บรหัสหรือคีย์ของระบบ · แท็บ "กู้คืน" ซ่อนไว้สำหรับนำเข้ากลับ ห้ามแก้']];
-  const json = JSON.stringify({app: 'or-checklist', v: 2, at: nowTh(), range: rk, cases: S.cases, doctors: S.doctors, staff: S.staff, templates: S.templates, items: S.items || [], head: S.head || null, records: R});
+  const json = JSON.stringify({app: 'or-checklist', v: 2, at: nowTh(), range: rk, cases: S.cases, doctors: S.doctors, staff: S.staff, templates: S.templates, items: S.items || [], prices: S.prices || [], head: S.head || null, records: R});
   const rec = []; for(let i = 0; i < json.length; i += 30000) rec.push([json.slice(i, i + 30000)]);
   return buildXlsx([
     {name: 'สรุป', rows: sum, cols: [24, 9, 15, 16, 10, 10, 11, 10, 22]},
@@ -1134,6 +1152,8 @@ function render(){
   if(!loaded){ A.innerHTML = h + '<div class=card>กำลังโหลดข้อมูล…</div>'; return; }
   let foot = '';
   if((view === 'check' || view === 'checkdone') && !ck) view = 'saved';
+  if(view === 'prep' && !pp) view = 'preplist'; if(view === 'cost' && !cs) view = 'costlist';
+  if(['preplist','prep','costlist','cost','prices'].indexOf(view) >= 0){ const o = view === 'preplist' ? prepListView() : view === 'prep' ? prepView() : view === 'costlist' ? costListView() : view === 'cost' ? costView() : pbView(); h += o.h; foot = o.foot; }
   if(CKV.indexOf(view) >= 0){ const o = view === 'check' ? ckView() : view === 'checkdone' ? ckDoneView() : view === 'today' ? todayView() : statsView(); h += o.h; foot = o.foot; }
 
   if(view === 'settings'){
@@ -1259,8 +1279,319 @@ function render(){
 
   if(foot) h += '<div class=foot>' + foot + '</div>';
   h += '<nav class=bnav>' + [['new','ทำใบยืม'],['today','งานวันนี้'],['stats','ภาพรวม'],['settings','ตั้งค่า']].map(v => '<button class="' + (tabOn === v[0] ? 'on' : '') + '" data-act=view data-v=' + v[0] + '>' + ICO[v[0]] + '<span>' + v[1] + '</span></button>').join('') + '</nav>';
-  A.innerHTML = h;
+  A.innerHTML = h; hubMark();
 }
+
+/* ===== เตรียมเครื่องมือ / ค่าใช้จ่าย Extra / สมุดราคา ===== */
+const WHY_PR = ['รอบริษัทส่ง', 'ไม่ได้เตรียมไว้', 'ชำรุด/ส่งซ่อม', 'อื่นๆ'];
+let pp = null, cs = null, pbQ = '', pbEdit = null, showCostK = LS.get('orShowCost') === '1';
+const nm = v => String(v == null ? '' : v).replace(/\s+/g, ' ').trim();
+const num = v => { const n = parseFloat(String(v == null ? '' : v).replace(/,/g, '')); return isNaN(n) ? 0 : n; };
+const baht = n => (Math.round(n * 100) / 100).toLocaleString('en-US', {maximumFractionDigits: 2});
+const fgrp = v => v === 'prep' || v === 'preplist' ? 'preplist' : (v === 'cost' || v === 'costlist' || v === 'prices') ? 'costlist' : 'borrow';
+function hubMark(){
+  document.querySelectorAll('#hubbar [data-hub=borrow]').forEach(b => b.classList.toggle('on', hub === 'borrow' && fgrp(view) === (b.dataset.go || 'borrow')));
+}
+/* --- เตรียมเครื่องมือ --- */
+function prepItems(r){
+  const o = [];
+  [['ins'], ['sup']].forEach(p => (r[p[0]] || []).forEach(x => o.push({k: p[0] + ':' + x.n, t: p[0], n: x.n, q: x.q || '', s: x.s || '', from: x.from || ''})));
+  return o;
+}
+function prepSum(r){
+  const L = prepItems(r), pr = r.prep || {}, m = pr.m || {}; let ok = 0, part = 0, bad = 0, wait = 0, dec = 0;
+  L.forEach(x => { const v = m[x.k]; if(!v) return; dec++; if(v.v === 'ok') ok++; else { if(v.v === 'part') part++; else bad++; if(!v.got) wait++; } });
+  return {T: L.length, ok, part, bad, wait, dec, done: !!pr.at, by: pr.by || '', at: pr.at || ''};
+}
+function openPrep(id){
+  const r = S.records.find(x => x.id === id); if(!r) return;
+  pp = {id, m: clone((r.prep || {}).m || {}), by: (r.prep || {}).by || keep.by || ''};
+  view = 'prep'; location.hash = '#prep'; window.scrollTo(0, 0); render();
+}
+function grabPp(){
+  if(!pp) return; const b = $('#ppBy'); if(b) pp.by = b.value.trim();
+  const r = S.records.find(x => x.id === pp.id); if(!r) return; const L = prepItems(r);
+  document.querySelectorAll('[data-ppm]').forEach(e => { const x = L[+e.dataset.i]; if(x && pp.m[x.k]) pp.m[x.k][e.dataset.ppm] = e.value.trim(); });
+}
+function prepPill(r){
+  const s = prepSum(r);
+  if(!s.done) return '<span class="pill gy">ยังไม่เตรียม</span>';
+  return (s.wait ? '<span class="pill r">รอของ ' + s.wait + '</span>' : '<span class="pill g">เตรียมครบ</span>');
+}
+function prepListView(){
+  let h = '<div class=bigt><span class=hl>เตรียมเครื่องมือ</span></div><div class=muted style="font-size:13px;margin:2px 0 10px">เลือกเคส → ติ๊กว่าเตรียมแล้วหรือขาดอะไร · ของที่ต้องรอจะขึ้นให้ตามต่อ</div>';
+  const L = S.records.slice().sort((a, b) => (b.date || '').localeCompare(a.date || '') || String(b.savedAt).localeCompare(String(a.savedAt))).slice(0, 40);
+  if(!L.length) h += '<div class=card>ยังไม่มีใบ — ทำใบยืมของก่อน แล้วกลับมาเตรียมเครื่องมือ</div>';
+  L.forEach(r => { const s = prepSum(r);
+    h += '<button class=tcard data-fa=openprep data-id="' + esc(r.id) + '"><div class=tm><span>ผ่าตัด ' + esc(thDate(r.date)) + '</span>' + prepPill(r) + '</div><div class=tn>' + esc(r.caseName) + (r.doctor ? ' <span style="font-size:13px;font-weight:400;color:#9a8271">· ' + esc(r.doctor) + '</span>' : '') + '</div>' +
+      '<div class=tm><span>' + (s.done ? 'เตรียมแล้ว ' + s.ok + ' จาก ' + s.T + ' รายการ' : s.T + ' รายการ') + '</span>' + (s.done ? '<span class=nmc>' + esc(s.by || '') + '</span>' : '<b>เริ่มเตรียม →</b>') + '</div></button>'; });
+  return {h, foot: ''};
+}
+function prepView(){
+  const r = S.records.find(x => x.id === pp.id);
+  if(!r){ pp = null; return {h: '<div class=card>ไม่พบใบนี้</div>', foot: '<button data-fa=toprep>กลับ</button>'}; }
+  const L = prepItems(r), m = pp.m, T = L.length;
+  let ok = 0, part = 0, bad = 0; L.forEach(x => { const v = m[x.k]; if(!v) return; if(v.v === 'ok') ok++; else if(v.v === 'part') part++; else bad++; });
+  const dec = ok + part + bad, wait = L.filter(x => m[x.k] && m[x.k].v !== 'ok' && !m[x.k].got).length;
+  let h = '<div class=bigt><span class=hl>เตรียมเครื่องมือ</span></div><div class=muted style="font-size:13px;margin:2px 0 10px"><b style="color:#3b2a20;font-size:15px">' + esc(r.caseName) + '</b>' + (r.doctor ? ' · ' + esc(r.doctor) : '') + ' · ผ่าตัด ' + esc(thDate(r.date)) + '</div>';
+  h += '<div class=dk><div class=bd><b>' + dec + '</b>จาก ' + T + '</div><div style="flex:1"><div class=tm><b>ตัดสินแล้ว ' + dec + ' รายการ</b><span>' + pct(dec, T) + '%</span></div><div class=prog style="margin:8px 0;display:flex"><i style="width:' + pct(ok, T) + '%"></i><i style="width:' + pct(part, T) + '%"></i><i style="width:' + pct(bad, T) + '%"></i></div><div style="font-size:12px">เตรียมแล้ว ' + ok + ' · <span style="color:#b8532f">ไม่ครบ ' + part + '</span> · <span style="color:#c4466f">ยังไม่มี ' + bad + '</span> · <b>รอของ ' + wait + '</b></div></div></div>';
+  if(dec < T) h += '<button data-fa=ppall style="width:100%;margin:2px 0 6px;border:2px dashed #ffc0da;background:#fff7fa;box-shadow:none;font-weight:700;color:#a3486a">ติ๊ก "เตรียมแล้ว" ที่เหลือทั้งหมด</button>';
+  let lastT = '';
+  L.forEach((x, i) => {
+    if(x.t !== lastT){ lastT = x.t; h += '<div class=cat>' + (x.t === 'ins' ? 'เครื่องมือ (Instrument)' : 'เวชภัณฑ์') + '</div>'; }
+    const v = m[x.k] || {}, sub = [x.q ? 'จำนวน ' + esc(x.q) : '', x.s === 'B' ? 'ยืม' + (x.from ? ' ← ' + esc(x.from) : '') : 'มีใน OR'].filter(Boolean).join(' · ');
+    const btn = (k, cls, ic, lab) => '<button class="' + cls + (v.v === k ? ' on' : '') + '" data-fa=ppset data-i=' + i + ' data-v=' + k + ' aria-label="' + lab + '">' + ic + '<small>' + lab + '</small></button>';
+    h += '<div class="ck' + (v.v === 'bad' ? ' cb' : v.v === 'part' ? ' cp' : v.v === 'ok' ? ' cg' : '') + '"><div class=n><b style="font-weight:600">' + esc(x.n) + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</div><div class=ckb>' +
+      btn('ok', 'y', ICO.ok, 'เตรียมแล้ว') + btn('part', 'p', ICO.part, 'ไม่ครบ') + btn('bad', 'n', ICO.bad, 'ยังไม่มี') + '</div></div>';
+    if(v.v === 'part') h += '<div class=mis><b>ขาดอะไร</b><input type=text data-ppm=miss data-i=' + i + ' value="' + esc(v.miss || '') + '" placeholder="เช่น Grasper 5 mm"><input type=text class=q inputmode=numeric data-ppm=mq data-i=' + i + ' value="' + esc(v.mq || '') + '" placeholder="จำนวน"></div>';
+    if(v.v === 'bad') h += '<div class=muted style="margin:-4px 0 4px;color:#c4466f;font-weight:700">ยังไม่มีเพราะ</div><div class=why>' + WHY_PR.map(w => '<button class="' + (v.why === w ? 'on' : '') + '" data-fa=ppwhy data-i=' + i + ' data-v="' + esc(w) + '">' + esc(w) + '</button>').join('') + '</div>';
+    if(v.v === 'part' || v.v === 'bad'){
+      h += '<div class=mis style="background:#eaf6fa;border-color:#8acdd7"><b style="color:#16697a">ตามของ</b><input type=text data-ppm=from data-i=' + i + ' value="' + esc(v.from != null ? v.from : x.from) + '" placeholder="ตามจาก รพ./บริษัท"><input type=date data-ppm=due data-i=' + i + ' value="' + esc(v.due || '') + '"></div>' +
+        '<div style="margin:-2px 0 8px;display:flex;gap:8px;align-items:center"><button class="sm' + (v.got ? ' pri' : '') + '" data-fa=ppgot data-i=' + i + '>' + (v.got ? '✓ ได้รับแล้ว ' + esc(thShort(v.got)) : 'กดเมื่อได้รับของแล้ว') + '</button>' + (v.got && v.gotBy ? '<span class=nmc>' + esc(v.gotBy) + '</span>' : '') + '</div>';
+    }
+  });
+  h += '<div class=card><label>ผู้เตรียม</label>' + nameSelect('ppBy', pp.by, S.staff, 'เลือกชื่อ…') + '</div>';
+  return {h, foot: '<button data-fa=toprep>กลับ</button><button class=pri data-fa=ppsave' + (busy ? ' disabled' : '') + '>บันทึก ' + dec + '/' + T + '</button>'};
+}
+/* --- สมุดราคา --- */
+const pbId = (n, co) => nm(n).toLowerCase() + '|' + nm(co).toLowerCase();
+function priceFor(name, nat){
+  const q = nm(name).toLowerCase(); if(!q || !(S.prices || []).length) return null;
+  let L = S.prices.filter(x => nm(x.n).toLowerCase() === q), near = false;
+  if(!L.length && q.length >= 4){ L = S.prices.filter(x => { const n = nm(x.n).toLowerCase(); return n.indexOf(q) >= 0 || (n.length >= 4 && q.indexOf(n) >= 0); }); near = true; }
+  if(L.length !== 1) return null;   /* ชื่อซ้ำหลายราคา ไม่เดา ให้คนเลือกเอง */
+  const p = num(nat === 'fr' ? L[0].fr : L[0].th);
+  return p > 0 ? {p, co: L[0].co || '', a: near ? 2 : 1} : null;
+}
+/* ราคาทุนเก็บเฉพาะในเครื่องนี้ ไม่ส่งขึ้นฐานข้อมูลกลาง */
+const costMap = () => { try { return JSON.parse(LS.get('orCostK') || '{}') || {}; } catch(e){ return {}; } };
+const setCostK = (id, v, old) => { const m = costMap(); if(old) delete m[old]; if(v) m[id] = v; else delete m[id]; LS.set('orCostK', JSON.stringify(m)); };
+let pbBulk = null;
+function parseBulk(txt){
+  const ok = [], bad = [];
+  String(txt).split(/\n/).forEach(l => { if(!l.trim()) return; const c = l.split(/\t|\|/).map(nm), th = num(c[1]), fr = num(c[2]);
+    if(c[0] && (th > 0 || fr > 0)) ok.push({n: c[0], th: th > 0 ? String(th) : '', fr: fr > 0 ? String(fr) : '', co: c[3] || ''}); else bad.push(l.trim()); });
+  return {ok, bad};
+}
+function pbView(){
+  const q = pbQ.trim().toLowerCase(), P = (S.prices || []).filter(x => !q || (nm(x.n) + ' ' + nm(x.co)).toLowerCase().indexOf(q) >= 0).sort((a, b) => nm(a.n).localeCompare(nm(b.n)));
+  let h = '<button class="sm back" data-fa=tocost>← กลับ ค่าใช้จ่าย Extra</button><div class=bigt><span class=hl>สมุดราคา</span></div><div class=muted style="font-size:13px;margin:2px 0 8px">แทนโน้ตใน LINE · ราคาไทย / ต่างชาติ ค้นครั้งเดียวเห็นพร้อมกัน</div>';
+  h += '<input type=text id=pbq data-fi=pbq placeholder="พิมพ์ค้นหา เช่น Protack, Zimmer, Cortex" value="' + esc(pbQ) + '" autocomplete=off>';
+  h += '<div class=acts style="margin:8px 0"><button class=sm data-fa=pbnew>＋ เพิ่มราคาใหม่</button><button class=sm data-fa=pbbulk>วางหลายรายการ</button><button class="sm' + (showCostK ? ' pri' : '') + '" data-fa=pbcost>' + (showCostK ? 'ซ่อนราคาทุน' : 'แสดงราคาทุน') + '</button></div>';
+  if(showCostK) h += '<div class=muted style="font-size:12px;margin-bottom:8px">ราคาทุนเก็บเฉพาะในเครื่องนี้ เครื่องอื่นไม่เห็น และไม่อยู่ในไฟล์สำรอง</div>';
+  if(pbEdit){
+    const e = pbEdit;
+    h += '<div class=card><b>' + (e.old ? 'แก้ราคา' : 'เพิ่มราคาใหม่') + '</b><label>ชื่อรายการ</label><input type=text data-fi=pb id=pbN value="' + esc(e.n) + '"><label>บริษัท / ผู้ขาย</label><input type=text id=pbC value="' + esc(e.co) + '">' +
+      '<div style="display:flex;gap:8px">' + (showCostK ? '<div style="flex:1"><label>ทุน</label><input type=text inputmode=decimal id=pbK value="' + esc(e.cost) + '"></div>' : '') + '<div style="flex:1"><label>ราคาไทย</label><input type=text inputmode=decimal id=pbT value="' + esc(e.th) + '"></div><div style="flex:1"><label>ต่างชาติ</label><input type=text inputmode=decimal id=pbF value="' + esc(e.fr) + '"></div></div>' +
+      (showCostK ? '<div class=muted style="font-size:12px;margin-top:6px">เสนอราคา: ทุน × <input type=text inputmode=decimal id=mulT value="' + esc(LS.get('orMulT') || '1.3') + '" style="width:54px;min-height:34px;display:inline-block;padding:3px 6px"> (ไทย) · × <input type=text inputmode=decimal id=mulF value="' + esc(LS.get('orMulF') || '1.5') + '" style="width:54px;min-height:34px;display:inline-block;padding:3px 6px"> (ต่างชาติ) <button class=sm data-fa=pbsuggest>เสนอราคา</button></div>' : '') +
+      '<div class=acts style="margin-top:10px"><button class=pri data-fa=pbsave' + (busy ? ' disabled' : '') + '>บันทึก</button><button data-fa=pbcancel>ยกเลิก</button>' + (e.old ? '<button class="x' + (delPending === 'pb' ? ' danger' : '') + '" data-fa=pbdel>' + (delPending === 'pb' ? 'กดอีกครั้งเพื่อลบ' : 'ลบ') + '</button>' : '') + '</div></div>';
+  }
+  if(pbBulk != null) h += '<div class=card><b>วางหลายรายการ</b><div class=muted style="font-size:12.5px;margin:4px 0 6px">บรรทัดละ 1 รายการ คั่นด้วย | หรือคัดลอกจาก Excel ได้เลย<br>ชื่อ | ราคาไทย | ราคาต่างชาติ | บริษัท (ไม่ใส่ได้)</div><textarea id=pbB rows=7 placeholder="ตัวอย่าง A | 100 | 150 | บริษัท ก.">' + esc(pbBulk) + '</textarea><div class=acts style="margin-top:8px"><button class=pri data-fa=pbbulksave' + (busy ? ' disabled' : '') + '>เพิ่มทั้งหมด</button><button data-fa=pbbulkx>ยกเลิก</button></div></div>';
+  if(!(S.prices || []).length && pbBulk == null && !pbEdit) h += '<div class=card><b>ยังไม่มีราคา</b><div class=muted style="margin-top:4px">กด ＋ เพิ่มทีละรายการ หรือ วางหลายรายการ จากโน้ตเดิม</div></div>';
+  P.forEach(x => {
+    h += '<div class=card style="padding:12px"><div style="display:flex;justify-content:space-between;gap:8px"><b>' + esc(x.n) + '</b><button class=sm data-fa=pbedit data-id="' + esc(pbId(x.n, x.co)) + '">แก้</button></div>' + (x.co ? '<div class=muted style="font-size:12.5px">' + esc(x.co) + '</div>' : '') +
+      '<div style="display:flex;gap:8px;margin-top:8px">' + (showCostK ? '<div style="flex:1;border:1px dashed #cdbfb0;background:#f4f0ea;color:#7d6657;border-radius:12px;padding:6px;text-align:center"><small style="display:block;font-weight:700">ทุน</small><b style="font-size:16px">' + esc(num(costMap()[pbId(x.n, x.co)]) > 0 ? baht(num(costMap()[pbId(x.n, x.co)])) : '-') + '</b></div>' : '') +
+      '<div style="flex:1;border:1px solid #b7dbe6;background:#eaf6fa;color:#16697a;border-radius:12px;padding:6px;text-align:center"><small style="display:block;font-weight:700">ไทย</small><b style="font-size:16px">' + esc(baht(num(x.th))) + '</b></div>' +
+      '<div style="flex:1;border:1px solid #f4c7d7;background:#fff0f5;color:#b02f5c;border-radius:12px;padding:6px;text-align:center"><small style="display:block;font-weight:700">ต่างชาติ</small><b style="font-size:16px">' + esc(baht(num(x.fr))) + '</b></div></div>' +
+      (x.by ? '<div class=muted style="font-size:11.5px;margin-top:6px">อัปเดตโดย ' + esc(x.by) + ' ' + esc(thShort(x.at)) + '</div>' : '') + '</div>';
+  });
+  if((S.prices || []).length && !P.length) h += '<div class=muted style="margin:10px 0">ไม่พบ "' + esc(pbQ) + '" — กด ＋ เพิ่มราคาใหม่</div>';
+  return {h, foot: ''};
+}
+/* --- ค่าใช้จ่าย Extra --- */
+function costSum(r, c){
+  c = c || r.cost || {}; const rows = (c.rows || []).filter(x => nm(x.n));
+  let tot = 0, wait = 0; rows.forEach(x => { const p = num(x.p); if(p > 0) tot += p * (num(x.q) || 1); else wait++; });
+  return {tot, wait, n: rows.length, done: !!c.at, by: c.by || '', at: c.at || '', st: c.st || ''};
+}
+function costInit(r, nat){
+  const rows = []; [r.ins, r.sup].forEach(L => (L || []).forEach(x => { if(x.s === 'B') rows.push({n: x.n, co: x.from || '', q: x.q || '1', p: '', a: 0}); }));
+  rows.forEach(x => { const f = priceFor(x.n, nat); if(f){ x.p = String(f.p); x.a = f.a; if(!x.co) x.co = f.co; } });
+  return rows;
+}
+function openCost(id){
+  const r = S.records.find(x => x.id === id); if(!r) return; const c = r.cost;
+  cs = {id, nat: (c && c.nat) || 'th', rows: c ? clone(c.rows || []) : costInit(r, 'th'), by: (c && c.by) || keep.by || '', st: (c && c.st) || ''};
+  view = 'cost'; location.hash = '#cost'; window.scrollTo(0, 0); render();
+}
+function grabCs(){
+  if(!cs) return; const b = $('#csBy'); if(b) cs.by = b.value.trim();
+  document.querySelectorAll('[data-csf]').forEach(e => { const x = cs.rows[+e.dataset.i]; if(!x) return; const f = e.dataset.csf; if(x[f] !== e.value){ x[f] = e.value; if(f === 'p') x.a = 0; } });
+}
+function costPill(r){
+  const s = costSum(r); if(!s.done) return '<span class="pill gy">ยังไม่คีย์</span>';
+  if(!s.n) return '<span class="pill g">ไม่มี Extra</span>';
+  return s.wait ? '<span class="pill r">รอราคา ' + s.wait + '</span>' : (s.st === 'sent' ? '<span class="pill g">ส่งบัญชีแล้ว</span>' : '<span class="pill b">ราคาครบ</span>');
+}
+function costListView(){
+  let h = '<div class=bigt><span class=hl>ค่าใช้จ่าย Extra</span></div><div class=muted style="font-size:13px;margin:2px 0 10px">คีย์ราคาของจากบริษัท · ราคาไทย/ต่างชาติดึงจากสมุดราคา · ปริ้น A4 ได้</div>' +
+    '<button class=tcard style="background:#fff0f5;border:1.5px solid #f4c7d7;box-shadow:0 4px 0 #f6d3df" data-fa=topb><div class=tn style="margin:0">สมุดราคา <span style="font-size:13px;font-weight:400;color:#9a8271">· ' + (S.prices || []).length + ' รายการ</span></div><div class=tm><span>แทนโน้ตใน LINE</span><b>เปิด →</b></div></button>';
+  const L = S.records.slice().sort((a, b) => (b.date || '').localeCompare(a.date || '') || String(b.savedAt).localeCompare(String(a.savedAt))).slice(0, 40);
+  L.forEach(r => { const s = costSum(r);
+    h += '<button class=tcard data-fa=opencost data-id="' + esc(r.id) + '"><div class=tm><span>ผ่าตัด ' + esc(thDate(r.date)) + '</span>' + costPill(r) + '</div><div class=tn>' + esc(r.caseName) + (r.doctor ? ' <span style="font-size:13px;font-weight:400;color:#9a8271">· ' + esc(r.doctor) + '</span>' : '') + '</div>' +
+      '<div class=tm><span>' + (s.done ? 'รวม ' + baht(s.tot) + ' บาท · ' + (s.by ? esc(s.by) : '') : 'ยังไม่ได้คีย์') + '</span><b>' + (s.done ? 'เปิด' : 'คีย์ราคา') + ' →</b></div></button>'; });
+  if(!L.length) h += '<div class=card>ยังไม่มีใบ</div>';
+  return {h, foot: ''};
+}
+function costView(){
+  const r = S.records.find(x => x.id === cs.id);
+  if(!r){ cs = null; return {h: '<div class=card>ไม่พบใบนี้</div>', foot: '<button data-fa=tocost>กลับ</button>'}; }
+  const T = costSum(r, {rows: cs.rows});
+  let h = '<button class="sm back" data-fa=tocost>← กลับ</button><div class=bigt><span class=hl>ค่าใช้จ่าย Extra</span></div>' +
+    '<div class=card style="margin-top:8px"><b style="font-size:16px;color:#3b2a20">' + esc(r.caseName) + '</b><div class=muted style="font-size:13px">' + (r.doctor ? esc(r.doctor) + ' · ' : '') + 'ผ่าตัด ' + esc(thDate(r.date)) + '</div>' +
+    '<div class=seg2 style="margin:10px 0 4px"><button class="r' + (cs.nat === 'th' ? ' on' : '') + '" data-fa=csnat data-v=th>ไทย</button><button class="t' + (cs.nat === 'fr' ? ' on' : '') + '" data-fa=csnat data-v=fr>ต่างชาติ</button></div>' +
+    '<div class=muted style="font-size:12px">ราคาตามสัญชาติผู้ป่วย · เลือกชื่อรายการจากสมุดราคา ราคาขึ้นให้เอง แก้ได้</div>' +
+    '<div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:10px"><div class=muted>รวมที่คีย์แล้ว</div><div style="font-size:24px;font-weight:700;color:#b02f5c"><b id=csTot>' + baht(T.tot) + '</b> <span style="font-size:13px">บาท</span></div></div>' +
+    (T.wait ? '<div style="font-size:12.5px;color:#a1491f;font-weight:700">รอราคา ' + T.wait + ' รายการ</div>' : (T.n ? '<div style="font-size:12.5px;color:#2f6f7a;font-weight:700">ราคาครบทุกรายการ</div>' : '')) + '</div>';
+  h += '<datalist id=pbl>' + (S.prices || []).map(x => '<option value="' + esc(x.n) + '">').join('') + '</datalist>';
+  cs.rows.forEach((x, i) => {
+    const p = num(x.p), has = p > 0, sub = (num(x.q) || 1) * p;
+    h += '<div class=card style="padding:12px;border-color:' + (has || !nm(x.n) ? '#f3d9e3' : '#ec8a62') + '"><div style="display:flex;gap:6px"><input type=text list=pbl data-csf=n data-i=' + i + ' value="' + esc(x.n) + '" placeholder="ชื่อรายการ" style="flex:1"><button class="sm x" data-fa=csdel data-i=' + i + ' aria-label="ลบแถว">✕</button></div>' +
+      '<div style="display:flex;gap:6px;margin-top:6px"><input type=text data-csf=co data-i=' + i + ' value="' + esc(x.co) + '" placeholder="บริษัท" style="flex:1.4"><input type=text inputmode=decimal data-csf=q data-i=' + i + ' value="' + esc(x.q) + '" placeholder="จำนวน" style="width:62px;text-align:center"><input type=text inputmode=decimal data-csf=p data-i=' + i + ' value="' + esc(x.p) + '" placeholder="ราคา" style="flex:1;text-align:right;background:#fff0f5;border-color:' + (has ? '#f4c7d7' : '#b02f5c') + ';font-weight:700"></div>' +
+      '<div style="display:flex;justify-content:space-between;margin-top:6px;font-size:12.5px">' + (nm(x.n) ? (has ? '<span class="pill g">ราคาครบ' + (x.a === 2 ? ' · ชื่อใกล้เคียง โปรดตรวจ' : x.a ? ' · จากสมุดราคา' : '') + '</span><b>' + baht(sub) + ' บาท</b>' : '<span class="pill r">รอราคา</span><span></span>') : '<span></span><span></span>') + '</div></div>';
+  });
+  h += '<button data-fa=csadd style="width:100%;border:2px dashed #8acdd7;background:#eaf6fa;box-shadow:none;color:#16697a;font-weight:700;margin-bottom:10px">＋ เพิ่มรายการ Extra</button>';
+  const G = {}; cs.rows.forEach(x => { if(!nm(x.n)) return; const k = nm(x.co) || 'ไม่ระบุบริษัท'; G[k] = G[k] || {t: 0, w: 0}; const p = num(x.p); if(p > 0) G[k].t += p * (num(x.q) || 1); else G[k].w++; });
+  if(Object.keys(G).length) h += '<div class=card><b>สรุปแยกบริษัท</b>' + Object.keys(G).map(k => '<div class=nmrow style="justify-content:space-between;padding:4px 0;border-top:1px dashed #efd6df"><span>' + esc(k) + '</span><span><b>' + baht(G[k].t) + '</b> บาท' + (G[k].w ? ' <span style="color:#a1491f">· รอราคา ' + G[k].w + '</span>' : '') + '</span></div>').join('') + '</div>';
+  h += '<div class=card><label>ผู้คีย์</label>' + nameSelect('csBy', cs.by, S.staff, 'เลือกชื่อ…') + '</div>';
+  const saved = !!(r.cost && r.cost.at);
+  h += '<div class=acts style="margin-bottom:10px"><button data-fa=csnone>ไม่มี Extra ในเคสนี้</button><button class=sm' + (saved && !T.wait ? '' : ' disabled') + ' data-fa=cssent>' + (cs.st === 'sent' ? '✓ ส่งบัญชีแล้ว (กดยกเลิก)' : 'ทำเครื่องหมาย ส่งบัญชีแล้ว') + '</button></div>';
+  return {h, foot: '<button data-fa=csprint>ปริ้น A4</button><button class=pri data-fa=cssave' + (busy ? ' disabled' : '') + '>บันทึก</button>'};
+}
+/* --- ใบพิมพ์ A4 (ตามฟอร์มเดิม + ช่อง Extra) --- */
+function costPrint(r, c){
+  const pr = r.prep || {}, m = pr.m || {}, cs2 = costSum(r, c), rows = (c.rows || []).filter(x => nm(x.n));
+  const mark = k => { const v = m[k]; return !v ? '' : v.v === 'ok' ? '✓' : v.v === 'part' ? '◐' : '✕'; };
+  const lst = (L, t) => L.map(x => '<tr><td>' + esc(x.n) + (x.q ? ' <small>(' + esc(x.q) + ')</small>' : '') + (x.s === 'B' ? ' <small>ยืม</small>' : '') + '</td><td class=c>' + mark(t + ':' + x.n) + '</td><td class=c><span class=bx></span></td></tr>').join('');
+  const blank = n => { let s = ''; for(let i = 0; i < n; i++) s += '<tr><td>&nbsp;</td><td></td><td></td></tr>'; return s; };
+  const I = r.ins || [], U = r.sup || [], rN = Math.max(20, I.length, U.length);
+  const ex = rows.map((x, i) => '<tr><td class=c>' + (i + 1) + '</td><td>' + esc(x.n) + '</td><td>' + esc(x.co) + '</td><td class=c>' + esc(x.q || '1') + '</td><td class=r>' + (num(x.p) > 0 ? baht(num(x.p)) : '') + '</td><td class="r b">' + (num(x.p) > 0 ? baht(num(x.p) * (num(x.q) || 1)) : 'รอราคา') + '</td></tr>').join('');
+  let exb = ''; for(let i = rows.length; i < 5; i++) exb += '<tr><td class=c>' + (i + 1) + '</td><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr>';
+  const nat = c.nat === 'fr';
+  return '<div class=cpg><div class=ch><b>ใบค่าใช้จ่าย OR</b> <span>Operating Room Charge Sheet</span></div>' +
+    '<div class=cl>Patient name: <span class=ln></span> (เขียนมือ) &nbsp; HN: <span class=ln style="width:30mm"></span> &nbsp; Date: <b>' + esc(thDate(r.date)) + '</b></div>' +
+    '<div class=cl>Operation: <b>' + esc(r.caseName) + '</b> &nbsp; Surgeon: <b>' + esc(r.doctor || '-') + '</b> &nbsp; สัญชาติ: <span class="bx' + (!nat ? ' k' : '') + '"></span> ไทย <span class="bx' + (nat ? ' k' : '') + '"></span> ต่างชาติ</div>' +
+    '<div class=cg><table><tr><th>Supply / เวชภัณฑ์</th><th style="width:15mm">Prepared</th><th style="width:11mm">Used</th></tr>' + lst(U, 'sup') + blank(rN - U.length) + '</table><table><tr><th>Instrument / เครื่องมือ</th><th style="width:15mm">Prepared</th><th style="width:11mm">Used</th></tr>' + lst(I, 'ins') + blank(rN - I.length) + '</table></div>' +
+    '<div class=cl style="margin-top:2mm"><b>รายการ Extra / ของบริษัท</b> (ราคา' + (nat ? 'ต่างชาติ' : 'ไทย') + ')</div><table class=ex><tr><th style="width:8mm">#</th><th>รายการ</th><th style="width:34mm">บริษัท</th><th style="width:12mm">จำนวน</th><th style="width:22mm">ราคา/หน่วย</th><th style="width:26mm">รวม (บาท)</th></tr>' + ex + exb +
+    '<tr><td colspan=5 class=r><b>รวมค่าใช้จ่าย Extra</b></td><td class="r b">' + baht(cs2.tot) + '</td></tr></table>' +
+    '<div class=cl style="margin-top:2mm">Assist <span class=ln style="width:30mm"></span> Scrub <span class=ln style="width:30mm"></span> Cir <span class=ln style="width:30mm"></span> PPE <span class=bx></span> &nbsp; Start <span class=ln style="width:16mm"></span> Finish <span class=ln style="width:16mm"></span></div>' +
+    '<div class=cl>ทำใบ <b>' + esc(r.by || '-') + '</b> · เตรียมเครื่องมือ <b>' + esc(pr.by || '-') + '</b> · คีย์ราคา <b>' + esc(c.by || '-') + '</b></div>' +
+    '<div class=cl><b>การป้องกันของมีคม</b> <span class=bx></span> No recap / one hand technique <span class=bx></span> Give verbal <span class=bx></span> Free hand technique <span class=bx></span> ไม่วางมือบริเวณผ่าตัด</div></div>';
+}
+function doCostPrint(r, c){ $('#print').innerHTML = costPrint(r, c); setTimeout(() => window.print(), 150); }
+/* --- ACT เพิ่ม --- */
+Object.assign(ACT, {
+  async savePrep(b){
+    const hit = S.records.find(x => x.id === b.id); if(!hit) throw new Error('ไม่พบใบนี้');
+    const r = Object.assign({}, hit, {prep: {m: b.m, by: b.by, at: nowTh()}});
+    await upsertRows([{kind: 'record', id: r.id, data: r}]);
+  },
+  async saveCost(b){
+    const hit = S.records.find(x => x.id === b.id); if(!hit) throw new Error('ไม่พบใบนี้');
+    const old = hit.cost || {}, c = {nat: b.nat, rows: b.rows, by: b.by, at: nowTh(), st: b.st || ''}; if(c.st === 'sent') c.sentAt = old.sentAt || nowTh();
+    const r = Object.assign({}, hit, {cost: c});
+    await upsertRows([{kind: 'record', id: r.id, data: r}]);
+  },
+  async savePrice(b){
+    const p = b.p, id = pbId(p.n, p.co); if(!nm(p.n)) throw new Error('ใส่ชื่อรายการ');
+    if(b.oldId && b.oldId !== id) await delRow('price', b.oldId);
+    await upsertRows([{kind: 'price', id, data: p}]);
+  },
+  deletePrice: b => delRow('price', b.id),
+  async bulkPrices(b){ await upsertRows(b.L.map(x => ({kind: 'price', id: pbId(x.n, x.co), data: Object.assign({}, x, {by: keep.by || '', at: nowTh()})}))); }
+});
+/* --- ขั้นตอนของเคส (ใช้ใน งานวันนี้) --- */
+const STEPN = ['ทำใบ', 'เตรียม', 'ตรวจรับ', 'ค่าใช้จ่าย', 'ตรวจคืน', 'ปิดเคส'];
+function steps6(r){
+  const c = r.chk || {}, pr = prepSum(r), cc = costSum(r), borrow = ckItems(r).length > 0;
+  const S6 = [
+    {n: 'ทำใบ', by: r.by, at: r.savedAt, dn: true, note: ''},
+    {n: 'เตรียม', by: pr.by, at: pr.at, dn: pr.done, note: pr.done && pr.wait ? 'รอของ ' + pr.wait : ''},
+    {n: 'ตรวจรับ', by: c.recvBy, at: c.recvAt, dn: !borrow || !!c.recvAt, note: !borrow ? 'ไม่ยืม' : ''},
+    {n: 'ค่าใช้จ่าย', by: cc.by, at: cc.at, dn: cc.done && !cc.wait, note: cc.done && cc.wait ? 'รอราคา ' + cc.wait : ''},
+    {n: 'ตรวจคืน', by: c.retBy, at: c.retAt, dn: !borrow || !!c.retAt, note: !borrow ? 'ไม่ยืม' : ''}
+  ];
+  S6.push({n: 'ปิดเคส', by: '', at: '', dn: S6.every(s => s.dn), note: ''});
+  return S6;
+}
+const curStep = r => { const S6 = steps6(r); const i = S6.findIndex(s => !s.dn); return i < 0 ? 5 : i; };
+function goStep(id, i){
+  const r = S.records.find(x => x.id === id); if(!r) return;
+  if(i === 1) openPrep(id); else if(i === 2) openCheck(id, 'recv'); else if(i === 3) openCost(id); else if(i === 4) openCheck(id, 'ret'); else openCheck(id);
+}
+function pendRec(r){ const t = new Date(); t.setDate(t.getDate() - 7); return (r.date || '') >= ymd(t) && curStep(r) < 5; }
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-fa]'); if(!t) return; const a = t.dataset.fa, i = +t.dataset.i;
+  const R = () => S.records.find(x => x.id === (pp ? pp.id : cs && cs.id));
+  if(a === 'openprep'){ openPrep(t.dataset.id); }
+  else if(a === 'opencost'){ openCost(t.dataset.id); }
+  else if(a === 'gostep'){ goStep(t.dataset.id, +t.dataset.s); }
+  else if(a === 'toprep'){ view = 'preplist'; location.hash = '#preplist'; window.scrollTo(0, 0); render(); }
+  else if(a === 'tocost'){ view = 'costlist'; location.hash = '#costlist'; window.scrollTo(0, 0); render(); }
+  else if(a === 'topb'){ view = 'prices'; location.hash = '#prices'; window.scrollTo(0, 0); render(); }
+  else if(a === 'ppset' || a === 'ppwhy' || a === 'ppall' || a === 'ppgot'){
+    grabPp(); const r = R(); if(!r) return; const L = prepItems(r), m = pp.m;
+    if(a === 'ppall') L.forEach(x => { if(!m[x.k]) m[x.k] = {v: 'ok'}; });
+    else if(a === 'ppset'){ const x = L[i], nv = t.dataset.v, o = m[x.k] || {}; m[x.k] = nv === 'ok' ? {v: 'ok'} : o.v === nv ? o : Object.assign({}, o, {v: nv, why: ''}); if(nv === 'part' || nv === 'bad'){ if(m[x.k].from == null) m[x.k].from = x.from; } }
+    else if(a === 'ppwhy'){ const x = L[i]; if(m[x.k]) m[x.k].why = m[x.k].why === t.dataset.v ? '' : t.dataset.v; }
+    else { const x = L[i]; if(m[x.k]){ if(m[x.k].got){ m[x.k].got = ''; m[x.k].gotBy = ''; } else { m[x.k].got = nowTh(); m[x.k].gotBy = pp.by || keep.by || ''; } } }
+    render();
+  }
+  else if(a === 'ppsave'){
+    grabPp(); const r = R(); if(!r) return; const L = prepItems(r), m = pp.m, left = L.filter(x => !m[x.k]).length;
+    if(left){ say('ยังไม่ได้ตัดสิน ' + left + ' รายการ (กด ติ๊ก "เตรียมแล้ว" ที่เหลือ ได้)', 'err'); render(); return; }
+    if(!pp.by){ say('เลือกชื่อผู้เตรียมก่อน', 'err'); render(); return; }
+    keep.by = pp.by; const data = {}; L.forEach(x => { data[x.k] = m[x.k]; });
+    run(async () => { await api('savePrep', {id: pp.id, m: data, by: pp.by}); say('บันทึกการเตรียมเครื่องมือแล้ว'); view = 'preplist'; location.hash = '#preplist'; window.scrollTo(0, 0); });
+  }
+  else if(a === 'csnat'){
+    grabCs(); const nv = t.dataset.v; if(cs.nat === nv) return; cs.nat = nv;
+    cs.rows.forEach(x => { if(x.a || !num(x.p)){ const f = priceFor(x.n, nv); if(f){ x.p = String(f.p); x.a = f.a; } else if(x.a){ x.p = ''; x.a = 0; } } });
+    render();
+  }
+  else if(a === 'csadd'){ grabCs(); cs.rows.push({n: '', co: '', q: '1', p: '', a: 0}); render(); }
+  else if(a === 'csdel'){ grabCs(); cs.rows.splice(i, 1); render(); }
+  else if(a === 'csnone'){ grabCs(); cs.rows = []; if(!cs.by){ say('เลือกชื่อผู้คีย์ก่อน', 'err'); render(); return; } keep.by = cs.by; run(async () => { await api('saveCost', {id: cs.id, nat: cs.nat, rows: [], by: cs.by, st: ''}); say('บันทึก: ไม่มี Extra'); view = 'costlist'; location.hash = '#costlist'; window.scrollTo(0, 0); }); }
+  else if(a === 'cssave'){
+    grabCs(); if(!cs.by){ say('เลือกชื่อผู้คีย์ก่อน', 'err'); render(); return; } keep.by = cs.by;
+    const rows = cs.rows.filter(x => nm(x.n)).map(x => ({n: nm(x.n), co: nm(x.co), q: nm(x.q) || '1', p: nm(x.p).replace(/,/g, ''), a: x.a || 0}));
+    run(async () => { await api('saveCost', {id: cs.id, nat: cs.nat, rows, by: cs.by, st: cs.st === 'sent' && !rows.some(x => !(num(x.p) > 0)) ? 'sent' : ''}); say('บันทึกค่าใช้จ่ายแล้ว'); const r = S.records.find(x => x.id === cs.id); if(r && r.cost) cs = {id: cs.id, nat: r.cost.nat, rows: clone(r.cost.rows), by: r.cost.by, st: r.cost.st || ''}; });
+  }
+  else if(a === 'cssent'){ if(t.disabled) return; grabCs(); if(cs.st !== 'sent' && cs.rows.some(x => nm(x.n) && !(num(x.p) > 0))){ say('ยังมีรายการรอราคา', 'err'); render(); return; } cs.st = cs.st === 'sent' ? '' : 'sent'; const rows = cs.rows.filter(x => nm(x.n)); run(async () => { await api('saveCost', {id: cs.id, nat: cs.nat, rows, by: cs.by || keep.by || '', st: cs.st}); say(cs.st === 'sent' ? 'ทำเครื่องหมายส่งบัญชีแล้ว' : 'ยกเลิกเครื่องหมายส่งบัญชี'); }); }
+  else if(a === 'csprint'){ grabCs(); const r = R(); if(!r) return; doCostPrint(r, {nat: cs.nat, rows: cs.rows, by: cs.by}); }
+  else if(a === 'pbnew'){ pbEdit = {old: '', n: '', co: '', cost: '', th: '', fr: ''}; render(); }
+  else if(a === 'pbcost'){ showCostK = !showCostK; LS.set('orShowCost', showCostK ? '1' : '0'); render(); }
+  else if(a === 'pbcancel'){ pbEdit = null; delPending = ''; render(); }
+  else if(a === 'pbedit'){ const x = (S.prices || []).find(y => pbId(y.n, y.co) === t.dataset.id); if(x){ pbEdit = {old: t.dataset.id, n: x.n, co: x.co || '', cost: costMap()[t.dataset.id] || '', th: x.th || '', fr: x.fr || ''}; render(); window.scrollTo(0, 0); } }
+  else if(a === 'pbsuggest'){ const k = num($('#pbK').value), mt = num($('#mulT').value) || 1.3, mf = num($('#mulF').value) || 1.5; LS.set('orMulT', String(mt)); LS.set('orMulF', String(mf)); if(k > 0){ pbEdit.n = $('#pbN').value; pbEdit.co = $('#pbC').value; pbEdit.cost = $('#pbK').value; pbEdit.th = String(Math.round(k * mt / 10) * 10); pbEdit.fr = String(Math.round(k * mf / 10) * 10); render(); } }
+  else if(a === 'pbsave'){
+    const p = {n: nm($('#pbN').value), co: nm($('#pbC').value), th: nm($('#pbT').value).replace(/,/g, ''), fr: nm($('#pbF').value).replace(/,/g, ''), by: keep.by || '', at: nowTh()};
+    const kc = $('#pbK') ? nm($('#pbK').value).replace(/,/g, '') : pbEdit.cost, oldId = pbEdit.old;
+    if(!p.n){ say('ใส่ชื่อรายการ', 'err'); render(); return; }
+    run(async () => { await api('savePrice', {p, oldId}); setCostK(pbId(p.n, p.co), kc, oldId); pbEdit = null; say('บันทึกราคาแล้ว'); });
+  }
+  else if(a === 'pbdel'){ if(delPending !== 'pb'){ delPending = 'pb'; render(); return; } delPending = ''; const id = pbEdit.old; run(async () => { await api('deletePrice', {id}); setCostK(id, ''); pbEdit = null; say('ลบแล้ว'); }); }
+  else if(a === 'pbbulk'){ pbBulk = ''; pbEdit = null; render(); }
+  else if(a === 'pbbulkx'){ pbBulk = null; render(); }
+  else if(a === 'pbbulksave'){
+    pbBulk = $('#pbB').value; const o = parseBulk(pbBulk), u = {}; o.ok.forEach(x => { u[pbId(x.n, x.co)] = x; }); const L = Object.keys(u).map(k => u[k]);
+    if(!L.length){ say('ยังอ่านราคาไม่ได้ ใช้รูปแบบ ชื่อ | ไทย | ต่างชาติ', 'err'); render(); return; }
+    run(async () => { await api('bulkPrices', {L}); pbBulk = o.bad.length ? o.bad.join('\n') : null; say('เพิ่ม ' + L.length + ' รายการ' + (o.bad.length ? ' · อ่านไม่ได้ ' + o.bad.length + ' บรรทัด (เหลือในช่องให้แก้)' : ''), o.bad.length ? 'err' : undefined); });
+  }
+});
+document.addEventListener('change', e => {
+  const t = e.target; if(!t.dataset || t.dataset.csf !== 'n' || !cs) return;
+  grabCs(); const x = cs.rows[+t.dataset.i]; if(!x || num(x.p) > 0) return;
+  const f = priceFor(x.n, cs.nat); if(f){ x.p = String(f.p); x.a = f.a; if(!nm(x.co)) x.co = f.co; render(); }
+});
+document.addEventListener('input', e => {
+  const t = e.target; if(!t.dataset) return;
+  if(t.dataset.csf && cs){ grabCs(); const o = $('#csTot'); if(o) o.textContent = baht(costSum({}, {rows: cs.rows}).tot); return; }
+  if(t.dataset.fi !== 'pbq') return;
+  if(pbEdit && $('#pbN')){ pbEdit.n = $('#pbN').value; pbEdit.co = $('#pbC').value; if($('#pbK')) pbEdit.cost = $('#pbK').value; pbEdit.th = $('#pbT').value; pbEdit.fr = $('#pbF').value; }
+  if(pbBulk != null && $('#pbB')) pbBulk = $('#pbB').value;
+  pbQ = t.value; const pos = t.selectionStart; render(); const f = $('#pbq'); if(f){ f.focus(); f.setSelectionRange(pos, pos); }
+});
 
 /* ===== อ่านค่าจากฟอร์ม ===== */
 function grab1(){
@@ -1452,6 +1783,7 @@ document.addEventListener('change', e => {
         (j.cases || []).map(c => ({kind: 'case', id: c.id, data: c})),
         (j.doctors || []).map((n, i) => ({kind: 'doctor', id: n, data: {name: n, o: i + 1}})),
         (j.staff || []).map((n, i) => ({kind: 'staff', id: n, data: {name: n, o: i + 1}})),
+        (j.prices || []).map(x => ({kind: 'price', id: pbId(x.n, x.co), data: x})),
         Object.keys(j.templates || {}).map(k => ({kind: 'template', id: k, data: j.templates[k]})),
         (j.records || []).map(r => ({kind: 'record', id: r.id, data: r})),
         (j.items || []).filter(x => x && x.n).map(x => ({kind: 'item', id: itemId(x.t, x.n), data: x})),
