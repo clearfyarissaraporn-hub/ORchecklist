@@ -623,7 +623,7 @@ function itemRow(key, x, i){
     (key === 'sup' ? '<input type=text class=qin placeholder="จำนวน" value="' + esc(x.q) + '" data-in=qty data-k=' + key + ' data-i=' + i + '>' : '') +
     '<button class="sm x" data-act=delitem data-k=' + key + ' data-i=' + i + '>ลบ</button></div>' +
     '<div class=btns><button class="or' + (x.s === 'O' ? ' on' : '') + '" data-act=set data-k=' + key + ' data-i=' + i + ' data-v=O>มีใน OR</button><button class="bw' + (x.s === 'B' ? ' on' : '') + '" data-act=set data-k=' + key + ' data-i=' + i + ' data-v=B>ต้องยืม</button></div>' +
-    (x.s === 'B' ? '<input type=text list=allCo class=from placeholder="ยืมจากที่ไหน (รพ./บริษัท)" value="' + esc(x.from) + '" data-in=from data-k=' + key + ' data-i=' + i + '>' : '') + '</div>';
+    (x.s === 'B' ? '<input type=text data-ac=allCo class=from placeholder="ยืมจากที่ไหน (รพ./บริษัท)" value="' + esc(x.from) + '" data-in=from data-k=' + key + ' data-i=' + i + '>' : '') + '</div>';
 }
 function addBox(target, key){
   return '<button class="pri big" data-act=openadd data-t=' + target + ' data-k=' + key + '>＋ เพิ่ม' + (key === 'sup' ? 'เวชภัณฑ์' : 'เครื่องมือ (Instrument)') + '</button>';
@@ -747,7 +747,7 @@ function ckView(){
     const btn = (k, cls, ic, lab) => '<button class="' + cls + (v.v === k ? ' on' : '') + '" data-act=ckset data-i=' + i + ' data-v=' + k + ' aria-label="' + lab + '">' + ic + '<small>' + lab + '</small></button>';
     h += '<div class="ck' + (v.v === 'bad' ? ' cb' : v.v === 'part' ? ' cp' : v.v === 'ok' ? ' cg' : '') + '"><div class=n><b style="font-weight:600">' + esc(x.n) + star(x.n) + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</div><div class=ckb>' +
       btn('ok', 'y', ICO.ok, 'ครบ') + (R3 ? btn('part', 'p', ICO.part, 'ชุดไม่ครบ') + btn('bad', 'n', ICO.bad, 'ไม่ส่งมา') : btn('bad', 'n', ICO.bad, 'ไม่ครบ')) + '</div></div>';
-    if(v.v === 'part') h += '<div class=mis><b>มาแล้ว แต่ชิ้นข้างในขาดอะไร</b><input type=text list=allN data-ckm=miss data-i=' + i + ' value="' + esc(v.miss || '') + '" placeholder="เช่น Light cable"><input type=text class=q inputmode=numeric data-ckm=mq data-i=' + i + ' value="' + esc(v.mq || '') + '" placeholder="จำนวน"></div><div class="why p">' + WHY_P.map(w => '<button class="' + (v.why === w ? 'on' : '') + '" data-act=ckwhy data-i=' + i + ' data-v="' + esc(w) + '">' + esc(w) + '</button>').join('') + '</div>';
+    if(v.v === 'part') h += '<div class=mis><b>มาแล้ว แต่ชิ้นข้างในขาดอะไร</b><input type=text data-ac=allN data-ckm=miss data-i=' + i + ' value="' + esc(v.miss || '') + '" placeholder="เช่น Light cable"><input type=text class=q inputmode=numeric data-ckm=mq data-i=' + i + ' value="' + esc(v.mq || '') + '" placeholder="จำนวน"></div><div class="why p">' + WHY_P.map(w => '<button class="' + (v.why === w ? 'on' : '') + '" data-act=ckwhy data-i=' + i + ' data-v="' + esc(w) + '">' + esc(w) + '</button>').join('') + '</div>';
     else if(v.v === 'bad') h += (R3 ? '<div class=muted style="margin:-4px 0 4px;color:#c4466f;font-weight:700">ไม่ได้ส่งมาเพราะ</div>' : '') + '<div class=why>' + (R3 ? WHY_NS : WHY).map(w => '<button class="' + (v.why === w ? 'on' : '') + '" data-act=ckwhy data-i=' + i + ' data-v="' + esc(w) + '">' + esc(w) + '</button>').join('') + '</div>';
   });
   h += '<div class=card><label>ผู้' + PN[ph] + '</label>' + nameSelect('ckBy', ck.by, S.staff, 'เลือกชื่อ…') + '</div>';
@@ -1290,7 +1290,7 @@ function render(){
 
   if(foot) h += '<div class=foot>' + foot + '</div>';
   h += '<nav class=bnav>' + [['new','ทำใบยืม'],['today','งานวันนี้'],['stats','ภาพรวม'],['settings','ตั้งค่า']].map(v => '<button class="' + (tabOn === v[0] ? 'on' : '') + '" data-act=view data-v=' + v[0] + '>' + ICO[v[0]] + '<span>' + v[1] + '</span></button>').join('') + '</nav>';
-  A.innerHTML = h + lists(); hubMark();
+  A.innerHTML = h; hubMark();
 }
 
 /* ===== เตรียมเครื่องมือ / ค่าใช้จ่าย Extra / สมุดราคา ===== */
@@ -1359,10 +1359,10 @@ function prepView(){
     const btn = (k, cls, ic, lab) => '<button class="' + cls + (v.v === k ? ' on' : '') + '" data-fa=ppset data-i=' + i + ' data-v=' + k + ' aria-label="' + lab + '">' + ic + '<small>' + lab + '</small></button>';
     h += '<div class="ck' + (v.v === 'bad' ? ' cb' : v.v === 'part' ? ' cp' : v.v === 'ok' ? ' cg' : '') + '"><div class=n><b style="font-weight:600">' + esc(x.n) + star(x.n) + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</div><div class=ckb>' +
       btn('ok', 'y', ICO.ok, 'เตรียมแล้ว') + btn('part', 'p', ICO.part, 'ไม่ครบ') + btn('bad', 'n', ICO.bad, 'ยังไม่มี') + '</div></div>';
-    if(v.v === 'part') h += '<div class=mis><b>ขาดอะไร</b><input type=text list=allN data-ppm=miss data-i=' + i + ' value="' + esc(v.miss || '') + '" placeholder="เช่น Grasper 5 mm"><input type=text class=q inputmode=numeric data-ppm=mq data-i=' + i + ' value="' + esc(v.mq || '') + '" placeholder="จำนวน"></div>';
+    if(v.v === 'part') h += '<div class=mis><b>ขาดอะไร</b><input type=text data-ac=allN data-ppm=miss data-i=' + i + ' value="' + esc(v.miss || '') + '" placeholder="เช่น Grasper 5 mm"><input type=text class=q inputmode=numeric data-ppm=mq data-i=' + i + ' value="' + esc(v.mq || '') + '" placeholder="จำนวน"></div>';
     if(v.v === 'bad') h += '<div class=muted style="margin:-4px 0 4px;color:#c4466f;font-weight:700">ยังไม่มีเพราะ</div><div class=why>' + WHY_PR.map(w => '<button class="' + (v.why === w ? 'on' : '') + '" data-fa=ppwhy data-i=' + i + ' data-v="' + esc(w) + '">' + esc(w) + '</button>').join('') + '</div>';
     if(v.v === 'part' || v.v === 'bad'){
-      h += '<div class=mis style="background:#eaf6fa;border-color:#8acdd7"><b style="color:#16697a">ตามของ</b><input type=text list=allCo data-ppm=from data-i=' + i + ' value="' + esc(v.from != null ? v.from : x.from) + '" placeholder="ตามจาก รพ./บริษัท"><input type=date data-ppm=due data-i=' + i + ' value="' + esc(v.due || '') + '"></div>' +
+      h += '<div class=mis style="background:#eaf6fa;border-color:#8acdd7"><b style="color:#16697a">ตามของ</b><input type=text data-ac=allCo data-ppm=from data-i=' + i + ' value="' + esc(v.from != null ? v.from : x.from) + '" placeholder="ตามจาก รพ./บริษัท"><input type=date data-ppm=due data-i=' + i + ' value="' + esc(v.due || '') + '"></div>' +
         '<div style="margin:-2px 0 8px;display:flex;gap:8px;align-items:center"><button class="sm' + (v.got ? ' pri' : '') + '" data-fa=ppgot data-i=' + i + '>' + (v.got ? '✓ ได้รับแล้ว ' + esc(thShort(v.got)) : 'กดเมื่อได้รับของแล้ว') + '</button>' + (v.got && v.gotBy ? '<span class=nmc>' + esc(v.gotBy) + '</span>' : '') + '</div>';
     }
   });
@@ -1465,8 +1465,8 @@ function costView(){
     (T.wait ? '<div style="font-size:12.5px;color:#a1491f;font-weight:700">รอราคา ' + T.wait + ' รายการ</div>' : (T.n ? '<div style="font-size:12.5px;color:#2f6f7a;font-weight:700">ราคาครบทุกรายการ</div>' : '')) + '</div>';
     cs.rows.forEach((x, i) => {
     const p = num(x.p), has = p > 0, sub = (num(x.q) || 1) * p;
-    h += '<div class=card style="padding:12px;border-color:' + (has || !nm(x.n) ? '#f3d9e3' : '#ec8a62') + '"><div style="display:flex;gap:6px"><input type=text list=allN data-csf=n data-i=' + i + ' value="' + esc(x.n) + '" placeholder="ชื่อรายการ" style="flex:1;min-width:0">' + markBtn(x.n, i, 'cs') + '<button class="sm x" data-fa=csdel data-i=' + i + ' aria-label="ลบแถว">✕</button></div>' +
-      '<div style="display:flex;gap:6px;margin-top:6px"><input type=text list=allCo data-csf=co data-i=' + i + ' value="' + esc(x.co) + '" placeholder="บริษัท" style="flex:1.4"><input type=text inputmode=decimal data-csf=q data-i=' + i + ' value="' + esc(x.q) + '" placeholder="จำนวน" style="width:62px;text-align:center"><input type=text inputmode=decimal data-csf=p data-i=' + i + ' value="' + esc(x.p) + '" placeholder="ราคา" style="flex:1;text-align:right;background:#fff0f5;border-color:' + (has ? '#f4c7d7' : '#b02f5c') + ';font-weight:700"></div>' +
+    h += '<div class=card style="padding:12px;border-color:' + (has || !nm(x.n) ? '#f3d9e3' : '#ec8a62') + '"><div style="display:flex;gap:6px"><input type=text data-ac=allN data-csf=n data-i=' + i + ' value="' + esc(x.n) + '" placeholder="ชื่อรายการ" style="flex:1;min-width:0">' + markBtn(x.n, i, 'cs') + '<button class="sm x" data-fa=csdel data-i=' + i + ' aria-label="ลบแถว">✕</button></div>' +
+      '<div style="display:flex;gap:6px;margin-top:6px"><input type=text data-ac=allCo data-csf=co data-i=' + i + ' value="' + esc(x.co) + '" placeholder="บริษัท" style="flex:1.4"><input type=text inputmode=decimal data-csf=q data-i=' + i + ' value="' + esc(x.q) + '" placeholder="จำนวน" style="width:62px;text-align:center"><input type=text inputmode=decimal data-csf=p data-i=' + i + ' value="' + esc(x.p) + '" placeholder="ราคา" style="flex:1;text-align:right;background:#fff0f5;border-color:' + (has ? '#f4c7d7' : '#b02f5c') + ';font-weight:700"></div>' +
       '<div style="display:flex;justify-content:space-between;margin-top:6px;font-size:12.5px">' + (nm(x.n) ? (has ? '<span class="pill g">ราคาครบ' + (x.a === 2 ? ' · ชื่อใกล้เคียง โปรดตรวจ' : x.a ? ' · จากสมุดราคา' : '') + '</span><b>' + baht(sub) + ' บาท</b>' : '<span class="pill r">รอราคา</span><span></span>') : '<span></span><span></span>') + '</div></div>';
   });
   h += '<button data-fa=csadd style="width:100%;border:2px dashed #8acdd7;background:#eaf6fa;box-shadow:none;color:#16697a;font-weight:700;margin-bottom:10px">＋ เพิ่มรายการ Extra</button>';
@@ -1621,7 +1621,15 @@ const star = n => isMark(n) ? ' <b class=stm>*</b>' : '';
 const uniq = L => { const u = new Map(); L.forEach(v => { const t = nm(v); if(t && !u.has(t.toLowerCase())) u.set(t.toLowerCase(), t); }); return Array.from(u.values()).sort((a, b) => a.localeCompare(b)); };
 const itemNames = () => uniq([].concat((S.marks || []).map(x => x.n), (S.sheets || []).flatMap(x => (x.rows || []).map(r => r.n)), (S.records || []).flatMap(r => [].concat(r.ins || [], r.sup || []).map(x => x.n)), (S.prices || []).map(x => x.n), (S.items || []).map(x => x.n)));
 const coNames = () => uniq([].concat((S.prices || []).map(x => x.co), (S.records || []).flatMap(r => [].concat(r.ins || [], r.sup || []).map(x => x.from).concat(((r.cost || {}).rows || []).map(x => x.co)))));
-const lists = () => [['allN', itemNames()], ['allCo', coNames()], ['allOp', uniq((S.sheets || []).map(x => x.op).concat((S.cases || []).map(x => x.name)))]].map(p => '<datalist id=' + p[0] + '>' + p[1].map(v => '<option value="' + esc(v) + '">').join('') + '</datalist>').join('');
+/* แหล่งชื่อสำหรับช่องพิมพ์ (หน้าส่งเวรเรียกใช้ด้วย) */
+window.acKey = el => el.dataset.ac || '';
+window.acNames = key => {
+  if(key === 'allCo') return coNames().map(n => ({n}));
+  if(key === 'allOp') return uniq((S.sheets || []).map(x => x.op).concat((S.cases || []).map(x => x.name))).map(n => ({n}));
+  if(key === 'allDr') return uniq((S.doctors || []).concat((S.sheets || []).map(x => x.doctor))).map(n => ({n}));
+  const tag = {}; ['ins', 'sup'].forEach(t => catalog(t).forEach(x => tag[x.n.toLowerCase()] = t === 'ins' ? 'เครื่องมือ' : 'เวชภัณฑ์'));
+  return uniq(itemNames().concat(catalog('ins').map(x => x.n), catalog('sup').map(x => x.n))).map(n => ({n, tag: (isMark(n) ? '* ' : '') + (tag[n.toLowerCase()] || '')}));
+};
 const lastQty = n => { const q = nm(n).toLowerCase(); for(const x of (S.sheets || []).slice().sort((a, b) => String(b.at).localeCompare(String(a.at)))){ const r = (x.rows || []).find(r => nm(r.n).toLowerCase() === q && nm(r.q)); if(r) return r.q; } return ''; };
 const markBtn = (n, i, where) => '<button class="sm mk' + (isMark(n) ? ' on' : '') + '" data-mk=' + where + ' data-i=' + i + ' aria-label="ต้องส่งบริษัทอื่น">*</button>';
 ACT.setMark = async b => { const id = nm(b.n).toLowerCase(); if(b.on) await upsertRows([{kind: 'mark', id, data: {n: nm(b.n)}}]); else await delRow('mark', id); };
@@ -1666,11 +1674,11 @@ function grabSh(){
 }
 function sheetView(){
   let h = '<button class="sm back" data-fa=tocost>← กลับ</button><div class=bigt><span class=hl>ใบค่าใช้จ่ายผ่าตัด</span></div>';
-  h += '<div class=card style="margin-top:8px"><label>Operation</label><input type=text id=shOp list=allOp value="' + esc(sh.op) + '"><label>Surgeon</label><input type=text id=shDr list=shdl value="' + esc(sh.doctor) + '"><datalist id=shdl>' + (S.doctors || []).map(d => '<option value="' + esc(d) + '">').join('') + '</datalist><label>Glove แพทย์</label><input type=text id=shGl value="' + esc(sh.glove) + '" placeholder="เช่น 6.5"></div>';
+  h += '<div class=card style="margin-top:8px"><label>Operation</label><input type=text id=shOp data-ac=allOp value="' + esc(sh.op) + '"><label>Surgeon</label><input type=text id=shDr data-ac=allDr value="' + esc(sh.doctor) + '"><datalist id=shdl>' + (S.doctors || []).map(d => '<option value="' + esc(d) + '">').join('') + '</datalist><label>Glove แพทย์</label><input type=text id=shGl value="' + esc(sh.glove) + '" placeholder="เช่น 6.5"></div>';
   SG.forEach(g => {
     h += '<div class=cat>' + g[1] + '</div>';
     sh.rows.forEach((r, i) => { if(r.g !== g[0]) return;
-      h += '<div style="display:flex;gap:6px;margin-bottom:6px;align-items:center"><input type=text list=allN data-shf=n data-i=' + i + ' value="' + esc(r.n) + '" placeholder="ชื่อรายการ" style="flex:1;min-width:0"><input type=text data-shf=q data-i=' + i + ' value="' + esc(r.q) + '" placeholder="เตรียม" style="width:64px;text-align:center">' +
+      h += '<div style="display:flex;gap:6px;margin-bottom:6px;align-items:center"><input type=text data-ac=allN data-shf=n data-i=' + i + ' value="' + esc(r.n) + '" placeholder="ชื่อรายการ" style="flex:1;min-width:0"><input type=text data-shf=q data-i=' + i + ' value="' + esc(r.q) + '" placeholder="เตรียม" style="width:64px;text-align:center">' +
         (g[0] !== 'fee' ? markBtn(r.n, i, 'sh') : '') + (g[0] === 'inst' ? '<button class="sm' + (r.qr ? ' pri' : '') + '" data-sa=qr data-i=' + i + '>' + (r.qr ? 'QR ✓' : 'QR') + '</button>' : '') + '<button class="sm x" data-sa=del data-i=' + i + ' aria-label="ลบแถว">✕</button></div>'; });
     h += '<button class=sm data-sa=add data-g=' + g[0] + ' style="margin-bottom:8px">＋ เพิ่มใน ' + g[1] + '</button>';
   });
@@ -1980,7 +1988,7 @@ function drawModal(){
     '<label>ชื่อรายการ</label><input type=text id=mN value="' + esc(mdl.n) + '" placeholder="' + (sup ? 'พิมพ์ค้นหา เช่น Vicryl' : 'พิมพ์ค้นหา เช่น Set General') + '" autocomplete=off><div id=mSug class=sugs>' + sugHtml(mdl.key, mdl.n) + '</div>' +
     (sup ? '<label>จำนวน</label><input type=text id=mQ value="' + esc(mdl.q) + '" placeholder="เช่น 2">' : '') +
     '<label>' + (mdl.tg === 'c' ? 'ค่าเริ่มต้นของเคสนี้' : 'สถานะ') + '</label><div class=seg><button class="or' + (mdl.s === 'O' ? ' on' : '') + '" data-m=state data-v=O>มีใน OR</button><button class="bw' + (mdl.s === 'B' ? ' on' : '') + '" data-m=state data-v=B>' + (mdl.tg === 'c' ? 'ยังไม่ระบุ' : 'ยืมนอก รพ.') + '</button></div>' +
-    (mdl.s === 'B' && mdl.tg !== 'c' ? '<label>ยืมจากที่ไหน (รพ./บริษัท)</label><input type=text list=allCo id=mF value="' + esc(mdl.from) + '" placeholder="เช่น รพ.วชิระ / บริษัท…">' : '') +
+    (mdl.s === 'B' && mdl.tg !== 'c' ? '<label>ยืมจากที่ไหน (รพ./บริษัท)</label><input type=text data-ac=allCo id=mF value="' + esc(mdl.from) + '" placeholder="เช่น รพ.วชิระ / บริษัท…">' : '') +
     '<div class=mact><button data-m=close>ปิด</button><button class=pri data-m=again>เพิ่มแล้วเพิ่มอีก</button><button class=pri data-m=done>เพิ่มและปิด</button></div></div>';
 }
 function mdlRead(){ const g = id => { const e = $('#' + id); return e ? e.value : null; }; const n = g('mN'), q = g('mQ'), f = g('mF'); if(n !== null) mdl.n = n; if(q !== null) mdl.q = q; if(f !== null) mdl.from = f; }
@@ -2243,7 +2251,7 @@ function itemsView(){
     if(q && (x.n + ' ' + (x.code || '')).toLowerCase().indexOf(q) < 0) return; n++;
     h += '<div class=row><div class=nmrow><input type=text class=nmin value="' + esc(x.n) + '" data-in=iname data-i=' + i + '><button class="sm' + (x.or ? ' on' : '') + '" data-act=ior data-i=' + i + '>' + (x.or ? 'มีใน OR ✓' : 'ต้องยืม') + '</button><button class="sm x' + (itemDel === x.id ? ' danger' : '') + '" data-act=idel data-i=' + i + '>' + (itemDel === x.id ? 'ยืนยันลบ' : 'ลบ') + '</button></div>' +
       '<div class=imeta>' + [x.code ? 'รหัส ' + esc(x.code) : '', x.grp ? esc(x.grp) : '', x.stock ? 'stock ' + esc(x.stock) : ''].filter(Boolean).join(' · ') + '</div>' +
-      (x.or ? '' : '<input type=text list=allCo class=from placeholder="ยืมจากที่ไหน (ค่าเริ่มต้น)" value="' + esc(x.from) + '" data-in=ifrom data-i=' + i + '>') + '</div>';
+      (x.or ? '' : '<input type=text data-ac=allCo class=from placeholder="ยืมจากที่ไหน (ค่าเริ่มต้น)" value="' + esc(x.from) + '" data-in=ifrom data-i=' + i + '>') + '</div>';
   });
   if(!n) h += '<div class=muted>ไม่พบรายการ</div>';
   return h;
@@ -2301,7 +2309,7 @@ function drawCatAdd(){
     '<label>ชื่อ</label><input type=text id=cN value="' + esc(cmod.n) + '" placeholder="' + (cmod.t === 'ins' ? 'เช่น Set General' : 'เช่น Vicryl 2-0') + '" autocomplete=off>' +
     '<div class=nmrow style="margin-top:6px"><input type=text id=cC value="' + esc(cmod.code) + '" placeholder="รหัส (ถ้ามี)"><input type=text id=cS value="' + esc(cmod.stock) + '" placeholder="Stock (ถ้ามี)" style="max-width:150px"></div>' +
     '<label>สถานะเริ่มต้น</label><div class=seg><button class="or' + (cmod.or ? ' on' : '') + '" data-cm=or data-v=1>มีใน OR</button><button class="bw' + (!cmod.or ? ' on' : '') + '" data-cm=or data-v=0>ต้องยืม</button></div>' +
-    (!cmod.or ? '<input type=text list=allCo class=from id=cF value="' + esc(cmod.from) + '" placeholder="ยืมจากที่ไหน (ถ้ารู้)" style="margin-top:6px">' : '') +
+    (!cmod.or ? '<input type=text data-ac=allCo class=from id=cF value="' + esc(cmod.from) + '" placeholder="ยืมจากที่ไหน (ถ้ารู้)" style="margin-top:6px">' : '') +
     '<div class=mact><button data-cm=close>ปิด</button><button class=pri data-cm=save>บันทึกเข้าคลัง</button></div></div>';
 }
 function cmRead(){ const g = id => { const e = $('#' + id); return e ? e.value : null; }; [['cN','n'],['cC','code'],['cS','stock'],['cF','from']].forEach(p => { const v = g(p[0]); if(v !== null) cmod[p[1]] = v; }); }
@@ -2324,6 +2332,47 @@ document.addEventListener('click', e => {
 applyHub();
 render();
 refresh(true);
+</script>
+<script>
+/* ===== พิมพ์แล้วเด้งชื่อให้แตะเลือก (แบบเดียวกับหน้ายืมเครื่องมือ) ===== */
+(function(){
+const css = document.createElement('style');
+css.textContent = '.acbox{margin:2px 0 8px}.acbox button{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;margin:4px 0;min-height:42px;padding:6px 12px;border:1px solid #e8d6cf;border-radius:12px;background:#f1efe8;color:inherit;font:inherit;box-shadow:none}.acbox small{color:#3a97a6;font-size:13px;white-space:nowrap}';
+document.head.appendChild(css);
+let box = null, cur = null;
+const hide = () => { if(box) box.remove(); box = null; cur = null; };
+const token = el => { const end = el.tagName === 'TEXTAREA' ? el.selectionStart : el.value.length; const head = el.value.slice(0, end); const start = el.tagName === 'TEXTAREA' ? Math.max(head.lastIndexOf('\n'), head.lastIndexOf(',')) + 1 : 0; const raw = head.slice(start); return {start: start + raw.length - raw.trimStart().length, end, q: raw.trim().toLowerCase()}; };
+function show(el){
+  const key = window.acKey(el); if(!key) return;
+  const q = token(el).q;
+  const L = q ? window.acNames(key).filter(x => x.n.toLowerCase().indexOf(q) >= 0 && x.n.toLowerCase() !== q).sort((a, b) => (b.n.toLowerCase().indexOf(q) === 0) - (a.n.toLowerCase().indexOf(q) === 0)).slice(0, 6) : [];
+  if(!L.length){ hide(); return; }
+  if(cur !== el || !box || !box.isConnected){
+    hide(); cur = el; box = document.createElement('div'); box.className = 'acbox';
+    const p = el.parentElement, host = getComputedStyle(p).display === 'flex' && getComputedStyle(p).flexDirection === 'row' ? p : el;
+    host.insertAdjacentElement('afterend', box);
+  }
+  box.innerHTML = '';
+  L.forEach(x => { const b = document.createElement('button'); b.type = 'button'; b.dataset.acv = x.n; b.textContent = x.n; if(x.tag){ const s = document.createElement('small'); s.textContent = x.tag; b.appendChild(s); } box.appendChild(b); });
+  /* เลื่อนขึ้นให้รายชื่อพ้นแถบปุ่มด้านล่าง/คีย์บอร์ด */
+  const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+  const over = box.getBoundingClientRect().bottom - (vh - 160), head = document.querySelector('header');
+  const top = head && /sticky|fixed/.test(getComputedStyle(head).position) ? Math.max(0, head.getBoundingClientRect().bottom) : 60;
+  const room = el.getBoundingClientRect().top - top - 8;
+  if(over > 0 && room > 0) window.scrollBy(0, Math.min(over, room));
+}
+function pick(v){
+  const el = cur; if(!el || !el.isConnected) return hide();
+  const t = token(el); el.value = el.value.slice(0, t.start) + v + el.value.slice(t.end);
+  const at = t.start + v.length; hide();
+  el.dispatchEvent(new Event('input', {bubbles: true}));
+  el.dispatchEvent(new Event('change', {bubbles: true}));
+  if(el.isConnected){ el.focus(); try{ el.setSelectionRange(at, at); }catch(e){} }
+}
+document.addEventListener('pointerdown', e => { const b = e.target.closest('[data-acv]'); if(b){ e.preventDefault(); pick(b.dataset.acv); } }, true);
+document.addEventListener('input', e => { if(e.isTrusted && e.target.matches('input,textarea')) show(e.target); });
+document.addEventListener('focusout', e => { const el = e.target; setTimeout(() => { if(cur === el && document.activeElement !== el) hide(); }, 250); });
+})();
 </script>
 <script>showCover(!location.hash); window.addEventListener('popstate', () => showCover(!location.hash));</script>
 </body>

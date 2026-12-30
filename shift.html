@@ -417,5 +417,70 @@ db.doc('config/guides').onSnapshot(s=>{D.guides=s.exists?(s.data().items||[]):[]
 subShift();setTimeout(()=>{if(window.__swLocal&&window.__swLocal())$('#st').textContent='โหมดเครื่องเดียว'},300)}).catch(fail)}
 (hot&&hot.ready)?hot.ready(start):start(hot&&hot.data||{});
 </script>
+<script>
+/* แหล่งชื่อสำหรับช่องพิมพ์: คลังจากแอปหลัก + ที่เคยบันทึกในใบส่งเวร */
+(function(){
+let extra = [];
+const par = () => { try{ return window.parent !== window && typeof window.parent.acNames === 'function' ? window.parent : null }catch(e){ return null } };
+if(!par()) try{
+  const g = k => localStorage.getItem(k) || ''; const api = g('or_url'), key = g('or_dbkey');
+  const use = rows => extra = rows.filter(r => ['item', 'price', 'sheet', 'mark'].includes(r.kind)).flatMap(r => r.kind === 'sheet' ? (r.data.rows || []).map(x => x.n) : [r.data.n]);
+  if(api && key){ const h = {apikey: key}; if(key.indexOf('eyJ') === 0) h.Authorization = 'Bearer ' + key; fetch(api.replace(/^(https?:\/\/[^\/\s]+).*$/, '$1') + '/rest/v1/or_store?select=kind,data&kind=in.(item,price,sheet,mark)&limit=5000', {headers: h}).then(r => r.ok ? r.json() : []).then(use).catch(() => {}); }
+  else use(JSON.parse(g('or_local_v1') || '[]'));
+}catch(e){}
+window.acKey = el => { const f = el.dataset.f || ''; return /^stock\..*D$|^cs\.(tasks\..*|other)\.d$|^co\.detail$/.test(f) ? 'allN' : f === 'cs.name' ? 'allOp' : f === 'cs.doc' ? 'allDr' : f === 'co.company' ? 'allCo' : ''; };
+window.acNames = key => {
+  const own = []; const lines = v => String(v || '').split(/[\n,]/).forEach(x => own.push(x));
+  if(key === 'allN'){ (D.stock || []).forEach(x => { lines(x.needD); lines(x.backD); lines(x.detail); }); (D.cases || []).forEach(c => { Object.values(c.tasks || {}).forEach(t => lines(t.d)); lines((c.other || {}).d); }); (D.company || []).forEach(x => lines(x.detail)); }
+  else if(key === 'allOp') (D.cases || []).forEach(c => own.push(c.name));
+  else if(key === 'allDr') (D.cases || []).forEach(c => own.push(c.doc));
+  else (D.company || []).forEach(c => own.push(c.company));
+  const P = par(); const base = P ? P.acNames(key) : (key === 'allN' ? extra.map(n => ({n})) : []);
+  const u = new Map(); base.concat(own.map(n => ({n}))).forEach(x => { const n = String(x.n || '').trim(); if(n && n.length < 80 && !u.has(n.toLowerCase())) u.set(n.toLowerCase(), {n, tag: x.tag}); });
+  return Array.from(u.values());
+};
+})();
+</script>
+<script>
+/* ===== พิมพ์แล้วเด้งชื่อให้แตะเลือก (แบบเดียวกับหน้ายืมเครื่องมือ) ===== */
+(function(){
+const css = document.createElement('style');
+css.textContent = '.acbox{margin:2px 0 8px}.acbox button{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;margin:4px 0;min-height:42px;padding:6px 12px;border:1px solid #e8d6cf;border-radius:12px;background:#f1efe8;color:inherit;font:inherit;box-shadow:none}.acbox small{color:#3a97a6;font-size:13px;white-space:nowrap}';
+document.head.appendChild(css);
+let box = null, cur = null;
+const hide = () => { if(box) box.remove(); box = null; cur = null; };
+const token = el => { const end = el.tagName === 'TEXTAREA' ? el.selectionStart : el.value.length; const head = el.value.slice(0, end); const start = el.tagName === 'TEXTAREA' ? Math.max(head.lastIndexOf('\n'), head.lastIndexOf(',')) + 1 : 0; const raw = head.slice(start); return {start: start + raw.length - raw.trimStart().length, end, q: raw.trim().toLowerCase()}; };
+function show(el){
+  const key = window.acKey(el); if(!key) return;
+  const q = token(el).q;
+  const L = q ? window.acNames(key).filter(x => x.n.toLowerCase().indexOf(q) >= 0 && x.n.toLowerCase() !== q).sort((a, b) => (b.n.toLowerCase().indexOf(q) === 0) - (a.n.toLowerCase().indexOf(q) === 0)).slice(0, 6) : [];
+  if(!L.length){ hide(); return; }
+  if(cur !== el || !box || !box.isConnected){
+    hide(); cur = el; box = document.createElement('div'); box.className = 'acbox';
+    const p = el.parentElement, host = getComputedStyle(p).display === 'flex' && getComputedStyle(p).flexDirection === 'row' ? p : el;
+    host.insertAdjacentElement('afterend', box);
+  }
+  box.innerHTML = '';
+  L.forEach(x => { const b = document.createElement('button'); b.type = 'button'; b.dataset.acv = x.n; b.textContent = x.n; if(x.tag){ const s = document.createElement('small'); s.textContent = x.tag; b.appendChild(s); } box.appendChild(b); });
+  /* เลื่อนขึ้นให้รายชื่อพ้นแถบปุ่มด้านล่าง/คีย์บอร์ด */
+  const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+  const over = box.getBoundingClientRect().bottom - (vh - 160), head = document.querySelector('header');
+  const top = head && /sticky|fixed/.test(getComputedStyle(head).position) ? Math.max(0, head.getBoundingClientRect().bottom) : 60;
+  const room = el.getBoundingClientRect().top - top - 8;
+  if(over > 0 && room > 0) window.scrollBy(0, Math.min(over, room));
+}
+function pick(v){
+  const el = cur; if(!el || !el.isConnected) return hide();
+  const t = token(el); el.value = el.value.slice(0, t.start) + v + el.value.slice(t.end);
+  const at = t.start + v.length; hide();
+  el.dispatchEvent(new Event('input', {bubbles: true}));
+  el.dispatchEvent(new Event('change', {bubbles: true}));
+  if(el.isConnected){ el.focus(); try{ el.setSelectionRange(at, at); }catch(e){} }
+}
+document.addEventListener('pointerdown', e => { const b = e.target.closest('[data-acv]'); if(b){ e.preventDefault(); pick(b.dataset.acv); } }, true);
+document.addEventListener('input', e => { if(e.isTrusted && e.target.matches('input,textarea')) show(e.target); });
+document.addEventListener('focusout', e => { const el = e.target; setTimeout(() => { if(cur === el && document.activeElement !== el) hide(); }, 250); });
+})();
+</script>
 </body>
 </html>
