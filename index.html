@@ -319,6 +319,12 @@ body.cover #cover{display:block}body.cover{overflow:hidden}
 .cpg th,#print .cpg th{background:#e3f1f4;font-size:8pt;padding:0 .5mm}.cpg td.c{text-align:center}.cpg td.r{text-align:right}.cpg td.b{font-weight:700}.cpg small{font-size:7pt;color:#666}
 @media print{#print .cpg{width:210mm;box-sizing:border-box;padding:8mm}}
 .cpg .cg{display:grid;grid-template-columns:1fr 1fr;gap:3mm}.cpg table.ex{margin-top:1mm}
+
+.cpg.sht .cg{align-items:start}
+.cpg.sht th,.cpg.sht td,#print .cpg.sht th,#print .cpg.sht td{height:var(--rh);font-size:var(--fs);padding:0 1.5mm;line-height:1.15}
+.cpg.sht tr.g td{text-align:center;background:#f3f7f8}
+.cpg.sht tr.in td{height:calc(var(--rh) * 2)}.cpg.sht td img{float:right;height:calc(var(--rh) * 2 - 1mm);width:auto}
+.cpg.sht .cl{line-height:1.6}
 </style>
 </head>
 <body>
@@ -333,7 +339,7 @@ body.cover #cover{display:block}body.cover{overflow:hidden}
 <linearGradient id="gBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B9DCF0"/><stop offset=".55" stop-color="#e3f5e9"/><stop offset="1" stop-color="#fbd3e0"/></linearGradient>
 <filter id="fSh" x="-25%" y="-20%" width="150%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="2" flood-color="#8a6248" flood-opacity=".3"/></filter>
 <linearGradient id="gCoral" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbd0c4"/><stop offset="1" stop-color="#ee9783"/></linearGradient></defs></svg>
-<div id="cover"><div class="cv"><img src="icons/icon-192.png" alt=""><h1>OR Hub</h1><p>วันนี้จะทำอะไรดีคะ</p><button type="button" data-hub="borrow"><i style="background:#e1f0f9">🧰</i><span><strong>ยืมของ</strong><small>บันทึกและเช็กใบยืมเครื่องมือ</small></span><em>›</em></button><button type="button" data-hub="borrow" data-go="preplist"><i style="background:#d3eef2">🔧</i><span><strong>เตรียมเครื่องมือ</strong><small>ติ๊กเตรียม · ขาดอะไร · ตามของ</small></span><em>›</em></button><button type="button" data-hub="borrow" data-go="costlist"><i style="background:#ffe3ee">฿</i><span><strong>ค่าใช้จ่าย Extra</strong><small>คีย์ราคา · สมุดราคา · ปริ้น A4</small></span><em>›</em></button><button type="button" data-hub="shift"><i style="background:#e3f5e9">📋</i><span><strong>ส่งเวร</strong><small>ส่งต่องานระหว่างเวร</small></span><em>›</em></button><button type="button" data-hub="fund"><i style="background:#fde0ea">🐷</i><span><strong>กองกลาง</strong><small>เงินแผนก ใครจ่ายแล้ว</small></span><em>›</em></button></div></div>
+<div id="cover"><div class="cv"><img src="icons/icon-192.png" alt=""><h1>OR Hub</h1><p>วันนี้จะทำอะไรดีคะ</p><button type="button" data-hub="borrow"><i style="background:#e1f0f9">🧰</i><span><strong>ยืมเครื่องมือผ่าตัด</strong><small>บันทึกและเช็กใบยืมเครื่องมือ</small></span><em>›</em></button><button type="button" data-hub="borrow" data-go="preplist"><i style="background:#d3eef2">🔧</i><span><strong>เตรียมเครื่องมือผ่าตัด</strong><small>ติ๊กเตรียม · ขาดอะไร · ตามของ</small></span><em>›</em></button><button type="button" data-hub="borrow" data-go="costlist"><i style="background:#ffe3ee">฿</i><span><strong>ค่าใช้จ่ายเวชภัณฑ์</strong><small>คีย์ราคา · สมุดราคา · ปริ้น A4</small></span><em>›</em></button><button type="button" data-hub="shift"><i style="background:#e3f5e9">📋</i><span><strong>ใบส่งเวร</strong><small>ส่งต่องานระหว่างเวร</small></span><em>›</em></button><button type="button" data-hub="fund"><i style="background:#fde0ea">🐷</i><span><strong>เงินกองกลางแผนก</strong><small>เงินแผนก ใครจ่ายแล้ว</small></span><em>›</em></button></div></div>
 <div id="hubbar"><b data-cover title="กลับหน้าปก" role="button" tabindex="0">⌂</b><div class="hs"><button data-hub="borrow">ยืมของ</button><button data-hub="borrow" data-go="preplist">เตรียม</button><button data-hub="borrow" data-go="costlist">ค่าใช้จ่าย</button><button data-hub="shift">ส่งเวร</button><button data-hub="fund">กองกลาง</button></div></div>
 <div id="swhost"></div>
 <div id="fdhost"></div>
@@ -377,10 +383,10 @@ document.addEventListener('click', e => {
   if(e.target.closest('[data-cover]')){ history.pushState(null, '', location.pathname); showCover(true); return; }
   const b = e.target.closest('[data-hub]'); if(!b) return;
   showCover(false); hub = b.dataset.hub; applyHub();
-  if(hub !== 'borrow') history.replaceState(null, '', location.pathname + '#' + hub); else { if(b.dataset.go) view = b.dataset.go; else if(['preplist','prep','costlist','cost','prices'].indexOf(view) >= 0) view = 'today'; location.hash = '#' + view; render(); }
+  if(hub !== 'borrow') history.replaceState(null, '', location.pathname + '#' + hub); else { if(b.dataset.go) view = b.dataset.go; else if(['preplist','prep','costlist','cost','prices','sheet'].indexOf(view) >= 0) view = 'today'; location.hash = '#' + view; render(); }
   window.scrollTo(0, 0);
 });
-const VIEWMAP = {'#new':'new','#today':'today','#check':'check','#checkdone':'checkdone','#stats':'stats','#printer':'printer','#head':'head','#saved':'saved','#items':'items','#settings':'settings','#cases':'cases','#people':'people','#help':'help','#backup':'backup','#preplist':'preplist','#prep':'prep','#costlist':'costlist','#cost':'cost','#prices':'prices'};
+const VIEWMAP = {'#new':'new','#today':'today','#check':'check','#checkdone':'checkdone','#stats':'stats','#printer':'printer','#head':'head','#saved':'saved','#items':'items','#settings':'settings','#cases':'cases','#people':'people','#help':'help','#backup':'backup','#preplist':'preplist','#prep':'prep','#costlist':'costlist','#cost':'cost','#prices':'prices','#sheet':'sheet'};
 let view = VIEWMAP[location.hash] || 'today';
 let caseOpen = false, catSel = '', caseQ = '', step = 1, draft = null, editCase = null, delPending = '', justSaved = false, filt = {q:'', borrow:'all'};
 const keep = {doctor:'', date:'', by:''};
@@ -457,7 +463,7 @@ async function loadAll(){
     recs = all.filter(r => r.kind === 'record').sort((a, b) => (b.updated_at > a.updated_at ? 1 : -1)).slice(0, 300).map(r => ({data: r.data}));
   }
   const ver = await verP;
-  const d = {cases: [], doctors: [], staff: [], templates: {}, items: [], prices: [], records: recs.map(r => r.data), serverTime: nowTh(), version: ver};
+  const d = {cases: [], doctors: [], staff: [], templates: {}, items: [], prices: [], sheets: [], records: recs.map(r => r.data), serverTime: nowTh(), version: ver};
   const dr = [], sr = [];
   base.forEach(r => {
     if(r.kind === 'case') d.cases.push(Object.assign({}, r.data, {_t: Date.parse(r.updated_at) || 0}));
@@ -466,6 +472,7 @@ async function loadAll(){
     else if(r.kind === 'template') d.templates[r.id] = r.data;
     else if(r.kind === 'item') d.items.push(r.data);
     else if(r.kind === 'price') d.prices.push(r.data);
+    else if(r.kind === 'sheet') d.sheets.push(r.data);
     else if(r.kind === 'setting' && r.id === 'head') d.head = r.data;
   });
   d.cases.sort((a, b) => caseOrder(a) - caseOrder(b)); d.cases.forEach(c => delete c._t);
@@ -555,7 +562,7 @@ async function api(action, payload){
 }
 function applyData(d){
   try{ document.documentElement.dataset.font = (d.head && d.head.fontV === 2 && d.head.font) || 'anuphan'; }catch(e){}
-  S = {cases: d.cases || [], doctors: d.doctors || [], staff: d.staff || [], templates: d.templates || {}, items: d.items || [], prices: d.prices || [], records: d.records || [], head: d.head || null};
+  S = {cases: d.cases || [], doctors: d.doctors || [], staff: d.staff || [], templates: d.templates || {}, items: d.items || [], prices: d.prices || [], sheets: d.sheets || [], records: d.records || [], head: d.head || null};
   loaded = true; lastSync = d.serverTime || ''; serverVersion = d.version || '';
   autoUpdate();
 }
@@ -1074,7 +1081,7 @@ function backupBook(rk){
   /* แท็บตั้งค่า + ข้อมูลกู้คืน (ซ่อน) */
   const hd = Object.assign({}, S.head || {}); delete hd.logo;
   const set = [['ค่า', 'ข้อมูล'], ['ไฟล์', 'สำรองจากแอปใบเช็กลิสต์ยืมของ ห้องผ่าตัด'], ['สร้างเมื่อ', nowTh()], ['ช่วงข้อมูล', P ? P.label : 'ทั้งหมด'], ['อีเมลหัวหน้า', hd.mail || ''], ['ชื่อหน่วยงาน', hd.org || ''], ['ตัวอักษร', hd.font || ''], ['หมายเหตุ', 'ไม่เก็บรหัสหรือคีย์ของระบบ · แท็บ "กู้คืน" ซ่อนไว้สำหรับนำเข้ากลับ ห้ามแก้']];
-  const json = JSON.stringify({app: 'or-checklist', v: 2, at: nowTh(), range: rk, cases: S.cases, doctors: S.doctors, staff: S.staff, templates: S.templates, items: S.items || [], prices: S.prices || [], head: S.head || null, records: R});
+  const json = JSON.stringify({app: 'or-checklist', v: 2, at: nowTh(), range: rk, cases: S.cases, doctors: S.doctors, staff: S.staff, templates: S.templates, items: S.items || [], prices: S.prices || [], sheets: S.sheets || [], head: S.head || null, records: R});
   const rec = []; for(let i = 0; i < json.length; i += 30000) rec.push([json.slice(i, i + 30000)]);
   return buildXlsx([
     {name: 'สรุป', rows: sum, cols: [24, 9, 15, 16, 10, 10, 11, 10, 22]},
@@ -1152,8 +1159,8 @@ function render(){
   if(!loaded){ A.innerHTML = h + '<div class=card>กำลังโหลดข้อมูล…</div>'; return; }
   let foot = '';
   if((view === 'check' || view === 'checkdone') && !ck) view = 'saved';
-  if(view === 'prep' && !pp) view = 'preplist'; if(view === 'cost' && !cs) view = 'costlist';
-  if(['preplist','prep','costlist','cost','prices'].indexOf(view) >= 0){ const o = view === 'preplist' ? prepListView() : view === 'prep' ? prepView() : view === 'costlist' ? costListView() : view === 'cost' ? costView() : pbView(); h += o.h; foot = o.foot; }
+  if(view === 'prep' && !pp) view = 'preplist'; if(view === 'cost' && !cs) view = 'costlist'; if(view === 'sheet' && !sh) view = 'costlist';
+  if(['preplist','prep','costlist','cost','prices','sheet'].indexOf(view) >= 0){ const o = view === 'sheet' ? sheetView() : view === 'preplist' ? prepListView() : view === 'prep' ? prepView() : view === 'costlist' ? costListView() : view === 'cost' ? costView() : pbView(); h += o.h; foot = o.foot; }
   if(CKV.indexOf(view) >= 0){ const o = view === 'check' ? ckView() : view === 'checkdone' ? ckDoneView() : view === 'today' ? todayView() : statsView(); h += o.h; foot = o.foot; }
 
   if(view === 'settings'){
@@ -1288,7 +1295,7 @@ let pp = null, cs = null, pbQ = '', pbEdit = null, showCostK = LS.get('orShowCos
 const nm = v => String(v == null ? '' : v).replace(/\s+/g, ' ').trim();
 const num = v => { const n = parseFloat(String(v == null ? '' : v).replace(/,/g, '')); return isNaN(n) ? 0 : n; };
 const baht = n => (Math.round(n * 100) / 100).toLocaleString('en-US', {maximumFractionDigits: 2});
-const fgrp = v => v === 'prep' || v === 'preplist' ? 'preplist' : (v === 'cost' || v === 'costlist' || v === 'prices') ? 'costlist' : 'borrow';
+const fgrp = v => v === 'prep' || v === 'preplist' ? 'preplist' : (v === 'cost' || v === 'costlist' || v === 'prices' || v === 'sheet') ? 'costlist' : 'borrow';
 function hubMark(){
   document.querySelectorAll('#hubbar [data-hub=borrow]').forEach(b => b.classList.toggle('on', hub === 'borrow' && fgrp(view) === (b.dataset.go || 'borrow')));
 }
@@ -1319,7 +1326,7 @@ function prepPill(r){
   return (s.wait ? '<span class="pill r">รอของ ' + s.wait + '</span>' : '<span class="pill g">เตรียมครบ</span>');
 }
 function prepListView(){
-  let h = '<div class=bigt><span class=hl>เตรียมเครื่องมือ</span></div><div class=muted style="font-size:13px;margin:2px 0 10px">เลือกเคส → ติ๊กว่าเตรียมแล้วหรือขาดอะไร · ของที่ต้องรอจะขึ้นให้ตามต่อ</div>';
+  let h = '<div class=bigt><span class=hl>เตรียมเครื่องมือผ่าตัด</span></div><div class=muted style="font-size:13px;margin:2px 0 10px">เลือกเคส → ติ๊กว่าเตรียมแล้วหรือขาดอะไร · ของที่ต้องรอจะขึ้นให้ตามต่อ</div>';
   const L = S.records.slice().sort((a, b) => (b.date || '').localeCompare(a.date || '') || String(b.savedAt).localeCompare(String(a.savedAt))).slice(0, 40);
   if(!L.length) h += '<div class=card>ยังไม่มีใบ — ทำใบยืมของก่อน แล้วกลับมาเตรียมเครื่องมือ</div>';
   L.forEach(r => { const s = prepSum(r);
@@ -1333,7 +1340,7 @@ function prepView(){
   const L = prepItems(r), m = pp.m, T = L.length;
   let ok = 0, part = 0, bad = 0; L.forEach(x => { const v = m[x.k]; if(!v) return; if(v.v === 'ok') ok++; else if(v.v === 'part') part++; else bad++; });
   const dec = ok + part + bad, wait = L.filter(x => m[x.k] && m[x.k].v !== 'ok' && !m[x.k].got).length;
-  let h = '<div class=bigt><span class=hl>เตรียมเครื่องมือ</span></div><div class=muted style="font-size:13px;margin:2px 0 10px"><b style="color:#3b2a20;font-size:15px">' + esc(r.caseName) + '</b>' + (r.doctor ? ' · ' + esc(r.doctor) : '') + ' · ผ่าตัด ' + esc(thDate(r.date)) + '</div>';
+  let h = '<div class=bigt><span class=hl>เตรียมเครื่องมือผ่าตัด</span></div><div class=muted style="font-size:13px;margin:2px 0 10px"><b style="color:#3b2a20;font-size:15px">' + esc(r.caseName) + '</b>' + (r.doctor ? ' · ' + esc(r.doctor) : '') + ' · ผ่าตัด ' + esc(thDate(r.date)) + '</div>';
   h += '<div class=dk><div class=bd><b>' + dec + '</b>จาก ' + T + '</div><div style="flex:1"><div class=tm><b>ตัดสินแล้ว ' + dec + ' รายการ</b><span>' + pct(dec, T) + '%</span></div><div class=prog style="margin:8px 0;display:flex"><i style="width:' + pct(ok, T) + '%"></i><i style="width:' + pct(part, T) + '%"></i><i style="width:' + pct(bad, T) + '%"></i></div><div style="font-size:12px">เตรียมแล้ว ' + ok + ' · <span style="color:#b8532f">ไม่ครบ ' + part + '</span> · <span style="color:#c4466f">ยังไม่มี ' + bad + '</span> · <b>รอของ ' + wait + '</b></div></div></div>';
   if(dec < T) h += '<button data-fa=ppall style="width:100%;margin:2px 0 6px;border:2px dashed #ffc0da;background:#fff7fa;box-shadow:none;font-weight:700;color:#a3486a">ติ๊ก "เตรียมแล้ว" ที่เหลือทั้งหมด</button>';
   let lastT = '';
@@ -1375,7 +1382,7 @@ function parseBulk(txt){
 }
 function pbView(){
   const q = pbQ.trim().toLowerCase(), P = (S.prices || []).filter(x => !q || (nm(x.n) + ' ' + nm(x.co)).toLowerCase().indexOf(q) >= 0).sort((a, b) => nm(a.n).localeCompare(nm(b.n)));
-  let h = '<button class="sm back" data-fa=tocost>← กลับ ค่าใช้จ่าย Extra</button><div class=bigt><span class=hl>สมุดราคา</span></div><div class=muted style="font-size:13px;margin:2px 0 8px">แทนโน้ตใน LINE · ราคาไทย / ต่างชาติ ค้นครั้งเดียวเห็นพร้อมกัน</div>';
+  let h = '<button class="sm back" data-fa=tocost>← กลับ ค่าใช้จ่ายเวชภัณฑ์</button><div class=bigt><span class=hl>สมุดราคา</span></div><div class=muted style="font-size:13px;margin:2px 0 8px">แทนโน้ตใน LINE · ราคาไทย / ต่างชาติ ค้นครั้งเดียวเห็นพร้อมกัน</div>';
   h += '<input type=text id=pbq data-fi=pbq placeholder="พิมพ์ค้นหา เช่น Protack, Zimmer, Cortex" value="' + esc(pbQ) + '" autocomplete=off>';
   h += '<div class=acts style="margin:8px 0"><button class=sm data-fa=pbnew>＋ เพิ่มราคาใหม่</button><button class=sm data-fa=pbbulk>วางหลายรายการ</button><button class="sm' + (showCostK ? ' pri' : '') + '" data-fa=pbcost>' + (showCostK ? 'ซ่อนราคาทุน' : 'แสดงราคาทุน') + '</button></div>';
   if(showCostK) h += '<div class=muted style="font-size:12px;margin-bottom:8px">ราคาทุนเก็บเฉพาะในเครื่องนี้ เครื่องอื่นไม่เห็น และไม่อยู่ในไฟล์สำรอง</div>';
@@ -1424,8 +1431,9 @@ function costPill(r){
   return s.wait ? '<span class="pill r">รอราคา ' + s.wait + '</span>' : (s.st === 'sent' ? '<span class="pill g">ส่งบัญชีแล้ว</span>' : '<span class="pill b">ราคาครบ</span>');
 }
 function costListView(){
-  let h = '<div class=bigt><span class=hl>ค่าใช้จ่าย Extra</span></div><div class=muted style="font-size:13px;margin:2px 0 10px">คีย์ราคาของจากบริษัท · ราคาไทย/ต่างชาติดึงจากสมุดราคา · ปริ้น A4 ได้</div>' +
+  let h = '<div class=bigt><span class=hl>ค่าใช้จ่ายเวชภัณฑ์</span></div><div class=muted style="font-size:13px;margin:2px 0 10px">คีย์ราคาของจากบริษัท · ราคาไทย/ต่างชาติดึงจากสมุดราคา · ปริ้น A4 ได้</div>' +
     '<button class=tcard style="background:#fff0f5;border:1.5px solid #f4c7d7;box-shadow:0 4px 0 #f6d3df" data-fa=topb><div class=tn style="margin:0">สมุดราคา <span style="font-size:13px;font-weight:400;color:#9a8271">· ' + (S.prices || []).length + ' รายการ</span></div><div class=tm><span>แทนโน้ตใน LINE</span><b>เปิด →</b></div></button>';
+  h += sheetListHtml();
   const L = S.records.slice().sort((a, b) => (b.date || '').localeCompare(a.date || '') || String(b.savedAt).localeCompare(String(a.savedAt))).slice(0, 40);
   L.forEach(r => { const s = costSum(r);
     h += '<button class=tcard data-fa=opencost data-id="' + esc(r.id) + '"><div class=tm><span>ผ่าตัด ' + esc(thDate(r.date)) + '</span>' + costPill(r) + '</div><div class=tn>' + esc(r.caseName) + (r.doctor ? ' <span style="font-size:13px;font-weight:400;color:#9a8271">· ' + esc(r.doctor) + '</span>' : '') + '</div>' +
@@ -1437,7 +1445,7 @@ function costView(){
   const r = S.records.find(x => x.id === cs.id);
   if(!r){ cs = null; return {h: '<div class=card>ไม่พบใบนี้</div>', foot: '<button data-fa=tocost>กลับ</button>'}; }
   const T = costSum(r, {rows: cs.rows});
-  let h = '<button class="sm back" data-fa=tocost>← กลับ</button><div class=bigt><span class=hl>ค่าใช้จ่าย Extra</span></div>' +
+  let h = '<button class="sm back" data-fa=tocost>← กลับ</button><div class=bigt><span class=hl>ค่าใช้จ่ายเวชภัณฑ์</span></div>' +
     '<div class=card style="margin-top:8px"><b style="font-size:16px;color:#3b2a20">' + esc(r.caseName) + '</b><div class=muted style="font-size:13px">' + (r.doctor ? esc(r.doctor) + ' · ' : '') + 'ผ่าตัด ' + esc(thDate(r.date)) + '</div>' +
     '<div class=seg2 style="margin:10px 0 4px"><button class="r' + (cs.nat === 'th' ? ' on' : '') + '" data-fa=csnat data-v=th>ไทย</button><button class="t' + (cs.nat === 'fr' ? ' on' : '') + '" data-fa=csnat data-v=fr>ต่างชาติ</button></div>' +
     '<div class=muted style="font-size:12px">ราคาตามสัญชาติผู้ป่วย · เลือกชื่อรายการจากสมุดราคา ราคาขึ้นให้เอง แก้ได้</div>' +
@@ -1591,6 +1599,93 @@ document.addEventListener('input', e => {
   if(pbEdit && $('#pbN')){ pbEdit.n = $('#pbN').value; pbEdit.co = $('#pbC').value; if($('#pbK')) pbEdit.cost = $('#pbK').value; pbEdit.th = $('#pbT').value; pbEdit.fr = $('#pbF').value; }
   if(pbBulk != null && $('#pbB')) pbBulk = $('#pbB').value;
   pbQ = t.value; const pos = t.selectionStart; render(); const f = $('#pbq'); if(f){ f.focus(); f.setSelectionRange(pos, pos); }
+});
+
+/* ===== ใบค่าใช้จ่ายผ่าตัด (ฟอร์มแยกตามหัตถการ/แพทย์) ===== */
+const SG = [['pack','Pack'],['supply','Supply'],['glove','Glove'],['sol','Solution'],['inst','Instrument'],['fee','ค่าบริการ']];
+let sh = null;
+const gr = (g, list) => list.split(';').map(s => { const p = s.split('='); return {g, n: p[0], q: p[1] || ''}; });
+function sheetStarter(){
+  return [].concat(
+    gr('pack', 'Set up=1;Surgical gown blue line L=2;Surgical gown blue line LL=2'),
+    gr('supply', 'CRD 1.5L=1;Suction tubing disp. 6X10=2;Gauze 4x4=3;ABD 6x18=1;Bulb syringe=2;Blade 12=2;Cautery control Hand=1;Blue pad=1;Urine red cath No 8=3;Syringe 3,10,20=2,2,2;Needle 18,24=1,1;Tonsil gauze=2;REM W/O Cable (GBS-Db4030)=1,1;Megadyne Needle 2 3/4" Ez (0013)=1,1;Curved blade Rad 40 4mm Rotatable Ref.1884=1;Straightshot To Xps Irrig. tubing=1;Spinal needle No.25=2;Mask N95;Gown Isolation;Shoes cover (long);Face shield cap;Thumps-Up Gown Regular แม่บ้าน=1;Face shield BPK version=1;สายจี้ยืดได้=1;Gauze x-ray=1;Microdebrider;Paparella I Silicone Tube 1mm Lumen#7=2;Cotton Sterile 0.35 Gm (3 Pcs/Pack)=2;Cottonoid Size L (Pack 10 Pcs)=2'),
+    gr('glove', 'Glove No. 6.0 PF;Glove No. 6.5 PF;Glove No. 7.0 PF;Glove No. 7.5 PF;Glove No. 8.0 PF;Glove no powder # S / M=2,2'),
+    gr('sol', 'Hibitane in water;NSS square bot , Sterile water;1% xylocaine with adrenaline'),
+    gr('inst', 'Tonsil set;Pack ญ;TUR;coronado;Surgical pack;valley lap;Head light;ห้องผ่าตัด;betadine OR;printer'),
+    gr('fee', 'ค่าพยาบาลช่วยผ่าตัด=1'));
+}
+const findSheet = id => (S.sheets || []).find(x => x.id === id);
+function sheetListHtml(){
+  const L = (S.sheets || []).slice().sort((a, b) => (a.op + a.doctor).localeCompare(b.op + b.doctor));
+  let h = '<div class=cat>ใบค่าใช้จ่ายผ่าตัด (ฟอร์มปริ้น A4)</div>';
+  L.forEach(x => { h += '<div class=card style="padding:12px"><b>' + esc(x.op) + '</b><div class=muted style="font-size:13px">' + esc([x.doctor, x.glove ? 'glove ' + x.glove : ''].filter(Boolean).join(' · ') || 'ยังไม่ระบุแพทย์') + '</div><div class=acts style="margin-top:8px"><button class="sm pri" data-sa=print data-id="' + esc(x.id) + '">ปริ้น A4</button><button class=sm data-sa=edit data-id="' + esc(x.id) + '">แก้ไข</button><button class=sm data-sa=copy data-id="' + esc(x.id) + '">คัดลอกเป็นใบใหม่</button></div></div>'; });
+  h += '<div class=acts style="margin:6px 0 14px"><button class=sm data-sa=newt>＋ ใบใหม่จากฟอร์ม Tonsillectomy</button><button class=sm data-sa=newb>＋ ใบเปล่า</button></div><div class=cat>ค่าใช้จ่ายรายเคส</div>';
+  return h;
+}
+function openSheet(x){ sh = clone(x); view = 'sheet'; location.hash = '#sheet'; delPending = ''; window.scrollTo(0, 0); render(); }
+function grabSh(){
+  if(!sh) return;
+  [['shOp','op'],['shDr','doctor'],['shGl','glove']].forEach(p => { const e = $('#' + p[0]); if(e) sh[p[1]] = e.value; });
+  document.querySelectorAll('[data-shf]').forEach(e => { const r = sh.rows[+e.dataset.i]; if(r) r[e.dataset.shf] = e.value; });
+}
+function sheetView(){
+  let h = '<button class="sm back" data-fa=tocost>← กลับ</button><div class=bigt><span class=hl>ใบค่าใช้จ่ายผ่าตัด</span></div>';
+  h += '<div class=card style="margin-top:8px"><label>Operation</label><input type=text id=shOp value="' + esc(sh.op) + '"><label>Surgeon</label><input type=text id=shDr list=shdl value="' + esc(sh.doctor) + '"><datalist id=shdl>' + (S.doctors || []).map(d => '<option value="' + esc(d) + '">').join('') + '</datalist><label>Glove แพทย์</label><input type=text id=shGl value="' + esc(sh.glove) + '" placeholder="เช่น 6.5"></div>';
+  SG.forEach(g => {
+    h += '<div class=cat>' + g[1] + '</div>';
+    sh.rows.forEach((r, i) => { if(r.g !== g[0]) return;
+      h += '<div style="display:flex;gap:6px;margin-bottom:6px;align-items:center"><input type=text data-shf=n data-i=' + i + ' value="' + esc(r.n) + '" placeholder="ชื่อรายการ" style="flex:1;min-width:0"><input type=text data-shf=q data-i=' + i + ' value="' + esc(r.q) + '" placeholder="เตรียม" style="width:64px;text-align:center">' +
+        (g[0] === 'inst' ? '<button class="sm' + (r.qr ? ' pri' : '') + '" data-sa=qr data-i=' + i + '>' + (r.qr ? 'QR ✓' : 'QR') + '</button>' : '') + '<button class="sm x" data-sa=del data-i=' + i + ' aria-label="ลบแถว">✕</button></div>'; });
+    h += '<button class=sm data-sa=add data-g=' + g[0] + ' style="margin-bottom:8px">＋ เพิ่มใน ' + g[1] + '</button>';
+  });
+  h += '<input type=file id=qrFile accept="image/*" hidden>';
+  if(findSheet(sh.id)) h += '<div style="margin:6px 0"><button class="x' + (delPending === 'sh' ? ' danger' : '') + '" data-sa=remove>' + (delPending === 'sh' ? 'กดอีกครั้งเพื่อลบใบนี้' : 'ลบใบนี้') + '</button></div>';
+  return {h, foot: '<button data-sa=printnow>ปริ้น A4</button><button class=pri data-sa=save' + (busy ? ' disabled' : '') + '>บันทึก</button>'};
+}
+function sheetPrint(x){
+  const R = x.rows.filter(r => nm(r.n));
+  const of = g => R.filter(r => r.g === g);
+  const head = t => '<tr class=g><td><b>' + t + '</b></td><td></td><td></td></tr>';
+  const line = r => '<tr' + (r.g === 'inst' ? ' class=in' : '') + '><td>' + (r.qr ? '<img src="' + esc(r.qr) + '" alt="">' : '') + esc(r.n) + '</td><td class=c>' + esc(r.q) + '</td><td></td></tr>';
+  const sect = (g, t) => head(t) + of(g).map(line).join('');
+  const left = sect('pack', 'Pack') + '<tr><td>&nbsp;</td><td></td><td></td></tr>' + sect('supply', 'Supply');
+  const right = sect('glove', 'Glove') + '<tr><td>&nbsp;</td><td></td><td></td></tr>' + sect('sol', 'Solution') + sect('inst', 'Instrument') + of('fee').map(line).join('');
+  const nl = of('pack').length + of('supply').length + 3, nr = of('glove').length + of('sol').length + of('fee').length + 4 + of('inst').length * 2;
+  const rh = Math.max(3.6, Math.min(5.6, 222 / Math.max(nl, nr, 1))), fs = rh < 4.4 ? 7.5 : 8.8;
+  const tbl = b => '<table style="--rh:' + rh.toFixed(2) + 'mm;--fs:' + fs + 'pt"><tr><th>Item</th><th style="width:19mm">Prepared</th><th style="width:11mm">Used</th></tr>' + b + '</table>';
+  return '<div class="cpg sht"><div class=cl>Patient name : <span class=ln style="width:68mm"></span> HN : <span class=ln style="width:38mm"></span> Date : <span class=ln style="width:28mm"></span></div>' +
+    '<div class=cl style="text-align:center">Operation : <b>' + esc(x.op) + '</b> &nbsp; Surgeon : <b>' + (x.doctor ? esc(x.doctor) : '<span class=ln style="width:40mm"></span>') + '</b> &nbsp; glove <b>' + (x.glove ? esc(x.glove) : '<span class=ln style="width:14mm"></span>') + '</b></div>' +
+    '<div class=cg>' + tbl(left) + tbl(right) + '</div>' +
+    '<div class=cl style="margin-top:2mm">Assist <span class=ln style="width:36mm"></span> Scrub <span class=ln style="width:40mm"></span> cir <span class=ln style="width:40mm"></span> PPE <span class=bx></span></div>' +
+    '<div class=cl>Start <span class=ln style="width:40mm"></span> Finish <span class=ln style="width:40mm"></span></div>' +
+    '<div class=cl style="font-size:12pt"><b>การป้องกันของมีคม</b></div><div class=cl><span class=bx></span> No recap / one hand technique <span class=bx></span> Give verbal <span class=bx></span> Free hand technique <span class=bx></span> ไม่วางมือบริเวณผ่าตัด</div></div>';
+}
+function doSheetPrint(x){ $('#print').innerHTML = sheetPrint(x); const imgs = [].slice.call(document.querySelectorAll('#print img')); Promise.all(imgs.map(i => i.complete ? 1 : new Promise(r => { i.onload = i.onerror = r; }))).then(() => setTimeout(() => window.print(), 150)); }
+Object.assign(ACT, {
+  async saveSheet(b){ await upsertRows([{kind: 'sheet', id: b.s.id, data: b.s}]); },
+  deleteSheet: b => delRow('sheet', b.id)
+});
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-sa]'); if(!t) return; const a = t.dataset.sa, i = +t.dataset.i, nid = () => 'sh' + Date.now() + Math.floor(Math.random() * 1000);
+  if(a === 'newt') openSheet({id: nid(), op: 'Tonsillectomy', doctor: '', glove: '', rows: sheetStarter()});
+  else if(a === 'newb') openSheet({id: nid(), op: '', doctor: '', glove: '', rows: [{g: 'pack', n: 'Set up', q: '1'}, {g: 'supply', n: '', q: ''}, {g: 'inst', n: '', q: ''}, {g: 'fee', n: 'ค่าพยาบาลช่วยผ่าตัด', q: '1'}]});
+  else if(a === 'edit'){ const x = findSheet(t.dataset.id); if(x) openSheet(x); }
+  else if(a === 'copy'){ const x = findSheet(t.dataset.id); if(x) openSheet(Object.assign(clone(x), {id: nid(), doctor: '', glove: ''})); }
+  else if(a === 'print'){ const x = findSheet(t.dataset.id); if(x) doSheetPrint(x); }
+  else if(a === 'printnow'){ grabSh(); doSheetPrint(sh); }
+  else if(a === 'add'){ grabSh(); sh.rows.push({g: t.dataset.g, n: '', q: ''}); render(); }
+  else if(a === 'del'){ grabSh(); sh.rows.splice(i, 1); render(); }
+  else if(a === 'qr'){
+    grabSh(); const f = $('#qrFile');
+    f.onchange = () => { if(!f.files[0]) return; grabSh(); readLogo(f.files[0]).then(u => { sh.rows[i].qr = u; render(); }).catch(er => { say(er.message, 'err'); render(); }); };
+    f.value = ''; f.click();
+  }
+  else if(a === 'save'){
+    grabSh(); if(!nm(sh.op)){ say('ใส่ชื่อ Operation ก่อน', 'err'); render(); return; }
+    const s = Object.assign(clone(sh), {op: nm(sh.op), doctor: nm(sh.doctor), glove: nm(sh.glove), rows: sh.rows.filter(r => nm(r.n)), by: keep.by || '', at: nowTh()});
+    run(async () => { await api('saveSheet', {s}); sh = clone(s); say('บันทึกใบค่าใช้จ่ายแล้ว กดปริ้น A4 ได้เลย'); });
+  }
+  else if(a === 'remove'){ grabSh(); if(delPending !== 'sh'){ delPending = 'sh'; render(); return; } delPending = ''; const id = sh.id; run(async () => { await api('deleteSheet', {id}); sh = null; view = 'costlist'; location.hash = '#costlist'; say('ลบแล้ว'); }); }
 });
 
 /* ===== อ่านค่าจากฟอร์ม ===== */
@@ -1784,6 +1879,7 @@ document.addEventListener('change', e => {
         (j.doctors || []).map((n, i) => ({kind: 'doctor', id: n, data: {name: n, o: i + 1}})),
         (j.staff || []).map((n, i) => ({kind: 'staff', id: n, data: {name: n, o: i + 1}})),
         (j.prices || []).map(x => ({kind: 'price', id: pbId(x.n, x.co), data: x})),
+        (j.sheets || []).map(x => ({kind: 'sheet', id: x.id, data: x})),
         Object.keys(j.templates || {}).map(k => ({kind: 'template', id: k, data: j.templates[k]})),
         (j.records || []).map(r => ({kind: 'record', id: r.id, data: r})),
         (j.items || []).filter(x => x && x.n).map(x => ({kind: 'item', id: itemId(x.t, x.n), data: x})),
