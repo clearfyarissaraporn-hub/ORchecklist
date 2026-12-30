@@ -1369,8 +1369,8 @@ const setCostK = (id, v, old) => { const m = costMap(); if(old) delete m[old]; i
 let pbBulk = null;
 function parseBulk(txt){
   const ok = [], bad = [];
-  String(txt).split(/\n/).forEach(l => { if(!l.trim()) return; const c = l.split(/\t|\|/).map(nm), th = num(c[1]), fr = num(c[2]);
-    if(c[0] && (th > 0 || fr > 0)) ok.push({n: c[0], th: th > 0 ? String(th) : '', fr: fr > 0 ? String(fr) : '', co: c[3] || ''}); else bad.push(l.trim()); });
+  String(txt).split(/\n/).forEach(l => { if(!l.trim()) return; const c = l.split(/\t|\|/).map(nm), k = num(c[1]), th = num(c[2]), fr = num(c[3]);
+    if(c[0] && th > 0 && fr > 0) ok.push({n: c[0], k: k > 0 ? String(k) : '', th: String(th), fr: String(fr), co: c[4] || ''}); else bad.push(l.trim()); });
   return {ok, bad};
 }
 function pbView(){
@@ -1386,7 +1386,7 @@ function pbView(){
       (showCostK ? '<div class=muted style="font-size:12px;margin-top:6px">เสนอราคา: ทุน × <input type=text inputmode=decimal id=mulT value="' + esc(LS.get('orMulT') || '1.3') + '" style="width:54px;min-height:34px;display:inline-block;padding:3px 6px"> (ไทย) · × <input type=text inputmode=decimal id=mulF value="' + esc(LS.get('orMulF') || '1.5') + '" style="width:54px;min-height:34px;display:inline-block;padding:3px 6px"> (ต่างชาติ) <button class=sm data-fa=pbsuggest>เสนอราคา</button></div>' : '') +
       '<div class=acts style="margin-top:10px"><button class=pri data-fa=pbsave' + (busy ? ' disabled' : '') + '>บันทึก</button><button data-fa=pbcancel>ยกเลิก</button>' + (e.old ? '<button class="x' + (delPending === 'pb' ? ' danger' : '') + '" data-fa=pbdel>' + (delPending === 'pb' ? 'กดอีกครั้งเพื่อลบ' : 'ลบ') + '</button>' : '') + '</div></div>';
   }
-  if(pbBulk != null) h += '<div class=card><b>วางหลายรายการ</b><div class=muted style="font-size:12.5px;margin:4px 0 6px">บรรทัดละ 1 รายการ คั่นด้วย | หรือคัดลอกจาก Excel ได้เลย<br>ชื่อ | ราคาไทย | ราคาต่างชาติ | บริษัท (ไม่ใส่ได้)</div><textarea id=pbB rows=7 placeholder="ตัวอย่าง A | 100 | 150 | บริษัท ก.">' + esc(pbBulk) + '</textarea><div class=acts style="margin-top:8px"><button class=pri data-fa=pbbulksave' + (busy ? ' disabled' : '') + '>เพิ่มทั้งหมด</button><button data-fa=pbbulkx>ยกเลิก</button></div></div>';
+  if(pbBulk != null) h += '<div class=card><b>วางหลายรายการ</b><div class=muted style="font-size:12.5px;margin:4px 0 6px">บรรทัดละ 1 รายการ คั่นด้วย | หรือคัดลอกจาก Excel ได้เลย<br>ชื่อ | ทุน | ราคาไทย | ราคาต่างชาติ | บริษัท<br>ไม่รู้ทุนให้เว้นว่างไว้ · ทุนเก็บเฉพาะในเครื่องนี้</div><textarea id=pbB rows=7 placeholder="ตัวอย่าง A | 70 | 100 | 150 | บริษัท ก.">' + esc(pbBulk) + '</textarea><div class=acts style="margin-top:8px"><button class=pri data-fa=pbbulksave' + (busy ? ' disabled' : '') + '>เพิ่มทั้งหมด</button><button data-fa=pbbulkx>ยกเลิก</button></div></div>';
   if(!(S.prices || []).length && pbBulk == null && !pbEdit) h += '<div class=card><b>ยังไม่มีราคา</b><div class=muted style="margin-top:4px">กด ＋ เพิ่มทีละรายการ หรือ วางหลายรายการ จากโน้ตเดิม</div></div>';
   P.forEach(x => {
     h += '<div class=card style="padding:12px"><div style="display:flex;justify-content:space-between;gap:8px"><b>' + esc(x.n) + '</b><button class=sm data-fa=pbedit data-id="' + esc(pbId(x.n, x.co)) + '">แก้</button></div>' + (x.co ? '<div class=muted style="font-size:12.5px">' + esc(x.co) + '</div>' : '') +
@@ -1575,8 +1575,8 @@ document.addEventListener('click', e => {
   else if(a === 'pbbulkx'){ pbBulk = null; render(); }
   else if(a === 'pbbulksave'){
     pbBulk = $('#pbB').value; const o = parseBulk(pbBulk), u = {}; o.ok.forEach(x => { u[pbId(x.n, x.co)] = x; }); const L = Object.keys(u).map(k => u[k]);
-    if(!L.length){ say('ยังอ่านราคาไม่ได้ ใช้รูปแบบ ชื่อ | ไทย | ต่างชาติ', 'err'); render(); return; }
-    run(async () => { await api('bulkPrices', {L}); pbBulk = o.bad.length ? o.bad.join('\n') : null; say('เพิ่ม ' + L.length + ' รายการ' + (o.bad.length ? ' · อ่านไม่ได้ ' + o.bad.length + ' บรรทัด (เหลือในช่องให้แก้)' : ''), o.bad.length ? 'err' : undefined); });
+    if(!L.length){ say('ยังอ่านราคาไม่ได้ ใช้รูปแบบ ชื่อ | ทุน | ไทย | ต่างชาติ', 'err'); render(); return; }
+    run(async () => { await api('bulkPrices', {L: L.map(x => ({n: x.n, th: x.th, fr: x.fr, co: x.co}))}); L.forEach(x => { if(x.k) setCostK(pbId(x.n, x.co), x.k); }); pbBulk = o.bad.length ? o.bad.join('\n') : null; say('เพิ่ม ' + L.length + ' รายการ' + (o.bad.length ? ' · อ่านไม่ได้ ' + o.bad.length + ' บรรทัด (เหลือในช่องให้แก้)' : ''), o.bad.length ? 'err' : undefined); });
   }
 });
 document.addEventListener('change', e => {
