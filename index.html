@@ -132,8 +132,8 @@ input[type=text],input[type=date],input[type=password],input[type=url],input[typ
 .pth>div{flex:1;text-align:center;position:relative}.pth i{width:46px;height:46px;margin:0 auto;border-radius:50%;background:#f2f0e8;color:#a8a596;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700}
 .pth .dn i{background:#fff;color:#4f9a5c;border:1px solid var(--ln);box-shadow:0 3px 0 #e6e1d0}.pth .cu i{background:var(--y);color:var(--ink);box-shadow:0 0 0 6px #fbefc4,0 4px 0 var(--ys);cursor:pointer}
 .pth b{display:block;font-size:12px;margin-top:6px}.pth small{display:block;font-size:10.5px;color:#8a887e}.pth .tg{position:absolute;top:-16px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:10px}
-button.tcard{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--ln);border-radius:20px;box-shadow:0 3px 0 var(--sh);padding:12px 14px;margin-bottom:12px;position:relative;min-height:0}
-button.tcard.first{background:#fbf0c4;border:1.5px solid #ecd27a;box-shadow:0 4px 0 #e5cf80;margin-top:8px}button.tcard .tg{position:absolute;top:-10px;left:14px}
+button.tcard,div.tcard{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--ln);border-radius:20px;box-shadow:0 3px 0 var(--sh);padding:12px 14px;margin-bottom:12px;position:relative;min-height:0}
+button.tcard.first,div.tcard.first{background:#fbf0c4;border:1.5px solid #ecd27a;box-shadow:0 4px 0 #e5cf80;margin-top:8px}button.tcard .tg,div.tcard .tg{position:absolute;top:-10px;left:14px}
 .tm{display:flex;justify-content:space-between;gap:6px;font-size:12.5px;color:#6b6a62}.tm b{color:var(--ink)}.tn{font-size:17px;font-weight:700;margin:2px 0 8px}
 .wk{display:flex;justify-content:space-between;margin:10px 0 6px}.wk div{text-align:center;font-size:11px;color:#8a887e}.wk i{width:34px;height:34px;margin-bottom:4px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;background:#f2f0e8;color:#ccc}.wk i.on{background:#f7e7a1;color:#6b5400;box-shadow:0 2px 0 #e2cc76}.wk i.td{background:#fff;border:2px solid var(--y);color:#c9a43a}
 .seg2{background:#efece2;border-radius:16px;padding:4px;gap:4px}.seg2 button{border:0;box-shadow:none;background:transparent;color:#8a887e;min-height:38px}.seg2 button.r.on,.seg2 button.t.on{background:#fff;color:var(--ink);border:0;box-shadow:0 2px 0 #e2ddcc}
@@ -186,9 +186,9 @@ input:focus,select:focus,textarea:focus{outline:2px solid #ffc0da;border-color:#
 .pth small{color:#9a8271}.pth b{color:#3b2a20}
 .pth em{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-style:normal;background:#e1f0f9;color:#3b6f8a;border:1.5px solid #b4d3e8;border-radius:999px;padding:0 8px;font-size:10.5px;font-weight:700;margin-top:3px}
 .pth em.w{background:none;border:1.5px dashed #e3c3d2;color:#c9a3b5;font-weight:400}
-button.tcard{background:#e1f0f9;border:1.5px solid #9fc9e3;box-shadow:0 4px 0 #b5d3ea;border-radius:24px;color:#5a4032}
-button.tcard.first{background:#d3eef2;border:1.5px solid #a9d8df;box-shadow:0 4px 0 #b9dde3;margin-top:14px}
-button.tcard .tg{background:#5a4032;color:#fff;border:0;box-shadow:none;top:-11px}
+button.tcard,div.tcard{background:#e1f0f9;border:1.5px solid #9fc9e3;box-shadow:0 4px 0 #b5d3ea;border-radius:24px;color:#5a4032}
+button.tcard.first,div.tcard.first{background:#d3eef2;border:1.5px solid #a9d8df;box-shadow:0 4px 0 #b9dde3;margin-top:14px}
+button.tcard .tg,div.tcard .tg{background:#5a4032;color:#fff;border:0;box-shadow:none;top:-11px}
 .tcard .prog{border:0;height:9px;border-radius:5px;background:rgba(255,255,255,.75)!important}.tcard .prog i{background:linear-gradient(90deg,#8acdd7,#4aa9b9)!important}
 .tcard .who{font-size:11.5px;color:#6b8aa0;margin-top:4px}
 .tm{color:#9a8271}
@@ -513,7 +513,7 @@ const ACT = {
     if(!r || !r.caseId || !r.by) throw new Error('ข้อมูลไม่ครบ (เคส / ผู้ลงชื่อ)');
     const isEdit = !!r.id;
     r.id = r.id || ('r' + Date.now() + Math.floor(Math.random() * 1000));
-    if(isEdit){ const old = S.records.find(x => x.id === r.id); r.savedAt = old ? old.savedAt : nowTh(); r.editedAt = nowTh(); if(old && old.chk && !r.chk) r.chk = old.chk; }
+    if(isEdit){ const old = S.records.find(x => x.id === r.id); r.savedAt = old ? old.savedAt : nowTh(); r.editedAt = nowTh(); if(old && old.chk && !r.chk) r.chk = old.chk; if(old && old.prep && !r.prep) r.prep = old.prep; if(old && old.cost && !r.cost) r.cost = old.cost; }
     else { r.savedAt = nowTh(); r.editedAt = ''; }
     r.borrowIns = borrowText(r.ins); r.borrowSup = borrowText(r.sup); r.returned = r.returned || '';
     const rows = [{kind: 'record', id: r.id, data: r}];
@@ -1328,10 +1328,11 @@ function prepPill(r){
 function prepListView(){
   let h = '<div class=bigt><span class=hl>เตรียมเครื่องมือผ่าตัด</span></div><div class=muted style="font-size:13px;margin:2px 0 10px">เลือกเคส → ติ๊กว่าเตรียมแล้วหรือขาดอะไร · ของที่ต้องรอจะขึ้นให้ตามต่อ</div>';
   const L = S.records.slice().sort((a, b) => (b.date || '').localeCompare(a.date || '') || String(b.savedAt).localeCompare(String(a.savedAt))).slice(0, 40);
+  h += '<button class=pri data-fa=prepadd style="width:100%;margin-bottom:10px">＋ เพิ่มเคสใหม่</button>';
   if(!L.length) h += '<div class=card>ยังไม่มีใบ — ทำใบยืมของก่อน แล้วกลับมาเตรียมเครื่องมือ</div>';
   L.forEach(r => { const s = prepSum(r);
-    h += '<button class=tcard data-fa=openprep data-id="' + esc(r.id) + '"><div class=tm><span>ผ่าตัด ' + esc(thDate(r.date)) + '</span>' + prepPill(r) + '</div><div class=tn>' + esc(r.caseName) + (r.doctor ? ' <span style="font-size:13px;font-weight:400;color:#9a8271">· ' + esc(r.doctor) + '</span>' : '') + '</div>' +
-      '<div class=tm><span>' + (s.done ? 'เตรียมแล้ว ' + s.ok + ' จาก ' + s.T + ' รายการ' : s.T + ' รายการ') + '</span>' + (s.done ? '<span class=nmc>' + esc(s.by || '') + '</span>' : '<b>เริ่มเตรียม →</b>') + '</div></button>'; });
+    h += '<div class=tcard><div data-fa=openprep data-id="' + esc(r.id) + '" role=button tabindex=0 style="cursor:pointer"><div class=tm><span>ผ่าตัด ' + esc(thDate(r.date)) + '</span>' + prepPill(r) + '</div><div class=tn>' + esc(r.caseName) + (r.doctor ? ' <span style="font-size:13px;font-weight:400;color:#9a8271">· ' + esc(r.doctor) + '</span>' : '') + '</div>' +
+      '<div class=tm><span>' + (s.done ? 'เตรียมแล้ว ' + s.ok + ' จาก ' + s.T + ' รายการ' : s.T + ' รายการ') + '</span>' + (s.done ? '<span class=nmc>' + esc(s.by || '') + '</span>' : '<b>เริ่มเตรียม →</b>') + '</div></div><div class=acts style="margin-top:10px"><button class=sm data-act=editrec data-id="' + esc(r.id) + '">แก้ไข</button><button class="sm x' + (delPending === r.id ? ' danger' : '') + '" data-act=delrec data-id="' + esc(r.id) + '">' + (delPending === r.id ? 'กดอีกครั้ง ลบทั้งใบ' : 'ลบ') + '</button></div></div>'; });
   return {h, foot: ''};
 }
 function prepView(){
@@ -1533,6 +1534,7 @@ document.addEventListener('click', e => {
   const R = () => S.records.find(x => x.id === (pp ? pp.id : cs && cs.id));
   if(a === 'openprep'){ openPrep(t.dataset.id); }
   else if(a === 'opencost'){ openCost(t.dataset.id); }
+  else if(a === 'prepadd'){ newDraft(); justSaved = false; delPending = ''; view = 'new'; location.hash = '#new'; window.scrollTo(0, 0); render(); }
   else if(a === 'gostep'){ goStep(t.dataset.id, +t.dataset.s); }
   else if(a === 'toprep'){ view = 'preplist'; location.hash = '#preplist'; window.scrollTo(0, 0); render(); }
   else if(a === 'tocost'){ view = 'costlist'; location.hash = '#costlist'; window.scrollTo(0, 0); render(); }
