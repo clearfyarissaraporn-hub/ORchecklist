@@ -643,6 +643,14 @@ function catPickHtml(sid, tid){
     '<input type=text id=' + tid + ' placeholder="หรือพิมพ์ชื่อหมวดใหม่" value="' + esc(newCatTxt) + '" style="margin-top:6px">';
 }
 function pickedCat(sid, tid){ const t = ($('#' + tid).value || '').trim(), v = $('#' + sid).value; newCatSel = ''; newCatTxt = ''; return t || v || 'เคสที่เพิ่มเอง'; }
+function useTypedCase(name){
+  if(!name) return;
+  const go = id => { draft.caseId = id; caseOpen = false; caseQ = ''; loadCase(); step = 2; window.scrollTo(0, 0); };
+  const hit = S.cases.find(c => c.name.toLowerCase() === name.toLowerCase());
+  if(hit){ go(hit.id); render(); return; }
+  const id = 'n' + Date.now(), cat = catSel || 'เคสที่เพิ่มเอง';
+  run(async () => { await api('saveCase', {case: {id, cat, name, ins: [], sup: []}}); go(id); say('เพิ่มเคส ' + name + ' แล้ว ใส่เครื่องมือได้เลย'); });
+}
 function casePicker(act, selId){
   const cats = catList();
   const q = caseQ.trim().toLowerCase();
@@ -657,15 +665,18 @@ function casePicker(act, selId){
   }
   if(open) h += '<div class=chips><button class="chip' + (!catSel ? ' on' : '') + '" data-act=cat data-v="">ทั้งหมด</button>' + cats.map((k, i) => '<button class="chip' + (catSel === k ? ' on' : '') + '" data-act=cat data-v="' + i + '">' + esc(k.replace(/^\d+\.\s*/, '')) + '</button>').join('') + '</div>';
   let n = 0;
+  /* พิมพ์ค้นหาแล้วหมวดที่เลือกไม่มี ให้ค้นทุกหมวด */
+  const inCat = !q || !catSel || S.cases.some(c => c.cat === catSel && c.name.toLowerCase().indexOf(q) >= 0);
   cats.forEach(k => {
-    if(catSel && catSel !== k) return;
+    if(catSel && catSel !== k && inCat) return;
     const L = S.cases.filter(c => c.cat === k && (!q || c.name.toLowerCase().indexOf(q) >= 0));
     if(!L.length) return;
     h += '<div class=cat>' + esc(k) + '</div>';
     L.forEach(c => { n++; const has = draft && draft.doctor && S.templates[draft.doctor + '|' + c.id];
       h += '<button class="case' + (selId === c.id ? ' on' : '') + '" data-act=' + act + ' data-id="' + esc(c.id) + '"><span>' + esc(c.name) + '</span>' + (has && act === 'pickcase' ? '<small>✓ ' + esc(draft.doctor) + ' เคยใช้</small>' : '') + '</button>'; });
   });
-  if(!n) h += '<div class=muted style="margin:8px 0">ไม่พบเคส — กด "ดูรายการเคสทั้งหมด" หรือเพิ่มเคสใหม่ด้านล่าง</div>';
+  if(!n && q && act === 'pickcase') h += '<div class=muted style="margin:8px 0">ยังไม่มีเคสนี้ในรายการ</div><button class="pri big" data-act=usetyped style="width:100%">＋ ใช้ “' + esc(caseQ.trim()) + '” เป็นเคสใหม่ แล้วไปต่อ</button>';
+  else if(!n) h += '<div class=muted style="margin:8px 0">ไม่พบเคส — กด "ดูรายการเคสทั้งหมด" หรือเพิ่มเคสใหม่ด้านล่าง</div>';
   return h;
 }
 
@@ -1819,8 +1830,14 @@ document.addEventListener('click', e => {
     const id = 'n' + Date.now(), cat0 = pickedCat('newCat', 'newCatT');
     run(async () => { await api('saveCase', {case: {id, cat: cat0, name: n, ins: [], sup: []}}); draft.caseId = id; catSel = cat0; caseQ = ''; loadCase(); say('เพิ่มเคสแล้ว ใส่รายการในขั้นถัดไปได้เลย'); });
   }
+  else if(a === 'usetyped'){ grab1(); useTypedCase(caseQ.trim()); }
   else if(a === 'next'){
-    if(step === 1){ grab1(); if(!draft.caseId){ say('เลือกเคสก่อน', 'err'); render(); return; } }
+    if(step === 1){
+      grab1(); const q = caseQ.trim(), ql = q.toLowerCase();
+      /* พิมพ์ชื่อเคสแล้วกดถัดไป: ตรงกับที่มี = เลือกให้ / ไม่มีเลย = สร้างเคสใหม่ */
+      if(q){ const hit = S.cases.find(c => c.name.toLowerCase() === ql); if(hit || !S.cases.some(c => c.name.toLowerCase().indexOf(ql) >= 0)){ useTypedCase(q); return; } }
+      if(!draft.caseId){ say(q ? 'แตะชื่อเคสในรายการก่อน' : 'เลือกเคสก่อน', 'err'); window.scrollTo(0, 0); render(); return; }
+    }
     step++; window.scrollTo(0, 0); render();
   }
   else if(a === 'back'){ if(step === 4) grab4(); step--; window.scrollTo(0, 0); render(); }
