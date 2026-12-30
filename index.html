@@ -1435,10 +1435,11 @@ function costListView(){
   let h = '<div class=bigt><span class=hl>ค่าใช้จ่ายเวชภัณฑ์</span></div><div class=muted style="font-size:13px;margin:2px 0 10px">คีย์ราคาของจากบริษัท · ราคาไทย/ต่างชาติดึงจากสมุดราคา · ปริ้น A4 ได้</div>' +
     '<button class=tcard style="background:#fff0f5;border:1.5px solid #f4c7d7;box-shadow:0 4px 0 #f6d3df" data-fa=topb><div class=tn style="margin:0">สมุดราคา <span style="font-size:13px;font-weight:400;color:#9a8271">· ' + (S.prices || []).length + ' รายการ</span></div><div class=tm><span>แทนโน้ตใน LINE</span><b>เปิด →</b></div></button>';
   h += sheetListHtml();
+  h += '<button class=pri data-fa=prepadd style="width:100%;margin-bottom:10px">＋ เพิ่มเคสใหม่</button>';
   const L = S.records.slice().sort((a, b) => (b.date || '').localeCompare(a.date || '') || String(b.savedAt).localeCompare(String(a.savedAt))).slice(0, 40);
   L.forEach(r => { const s = costSum(r);
-    h += '<button class=tcard data-fa=opencost data-id="' + esc(r.id) + '"><div class=tm><span>ผ่าตัด ' + esc(thDate(r.date)) + '</span>' + costPill(r) + '</div><div class=tn>' + esc(r.caseName) + (r.doctor ? ' <span style="font-size:13px;font-weight:400;color:#9a8271">· ' + esc(r.doctor) + '</span>' : '') + '</div>' +
-      '<div class=tm><span>' + (s.done ? 'รวม ' + baht(s.tot) + ' บาท · ' + (s.by ? esc(s.by) : '') : 'ยังไม่ได้คีย์') + '</span><b>' + (s.done ? 'เปิด' : 'คีย์ราคา') + ' →</b></div></button>'; });
+    h += '<div class=tcard><div data-fa=opencost data-id="' + esc(r.id) + '" role=button tabindex=0 style="cursor:pointer"><div class=tm><span>ผ่าตัด ' + esc(thDate(r.date)) + '</span>' + costPill(r) + '</div><div class=tn>' + esc(r.caseName) + (r.doctor ? ' <span style="font-size:13px;font-weight:400;color:#9a8271">· ' + esc(r.doctor) + '</span>' : '') + '</div>' +
+      '<div class=tm><span>' + (s.done ? 'รวม ' + baht(s.tot) + ' บาท · ' + (s.by ? esc(s.by) : '') : 'ยังไม่ได้คีย์') + '</span><b>' + (s.done ? 'เปิด' : 'คีย์ราคา') + ' →</b></div></div><div class=acts style="margin-top:10px"><button class=sm data-act=editrec data-id="' + esc(r.id) + '">แก้ไข</button><button class="sm x' + (delPending === r.id ? ' danger' : '') + '" data-act=delrec data-id="' + esc(r.id) + '">' + (delPending === r.id ? 'กดอีกครั้ง ลบทั้งใบ' : 'ลบ') + '</button></div></div>'; });
   if(!L.length) h += '<div class=card>ยังไม่มีใบ</div>';
   return {h, foot: ''};
 }
@@ -1620,7 +1621,7 @@ const findSheet = id => (S.sheets || []).find(x => x.id === id);
 function sheetListHtml(){
   const L = (S.sheets || []).slice().sort((a, b) => (a.op + a.doctor).localeCompare(b.op + b.doctor));
   let h = '<div class=cat>ใบค่าใช้จ่ายผ่าตัด (ฟอร์มปริ้น A4)</div>';
-  L.forEach(x => { h += '<div class=card style="padding:12px"><b>' + esc(x.op) + '</b><div class=muted style="font-size:13px">' + esc([x.doctor, x.glove ? 'glove ' + x.glove : ''].filter(Boolean).join(' · ') || 'ยังไม่ระบุแพทย์') + '</div><div class=acts style="margin-top:8px"><button class="sm pri" data-sa=print data-id="' + esc(x.id) + '">ปริ้น A4</button><button class=sm data-sa=edit data-id="' + esc(x.id) + '">แก้ไข</button><button class=sm data-sa=copy data-id="' + esc(x.id) + '">คัดลอกเป็นใบใหม่</button></div></div>'; });
+  L.forEach(x => { h += '<div class=card style="padding:12px"><b>' + esc(x.op) + '</b><div class=muted style="font-size:13px">' + esc([x.doctor, x.glove ? 'glove ' + x.glove : ''].filter(Boolean).join(' · ') || 'ยังไม่ระบุแพทย์') + '</div><div class=acts style="margin-top:8px"><button class="sm pri" data-sa=print data-id="' + esc(x.id) + '">ปริ้น A4</button><button class=sm data-sa=edit data-id="' + esc(x.id) + '">แก้ไข</button><button class=sm data-sa=copy data-id="' + esc(x.id) + '">คัดลอกเป็นใบใหม่</button><button class="sm x' + (delPending === x.id ? ' danger' : '') + '" data-sa=rmcard data-id="' + esc(x.id) + '">' + (delPending === x.id ? 'กดอีกครั้งเพื่อลบ' : 'ลบ') + '</button></div></div>'; });
   h += '<div class=acts style="margin:6px 0 14px"><button class=sm data-sa=newt>＋ ใบใหม่จากฟอร์ม Tonsillectomy</button><button class=sm data-sa=newb>＋ ใบเปล่า</button></div><div class=cat>ค่าใช้จ่ายรายเคส</div>';
   return h;
 }
@@ -1674,6 +1675,7 @@ document.addEventListener('click', e => {
   else if(a === 'edit'){ const x = findSheet(t.dataset.id); if(x) openSheet(x); }
   else if(a === 'copy'){ const x = findSheet(t.dataset.id); if(x) openSheet(Object.assign(clone(x), {id: nid(), doctor: '', glove: ''})); }
   else if(a === 'print'){ const x = findSheet(t.dataset.id); if(x) doSheetPrint(x); }
+  else if(a === 'rmcard'){ const id = t.dataset.id; if(delPending !== id){ delPending = id; render(); return; } delPending = ''; run(async () => { await api('deleteSheet', {id}); say('ลบแล้ว'); }); }
   else if(a === 'printnow'){ grabSh(); doSheetPrint(sh); }
   else if(a === 'add'){ grabSh(); sh.rows.push({g: t.dataset.g, n: '', q: ''}); render(); }
   else if(a === 'del'){ grabSh(); sh.rows.splice(i, 1); render(); }
